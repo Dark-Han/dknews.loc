@@ -8,6 +8,8 @@ Route::get('/admin', 'Admin\MainController@index');
 
 Route::get('/admin/{any}', 'Admin\MainController@index')->where('any', '.*');
 
+//парсеры
+Route::get('/parse','ParserController@parse');
 
 //Фронт
 Route::middleware([Localization::class])->group(function () {

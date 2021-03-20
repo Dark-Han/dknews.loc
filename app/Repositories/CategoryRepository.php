@@ -38,12 +38,33 @@ class CategoryRepository
     }
 
     /**
+     * @param $date
+     * @return \Illuminate\Contracts\Pagination\LengthAwarePaginator
+     */
+    public function getArchiveNewsByDate($date){
+        $news=$this->getGeneratedMainQuery()
+        ->whereDate('date_st',$date)
+        ->paginate();
+        return $news;
+    }
+
+    /**
      * @param $slug
      * @return \Illuminate\Database\Query\Builder
      */
     private function getGenerateMainQueryBySlug($slug){
         $categorySlugColumn = CategoryColumnGenerater::getSlugColumn();
-        $categoryNewsMainQuery=DB::table('news')
+        $categoryNewsMainQuery=$this->getGeneratedMainQuery()
+            ->where("categories.$categorySlugColumn", $slug);
+        return $categoryNewsMainQuery;
+    }
+
+    /**
+     * @return \Illuminate\Database\Query\Builder
+     */
+    private function getGeneratedMainQuery(){
+        $categorySlugColumn = CategoryColumnGenerater::getSlugColumn();
+        $mainQuery=DB::table('news')
             ->join('categories', 'news.category_id', '=', 'categories.id')
             ->join('languages', 'news.language_id', '=', 'languages.id')
             ->select(
@@ -54,9 +75,8 @@ class CategoryRepository
                 ,'news.date_st'
                 , "categories.$categorySlugColumn as categorySlug"
             )
-            ->where("categories.$categorySlugColumn", $slug)
             ->where('languages.name',App::getLocale());
-        return $categoryNewsMainQuery;
+        return $mainQuery;
     }
 }
 

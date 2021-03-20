@@ -11,6 +11,9 @@ Route::get('/admin/{any}', 'Admin\MainController@index')->where('any', '.*');
 //парсеры
 Route::get('/parse','ParserController@parse');
 
+//архивные новости
+Route::get('/archive/{date}','ArchiveNewsController@index');
+
 //Фронт
 Route::middleware([Localization::class])->group(function () {
     Route::get('/last-newspaper','NewspapersController@showLastNewspaper');

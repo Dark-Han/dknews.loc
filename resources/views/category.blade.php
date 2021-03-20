@@ -77,11 +77,15 @@
 					</div>
 					@endfor
 					@endif
-					<div id="inner_news" class="row">
+					<div id="moreNewsBlock" class="row">
 
 					</div>
-					<div class="col-sm-12" onclick="show_more('WHERE category_id=15',window.serial_number)"
-					     id="show_more_button">
+					<div
+					        class="col-sm-12"
+					        id="showMoreNewsBtn"
+					        data-categorySlug="{{$category->slug}}"
+					        data-page="1"
+					     >
 						<div class="show-more" data-toggle="collapse" data-target="#demo45">
 							<p id="sh_hi">@lang('list.Показать ещё')</p>
 						</div>
@@ -159,4 +163,5 @@
 		</div>
 	</div>
 </div>
+
 @endsection

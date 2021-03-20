@@ -503,6 +503,8 @@
 </body>
 
 <script src="{{asset('js/jquery-3.2.1.min.js')}}"></script>
+<script src="{{asset('js/category.js')}}"></script>
+
 <script src="https://cdn.jsdelivr.net/npm/js-cookie@rc/dist/js.cookie.min.js"></script>
 //
 <script src="{{asset('js/hc-offcanvas-nav.js')}}"></script>
@@ -518,7 +520,6 @@
     });
 </script>
 
-<script type="text/javascript" src="https://ajax.googleapis.com/ajax/libs/jquery/1.8.3/jquery.js"></script>
 <script src="{{asset('js/smoothbox.min.js')}}"></script>
 <script type="text/javascript" src="https://cdnjs.cloudflare.com/ajax/libs/popper.js/1.11.0/umd/popper.min.js"></script>
 <script src="{{asset('js/bootstrap.min.js')}}"></script>

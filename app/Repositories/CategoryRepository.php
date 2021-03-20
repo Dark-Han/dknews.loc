@@ -21,10 +21,21 @@ class CategoryRepository
     {
         $news = $this->getGenerateMainQueryBySlug($slug)
             ->orderBy('date_st', 'DESC')
-            ->paginate(10);
+            ->paginate(100);
         return $news;
     }
 
+    /**
+     * @param $slug
+     * @param $perPage
+     * @return \Illuminate\Contracts\Pagination\LengthAwarePaginator
+     */
+    public function getNewsBySlugAndPerPageValue($slug, $perPage){
+        $news = $this->getGenerateMainQueryBySlug($slug)
+            ->orderBy('date_st', 'DESC')
+            ->paginate($perPage);
+        return $news;
+    }
     /**
      * @param $slug
      * @return \Illuminate\Support\Collection

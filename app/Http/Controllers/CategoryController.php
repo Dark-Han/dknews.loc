@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Repositories\CategoryRepository;
 use App\Services\CategoryService;
 use Illuminate\Http\Request;
 
@@ -17,5 +18,14 @@ class CategoryController extends Controller
             , 'category'
             ,'categoryTopNews'
         ));
+    }
+
+    public function getNewsByPage(Request $request){
+        $categoryRepository=new CategoryRepository();
+        $categoryNews=$categoryRepository->getNewsBySlugAndPerPageValue($request->categorySlug,$request->perPage);
+        $viewWithNews=view('categoryPageNews',compact('categoryNews'))->render();
+        return response()->json([
+            'view'=>$viewWithNews
+        ]);
     }
 }

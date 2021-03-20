@@ -14,6 +14,8 @@ Route::get('/parse','ParserController@parse');
 //архивные новости
 Route::get('/archive/{date}','ArchiveNewsController@index');
 
+//получение новостей по странично
+Route::get('/category/getNewsByPage','CategoryController@getNewsByPage');
 //Фронт
 Route::middleware([Localization::class])->group(function () {
     Route::get('/last-newspaper','NewspapersController@showLastNewspaper');

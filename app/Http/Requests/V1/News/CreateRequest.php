@@ -13,7 +13,7 @@ class CreateRequest extends FormRequest
             'text'=>'required|string',
             'category_id'=>'required|integer',
             'cover'=>'required|string',
-            'language_id'=>'required|integer',
+            'language_id'=>'required|string',
             'disposition_id'=>'required|integer',
             'forever'=>'required|boolean',
             'limit_id'=>'required|integer',

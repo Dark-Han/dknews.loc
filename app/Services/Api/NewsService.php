@@ -10,13 +10,23 @@ use Illuminate\Support\Str;
 class NewsService
 {
 
+    /**
+     * @var iImageHandler
+     */
     private $imageHandler;
 
+    /**
+     * NewsService constructor.
+     * @param iImageHandler $imageHandler
+     */
     public function __construct(iImageHandler $imageHandler)
     {
         $this->imageHandler = $imageHandler;
     }
 
+    /**
+     * @return \Illuminate\Contracts\Pagination\LengthAwarePaginator
+     */
     public function all()
     {
         return News::with([
@@ -30,6 +40,10 @@ class NewsService
             ->paginate(20);
     }
 
+    /**
+     * @param array $data
+     * @return News
+     */
     public function create(array $data): News
     {
         $news = News::create([
@@ -47,10 +61,35 @@ class NewsService
             'date_st' => $data['timestampSt']['date'] . ' ' . $data['timestampSt']['time'],
             'date_en' => $data['timestampEn']['date'] . ' ' . $data['timestampEn']['time']
         ]);
+
         $news->images()->createMany($data['uploadedImages']);
+        $this->addToSlugIdColumnFor($news);
+
         return $this->getWithRelations($news);
     }
 
+    /**
+     * @param $news
+     */
+
+    /**
+     *Используемый пакет для генерации slug
+     *не имеет возможности сразу же добавлять в slug ID только что созданной записи
+     *поэтому после добавления записи нужно ещё раз обновить ранее созданную строку
+     *тогда ID записи будет добавлена в конец SLUG
+     */
+    private function addToSlugIdColumnFor($news)
+    {
+        $newsForRefreshSlug = News::find($news->id);
+        $newsForRefreshSlug->title = $news->title;
+        $newsForRefreshSlug->save();
+    }
+
+    /**
+     * @param array $data
+     * @param int $id
+     * @return News
+     */
     public function update(array $data, int $id): News
     {
         $news = News::find($id);
@@ -71,6 +110,10 @@ class NewsService
         return $this->getWithRelations($news);
     }
 
+    /**
+     * @param $news
+     * @return News
+     */
     private function getWithRelations($news): News
     {
         return $news->load(
@@ -84,11 +127,18 @@ class NewsService
         );
     }
 
+    /**
+     * @param $image
+     * @return string
+     */
     public function uploadImage($image): string
     {
         return $this->imageHandler->put('/news', $image);
     }
 
+    /**
+     * @param $images
+     */
     public function deleteUploadedImagesOfNotCreatedNews($images){
         if(!empty($images->uploadedImages)){
             $images=$images->uploadedImages;

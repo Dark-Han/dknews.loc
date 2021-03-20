@@ -14,7 +14,7 @@ class UpdateRequest extends FormRequest
             'category_id'=>'required|integer',
             'cover'=>'required|string',
             'disposition_id'=>'required|integer',
-            'language_id'=>'required|integer',
+            'language_id'=>'required|string',
             'forever'=>'required|boolean',
             'limit_id'=>'required|integer',
             'timestampSt.date'=>'required|date_format:Y-m-d',

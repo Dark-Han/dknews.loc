@@ -23,7 +23,7 @@ class CategoryController extends Controller
     public function getNewsByPage(Request $request){
         $categoryRepository=new CategoryRepository();
         $categoryNews=$categoryRepository->getNewsBySlugAndPerPageValue($request->categorySlug,$request->perPage);
-        $viewWithNews=view('categoryPageNews',compact('categoryNews'))->render();
+        $viewWithNews=view('categoryPagePaginateNews',compact('categoryNews'))->render();
         return response()->json([
             'view'=>$viewWithNews
         ]);

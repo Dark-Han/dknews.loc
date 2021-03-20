@@ -7,7 +7,7 @@ use App\Services\Parsers\Receivers\NationalBankCurrencyParser;
 
 class CurrencyParseCommand implements iParserCommand {
 
-    public function writeParsedDataToCache(): void
+    public function execute(): void
     {
         $currencyParser=new NationalBankCurrencyParser();
         $parsedData=$currencyParser->getParsedData();

@@ -2,35 +2,40 @@
 
 namespace App\Services\Parsers\Receivers;
 
-use App\Contracts\iParserFromApi;
+use App\Contracts\iParserFromHtml;
 use Illuminate\Support\Facades\Http;
+use PHPHtmlParser\Dom;
 
-class GismeteoWeatherParser implements iParserFromApi
+class GismeteoWeatherParser implements iParserFromHtml
 {
 
-    const URL='https://api.gismeteo.net/v2/weather/current/4368';
-    const PARAMS=['query'=>'алматы'];
-    const HEADERS=[
-        'X-Gismeteo-Token' => '56b30cb255.3443075',
-        'Accept-Encoding' => 'deflate, gzip'
-    ];
-
+    private $url;
+    private $dom;
     private $parsedData;
 
-    public function __construct()
+    public function __construct(string $url)
     {
+        $this->url = $url;
+        $this->dom = new Dom();
         $this->parse();
     }
 
     private function parse()
     {
-        $response = Http::withHeaders(self::HEADERS)->get(self::URL,self::PARAMS);
-        $this->parsedData = $response;
+        $this->dom->loadFromUrl($this->url);
+
+        $svg = $this->dom->find('.tab .img')[0]->innerHtml;
+        $degree = $this->dom->find('.tab .js_value ')[0]->firstChild()->text;
+
+        $this->parsedData = [
+            'svg' => $svg,
+            'degree' => $degree
+        ];
     }
 
     public function getParsedData(): array
     {
-        return [$this->parsedData];
+        return $this->parsedData;
     }
 }
 

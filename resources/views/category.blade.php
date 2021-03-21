@@ -96,7 +96,7 @@
 		</div>
 		<div class="col-sm-12">
 			<div class="main-title wow fadeInUp" style="visibility: visible;">
-				<h4>ВЫБОР ЧИТАТЕЛЕЙ</h4>
+				<h4>@lang('list.ВЫБОР ЧИТАТЕЛЕЙ')</h4>
 			</div>
 		</div>
 		<div class="col-sm-12">
@@ -150,7 +150,7 @@
 					</div>
 					<div class="col-sm-12" onclick="show_hide('sh_hi2')">
 						<div class="show-more" data-toggle="collapse" data-target="#demo2">
-							<p id="sh_hi2">Показать еще</p>
+							<p id="sh_hi2">@lang('list.Показать ещё')</p>
 						</div>
 					</div>
 				</div>

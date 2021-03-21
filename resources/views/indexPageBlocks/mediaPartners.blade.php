@@ -1,6 +1,6 @@
 <div class="col-sm-12">
 	<div class="main-title wow slideInUp" style="visibility: visible;">
-		<h4>Media partners</h4>
+		<h4>@lang('list.Медиа партнёры')</h4>
 	</div>
 </div>
 

@@ -221,7 +221,7 @@
 					<div class="weather-wrap weather-desctop">
 						<div class="weather">
 							<i class="fas fa-temperature-high"></i>
-							<p>Нур-Султан</p>
+							<p>@lang('list.Нур-Султан')</p>
 							<div class="weather-icon" id="weat_icon_nur">
 								{!! $parsedData['weather']['nurSultan']['svg'] !!}
 							</div>
@@ -235,7 +235,7 @@
 					<div class="weather-wrap weather-desctop">
 						<div class="weather">
 							<i class="fas fa-temperature-high"></i>
-							<p>Алматы</p>
+							<p>@lang('list.Алматы')</p>
 							<div class="weather-icon" id="weat_icon_ala">
 								{!! $parsedData['weather']['almaty']['svg'] !!}
 							</div>
@@ -367,13 +367,13 @@
 					<div class="row">
 						<div class="col-xl-4">
 							<div class="dropdown">
-								<button class="dropdown-toggle" data-toggle="dropdown">Газета
+								<button class="dropdown-toggle" data-toggle="dropdown">@lang('list.Газета')
 									<span class="caret"></span></button>
 								<ul class="dropdown-menu">
-									<li><a href="topics.php?id_cat=27">Читайте в номере</a></li>
+									<li><a href="topics.php?id_cat=27">@lang('list.Читайте в номере')</a></li>
 									<li><a onclick="window.open('/last-newspaper')"
-									       style="color: white;cursor: pointer;">Свежий выпуск ДК</a></li>
-									<li><a href="/{{$locale}}/newspapers-archive">Архив газеты</a></li>
+									       style="color: white;cursor: pointer;">@lang('list.Свежий выпуск ДК')</a></li>
+									<li><a href="/{{$locale}}/newspapers-archive">@lang('list.Архив газеты')</a></li>
 								</ul>
 							</div>
 						</div>
@@ -406,7 +406,7 @@
 							        id="dropdownMenuLink" data-toggle="dropdown" aria-haspopup="true"
 							        aria-expanded="false"
 							        style="background-color: #172f47;font:15px 'RCB',sans-serif;margin-top: 6px;">
-								Еще
+								@lang('list.Ещё')
 							</button>
 							<div class="dropdown-menu dropdown-right" aria-labelledby="dropdownMenuLink">
 								@for($i=8;$i<$headerCategories->count();$i++)
@@ -426,7 +426,7 @@
 							<div class="row weather-mob">
 								<div class="col-6">
 									<div class="weather">
-										<p>Нур-Султан</p>
+										<p>@lang('list.Нур-Султан')</p>
 										<div class="weather-icon weat_icon_nur-mob">
 
 										</div>
@@ -436,7 +436,7 @@
 
 								<div class="col-6">
 									<div class="weather">
-										<p>Алматы</p>
+										<p>@lang('list.Алматы')</p>
 										<div class="weather-icon weat_icon_ala-mob">
 
 										</div>
@@ -495,23 +495,23 @@
 				<div class="col-sm-3">
 					<div class="fot-menu">
 						<ul>
-							<li><a href="about-us.php">О нас</a></li>
-							<li><a href="ads.php">Реклама</a></li>
-							<li><a href="rights-info.php">Правовая информация</a></li>
-							<li><a href="contacts.php">Контакты</a></li>
-							<li><a href="site-map.php">Карта сайта</a></li>
+							<li><a href="about-us.php">@lang('list.О нас')</a></li>
+							<li><a href="ads.php">@lang('list.Реклама')</a></li>
+							<li><a href="rights-info.php">@lang('list.Правовая информация')</a></li>
+							<li><a href="contacts.php">@lang('list.Контакты')</a></li>
+							<li><a href="site-map.php">@lang('list.Карта сайта')</a></li>
 						</ul>
 					</div>
 				</div>
 				<div class="col-sm-3">
 					<div class="fot-title">
-						<h6>ПОДПИСКА НА НОВОСТИ </h6>
+						<h6>@lang('list.ПОДПИСКА НА НОВОСТИ')</h6>
 					</div>
 					<div class="fot-text">
-						<p>Подписывайтесь на наши новости и оставайтесь в курсе последних событий</p>
+						<p>@lang('list.Подписывайтесь на наши новости и оставайтесь в курсе последних событий')</p>
 					</div>
 					<div class="fot-form">
-						<input type="text" id="v_email" placeholder="Ваша почта">
+						<input type="text" id="v_email" placeholder="@lang('list.Ваша почта')">
 						<button onclick="podpiska(v_email.value)"></button>
 					</div>
 					<span id="_zero_52144">
@@ -536,7 +536,7 @@
 	<div class="row wow fadeInUp">
 		<div class="col-sm-6">
 			<div class="rights">
-				<p>2006 - 2021 © Деловой Казахстан. 16+</p>
+				<p>2006 - 2021 © @lang('list.Ваша почта'). 16+</p>
 			</div>
 		</div>
 		<div class="col-sm-6">
@@ -554,7 +554,7 @@
 <script src="{{asset('js/category.js')}}"></script>
 
 <script src="https://cdn.jsdelivr.net/npm/js-cookie@rc/dist/js.cookie.min.js"></script>
-//
+
 <script src="{{asset('js/hc-offcanvas-nav.js')}}"></script>
 
 <script>

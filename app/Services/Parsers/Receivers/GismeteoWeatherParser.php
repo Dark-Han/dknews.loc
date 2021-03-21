@@ -3,7 +3,6 @@
 namespace App\Services\Parsers\Receivers;
 
 use App\Contracts\iParserFromHtml;
-use Illuminate\Support\Facades\Http;
 use PHPHtmlParser\Dom;
 
 class GismeteoWeatherParser implements iParserFromHtml
@@ -25,12 +24,24 @@ class GismeteoWeatherParser implements iParserFromHtml
         $this->dom->loadFromUrl($this->url);
 
         $svg = $this->dom->find('.tab .img')[0]->innerHtml;
-        $degree = $this->dom->find('.tab .js_value ')[0]->firstChild()->text;
+        $degree = (int)$this->dom->find('.tab .js_value ')[0]->firstChild()->text;
 
         $this->parsedData = [
             'svg' => $svg,
-            'degree' => $degree
+            'degree' => $this->convertDegreeToCelci($degree)
         ];
+    }
+
+    private function convertDegreeToCelci($degree)
+    {
+        if ($degree > 0) {
+            $degree = '+' . $degree;
+        }
+        if ($degree < 0) {
+            $degree = '-' . $degree;
+        }
+
+        return $degree;
     }
 
     public function getParsedData(): array

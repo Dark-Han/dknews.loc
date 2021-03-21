@@ -25,6 +25,8 @@ class ParserController extends Controller
         $oilParserCommand = new OilParseCommand();
         $parsedData['oil']=$oilParserCommand->getParsedData();
 
-        cache(['parsedData'=>$parsedData],now()->addMinutes(1));
+        cache(['parsedData'=>$parsedData],now()->addMinutes(30));
+
+        dd(cache('parsedData'));
     }
 }

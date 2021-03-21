@@ -187,19 +187,19 @@
 							@foreach($languages as $lng)
 							@if($locale===$lng->id)
 							<li><a
-							        href="/{{strtolower($lng->name)}}"
-							        class='active'
-							        data-id='{{$lng->id}}'
-							        >{{$lng->name}}
-							     </a>
+									href="/{{strtolower($lng->name)}}"
+									class='active'
+									data-id='{{$lng->id}}'
+							>{{$lng->name}}
+							</a>
 							</li>
 							@else
 							<li><a
-							        href="/{{strtolower($lng->name)}}"
-							        data-id='{{$lng->id}}'
-							     >
-							        {{$lng->name}}
-							     </a>
+									href="/{{strtolower($lng->name)}}"
+									data-id='{{$lng->id}}'
+							>
+								{{$lng->name}}
+							</a>
 							</li>
 							@endif
 							@endforeach
@@ -223,9 +223,11 @@
 							<i class="fas fa-temperature-high"></i>
 							<p>Нур-Султан</p>
 							<div class="weather-icon" id="weat_icon_nur">
-
+								{!! $parsedData['weather']['nurSultan']['svg'] !!}
 							</div>
-							<p id="weat_nur"></p>
+							<p id="weat_nur">
+								{{$parsedData['weather']['nurSultan']['degree']}}
+							</p>
 						</div>
 					</div>
 				</div>
@@ -235,9 +237,11 @@
 							<i class="fas fa-temperature-high"></i>
 							<p>Алматы</p>
 							<div class="weather-icon" id="weat_icon_ala">
-
+								{!! $parsedData['weather']['almaty']['svg'] !!}
 							</div>
-							<p id="weat_ala"></p>
+							<p id="weat_ala">
+								{{$parsedData['weather']['almaty']['degree']}}
+							</p>
 						</div>
 					</div>
 				</div>
@@ -247,20 +251,20 @@
 							@foreach($languages as $lng)
 							@if($locale===$lng->id)
 							<li><a
-							        href="/{{strtolower($lng->name)}}"
-							        class='active'
-							        data-id='{{$lng->id}}'
-							        >
-							        {{$lng->name}}
-							    </a>
+									href="/{{strtolower($lng->name)}}"
+									class='active'
+									data-id='{{$lng->id}}'
+							>
+								{{$lng->name}}
+							</a>
 							</li>
 							@else
 							<li><a
-							        href="/{{strtolower($lng->name)}}"
-							        data-id='{{$lng->id}}'
-							        >
-							        {{$lng->name}}
-							    </a>
+									href="/{{strtolower($lng->name)}}"
+									data-id='{{$lng->id}}'
+							>
+								{{$lng->name}}
+							</a>
 							</li>
 							@endif
 							@endforeach
@@ -290,26 +294,70 @@
 				</div>
 				<div class="col-xl-2 col-sm-2">
 					<div class="currency currency-desktop kurs kurs-2">
-						<p id="hang"></p>
-						<p id="ftse"></p>
-						<p id="dow"></p>
-						<p id="kase"></p>
+						<p id="hang">
+							<img src="{{ asset($parsedData['stockIndices']['sse']['index']) }}" />
+							SSE
+							{{ $parsedData['stockIndices']['sse']['value'] }}
+						</p>
+						<p id="ftse">
+							<img src="{{ asset($parsedData['stockIndices']['ftse']['index']) }}" />
+							FTSE 100
+							{{ $parsedData['stockIndices']['ftse']['value'] }}
+						</p>
+						<p id="dow">
+							<img src="{{ asset($parsedData['stockIndices']['dow']['index']) }}" />
+							Dow Jones
+							{{ $parsedData['stockIndices']['dow']['value'] }}
+						</p>
+						<p id="kase">
+							<img src="{{ asset($parsedData['stockIndices']['kase']['index']) }}" />
+							KASE
+							{{ $parsedData['stockIndices']['kase']['value'] }}
+						</p>
 					</div>
 				</div>
 				<div class="col-xl-2 col-sm-2 p-0" style='padding:0px !important'>
 					<div class="currency currency-desktop kurs-2">
-						<p id="brent"></p>
-						<p id="wti"></p>
+						<p id="brent">
+							<img src="{{ asset($parsedData['oil']['brent']['index']) }}" />
+							Brent
+							{{ $parsedData['oil']['brent']['value'] }}
+						</p>
+						<p id="wti">
+							<img src="{{ asset($parsedData['oil']['wti']['index']) }}" />
+							WTI
+							{{ $parsedData['oil']['wti']['value'] }}
+						</p>
 						<p id="gold"></p>
-						<p id="ptc"></p>
+						<p id="ptc">
+							<img src="{{ asset($parsedData['stockIndices']['ptc']['index']) }}" />
+							PTC
+							{{ $parsedData['stockIndices']['ptc']['value'] }}
+						</p>
 					</div>
 				</div>
 				<div class="col-sm-1 p-0">
 					<div class="currency currency-desktop kurs-2">
-						<p id="usa"></p>
-						<p id="rub"></p>
-						<p id="eur"></p>
-						<p id="cny"></p>
+						<p id="usa">
+							<img src="{{ $parsedData['currency']['USD']['index'] }}" />
+							USD
+							{{ $parsedData['currency']['USD']['description'] }}
+						</p>
+						<p id="rub">
+							<img src="{{ $parsedData['currency']['RUB']['index'] }}" />
+							RUB
+							{{ $parsedData['currency']['RUB']['description'] }}
+						</p>
+						<p id="eur">
+							<img src="{{ $parsedData['currency']['EUR']['index'] }}" />
+							EUR
+							{{ $parsedData['currency']['EUR']['description'] }}
+						</p>
+						<p id="cny">
+							<img src="{{ $parsedData['currency']['CNY']['index'] }}" />
+							CNY
+							{{ $parsedData['currency']['CNY']['description'] }}
+						</p>
 					</div>
 				</div>
 				<div class="col-xl-4 col-sm-4">
@@ -345,12 +393,12 @@
 			<div class="menu">
 				<ul>
 					@foreach($headerCategories as $i=>$category)
-                        @php
-                            if($i>7){
-                                break;
-                            }
-                        @endphp
-					<li><a href="/{{"$locale/$category->slug"}}">{{$category->name}}</a></li>
+					@php
+					if($i>7){
+					break;
+					}
+					@endphp
+					<li><a href="/{{" $locale/$category->slug"}}">{{$category->name}}</a></li>
 					@endforeach
 					<li>
 						<div class="dropdown show">
@@ -361,12 +409,12 @@
 								Еще
 							</button>
 							<div class="dropdown-menu dropdown-right" aria-labelledby="dropdownMenuLink">
-							    @for($i=8;$i<$headerCategories->count();$i++)
-                                 <a class="dropdown-item"
-                                    href="/{{"$locale/$headerCategories[$i]->slug"}}"
-                                    style="color: white">{{$headerCategories[$i]->name}}</a>
-                                @endfor
-                            </div>
+								@for($i=8;$i<$headerCategories->count();$i++)
+								<a class="dropdown-item"
+								   href="/{{" $locale/$headerCategories[$i]->slug"}}"
+								style="color: white">{{$headerCategories[$i]->name}}</a>
+								@endfor
+							</div>
 						</div>
 					</li>
 				</ul>

@@ -25,11 +25,13 @@ class LayoutComposer
         $firstBanner = BannerWeb::where('serial_number_id', 1)->first();
         $links = Link::with('linkTypes')->get();
         $categories=$this->categoryService->getHeaderCategories();
+        $parsedData=cache('parsedData');
 
         $view->with('locale',App::getLocale());
         $view->with('languages', $languages);
         $view->with('firstBanner', $firstBanner);
         $view->with('links', $links);
         $view->with('headerCategories', $categories);
+        $view->with('parsedData', $parsedData);
     }
 }

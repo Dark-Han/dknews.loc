@@ -11,33 +11,32 @@ use Illuminate\Support\Facades\Http;
  */
 class NationalBankCurrencyParser implements iParserFromApi
 {
+
+    /**
+     * @var string
+     */
+    private $url;
+    /**
+     * @var array
+     */
+    private $params;
+    /**
+     * @var array
+     */
+    private $parsedData = [];
+
     /**
      *
      */
-    const URL = 'https://nationalbank.kz/rss/get_rates.cfm';
-    /**
-     * @var
-     */
-    private $params;
-
+    const NEEDED_CURRENCY = ['EUR', 'USD', 'RUB', 'CNY'];
     /**
      * NationalBankCurrencyParser constructor.
      */
-    public function __construct()
+    public function __construct(string $url, array $params = [])
     {
-        $this->setParams();
+        $this->url = $url;
+        $this->params = $params;
         $this->parse();
-    }
-
-
-    /**
-     *
-     */
-    private function setParams():void{
-        $this->params=[
-            'fdate' => date('d.m.Y'),
-            'switch' => 'russian'
-        ];
     }
 
     /**
@@ -45,8 +44,36 @@ class NationalBankCurrencyParser implements iParserFromApi
      */
     private function parse()
     {
-        $response = Http::get(self::URL,$this->params);
-        $this->parsedData = $response;
+        $response = Http::get($this->url, $this->params);
+        $xmlTextResult = $response->body();
+        $xmlArray = new \SimpleXMLElement($xmlTextResult);
+        foreach ($xmlArray as $item) {
+            if (in_array($item->title, self::NEEDED_CURRENCY)) {
+                $this->writeToParsedData($item);
+            }
+            if ($this->isCountOfParsedDataEqualToNeededCurrencyCount()) {
+                break;
+            }
+        }
+    }
+
+    /**
+     * @param $item
+     */
+    private function writeToParsedData($item)
+    {
+        $currencyName = (string)$item->title;
+        $this->parsedData[$currencyName]['index'] = (string)$item->index;
+        $this->parsedData[$currencyName]['title'] = $currencyName;
+        $this->parsedData[$currencyName]['description'] = (float)$item->description;
+    }
+
+    /**
+     * @return bool
+     */
+    private function isCountOfParsedDataEqualToNeededCurrencyCount()
+    {
+        return count($this->parsedData) === count(self::NEEDED_CURRENCY);
     }
 
     /**
@@ -54,7 +81,7 @@ class NationalBankCurrencyParser implements iParserFromApi
      */
     public function getParsedData(): array
     {
-        return [$this->parsedData->getBody()];
+        return $this->parsedData;
     }
 
 }

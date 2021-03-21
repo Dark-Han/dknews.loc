@@ -13,10 +13,11 @@ class ParserController extends Controller
 //        $weatherParserCommand=new WeatherParseCommand();
 //        $weatherParserCommand->execute();
 
-        $stockIndicesParserCommand = new StockIndicesParseCommand();
-        $stockIndicesParserCommand->execute();
+//        $stockIndicesParserCommand = new StockIndicesParseCommand();
+//        $stockIndicesParserCommand->execute();
 
 //        $currencyParserCommand=new CurrencyParseCommand();
-//        $currencyParserCommand->writeParsedDataToCache();
+//        $currencyParserCommand->execute();
+
     }
 }

@@ -9,9 +9,14 @@ class CurrencyParseCommand implements iParserCommand {
 
     public function execute(): void
     {
-        $currencyParser=new NationalBankCurrencyParser();
+        $currencyParser = new NationalBankCurrencyParser(
+            'https://nationalbank.kz/rss/get_rates.cfm',
+            [
+                'fdate' => date('d.m.Y')
+                , 'switch' => 'russian'
+            ]
+        );
         $parsedData=$currencyParser->getParsedData();
-        dd($parsedData);
     }
 }
 

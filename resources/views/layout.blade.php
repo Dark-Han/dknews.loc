@@ -295,22 +295,22 @@
 				<div class="col-xl-2 col-sm-2">
 					<div class="currency currency-desktop kurs kurs-2">
 						<p id="hang">
-							<img src="{{ asset($parsedData['stockIndices']['sse']['index']) }}" />
+							<img src="{{ $parsedData['stockIndices']['sse']['index'] }}" />
 							SSE
 							{{ $parsedData['stockIndices']['sse']['value'] }}
 						</p>
 						<p id="ftse">
-							<img src="{{ asset($parsedData['stockIndices']['ftse']['index']) }}" />
+							<img src="{{ $parsedData['stockIndices']['ftse']['index'] }}" />
 							FTSE 100
 							{{ $parsedData['stockIndices']['ftse']['value'] }}
 						</p>
 						<p id="dow">
-							<img src="{{ asset($parsedData['stockIndices']['dow']['index']) }}" />
+							<img src="{{ $parsedData['stockIndices']['dow']['index'] }}" />
 							Dow Jones
 							{{ $parsedData['stockIndices']['dow']['value'] }}
 						</p>
 						<p id="kase">
-							<img src="{{ asset($parsedData['stockIndices']['kase']['index']) }}" />
+							<img src="{{ $parsedData['stockIndices']['kase']['index'] }}" />
 							KASE
 							{{ $parsedData['stockIndices']['kase']['value'] }}
 						</p>
@@ -319,18 +319,18 @@
 				<div class="col-xl-2 col-sm-2 p-0" style='padding:0px !important'>
 					<div class="currency currency-desktop kurs-2">
 						<p id="brent">
-							<img src="{{ asset($parsedData['oil']['brent']['index']) }}" />
+							<img src="{{ $parsedData['oil']['brent']['index'] }}" />
 							Brent
 							{{ $parsedData['oil']['brent']['value'] }}
 						</p>
 						<p id="wti">
-							<img src="{{ asset($parsedData['oil']['wti']['index']) }}" />
+							<img src="{{ $parsedData['oil']['wti']['index'] }}" />
 							WTI
 							{{ $parsedData['oil']['wti']['value'] }}
 						</p>
 						<p id="gold"></p>
 						<p id="ptc">
-							<img src="{{ asset($parsedData['stockIndices']['ptc']['index']) }}" />
+							<img src="{{ $parsedData['stockIndices']['ptc']['index'] }}" />
 							PTC
 							{{ $parsedData['stockIndices']['ptc']['value'] }}
 						</p>

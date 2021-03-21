@@ -14,7 +14,7 @@
 						<img src="{{"/storage/".$category->news[0]->cover}}" class="img-fluid" alt="">
 						<div class="date">
 							<p>
-							    {{$category->news[0]->date_st}}
+							    {{formatDate($category->news[0]->date_st)}}
 							    <span>
 							    <img src="images/view-icon.png" alt="">
 							        {{$category->news[0]->seen}}
@@ -35,7 +35,7 @@
 						</div>
 						<div class="text-block">
 							<div class="date">
-								<p>{{$news->date_st}}<span><img src="images/view-icon.png" alt="">{{$news->seen}}</span></p>
+								<p>{{formatDate($news->date_st)}}<span><img src="images/view-icon.png" alt="">{{$news->seen}}</span></p>
 							</div>
 							<h6>{{$news->title}}</h6>
 						</div>

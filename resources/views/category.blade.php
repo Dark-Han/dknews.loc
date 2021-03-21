@@ -26,7 +26,7 @@
 						@foreach($categoryTopNews as $news)
 							<div class="news-lent-item">
 								<div class="date">
-									<p>{{$news->date_st}}<span><img src="images/view-icon.png" alt="">{{$news->seen}}</span>
+									<p>{{formatDate($news->date_st)}}<span><img src="images/view-icon.png" alt="">{{$news->seen}}</span>
 									</p>
 								</div>
 								<a href="{{"/$locale/$news->categorySlug/$news->slug"}}">{{$news->title}}</a>
@@ -50,7 +50,7 @@
                                                     <img src='{{asset("storage/$news->cover")}}' class="img-fluid" alt="">
                                                 </div>
                                                 <div class="date">
-                                                    <p>{{$news->date_st}}<span><img src="images/view-icon.png" alt="">{{$news->seen}}</span>
+                                                    <p>{{formatDate($news->date_st)}}<span><img src="images/view-icon.png" alt="">{{$news->seen}}</span>
                                                     </p>
                                                 </div>
                                                 <h6>{{$news->title}}</h6>
@@ -69,7 +69,7 @@
 									<img src='{{asset("storage/".$categoryNews[$i]->cover)}}' class="img-fluid" alt="">
 								</div>
 								<div class="date">
-									<p>{{$categoryNews[$i]->date_st}}<span><img src="images/view-icon.png" alt="">{{$categoryNews[$i]->seen}}</span></p>
+									<p>{{formatDate($categoryNews[$i]->date_st)}}<span><img src="images/view-icon.png" alt="">{{$categoryNews[$i]->seen}}</span></p>
 								</div>
 								<h6>{{$categoryNews[$i]->title}}</h6>
 							</a>

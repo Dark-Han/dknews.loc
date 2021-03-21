@@ -15,7 +15,7 @@
 			<img src="{{"/storage/$news->cover"}}" class="img-fluid" alt="">
 		</div>
 		<div class="date">
-			<p>{{$news->date_st}}<span><img src="images/view-icon.png" alt="">{{$news->seen}}</span>
+			<p>{{formatDate($news->date_st)}}<span><img src="images/view-icon.png" alt="">{{$news->seen}}</span>
 			</p>
 		</div>
 		<p>{{$news->title}}</p>

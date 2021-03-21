@@ -27,7 +27,7 @@
 									<p>
 										<span style="font-weight: bold;">{{$journal->name}}</span>
 										<br>
-										{{$journal->release_date}}</p>
+										{{ substr(formatDate($journal->release_date),0,-7)}}</p>
 								</a>
 							</div>
 						</div>

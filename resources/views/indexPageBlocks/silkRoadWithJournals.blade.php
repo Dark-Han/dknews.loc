@@ -13,7 +13,7 @@
 					<a href="{{ "/$locale/$silkAndRoadNews->slug/".$silkAndRoadNews->news[0]->slug }}">
 						<img src="/storage/{{$silkAndRoadNews->news[0]->cover}}" class="img-fluid" alt="">
 						<div class="date">
-							<p>{{$silkAndRoadNews->news[0]->date_st}}<span><img src="images/view-icon.png" alt="">{{$silkAndRoadNews->news[0]->seen}}</span></p>
+							<p>{{formatDate($silkAndRoadNews->news[0]->date_st)}}<span><img src="images/view-icon.png" alt="">{{$silkAndRoadNews->news[0]->seen}}</span></p>
 						</div>
 						<h6>{{$silkAndRoadNews->news[0]->title}}</h6>
 					</a>
@@ -29,7 +29,7 @@
 						</div>
 						<div class="text-block">
 							<div class="date">
-								<p>{{$news->date_st}}<span><img src="images/view-icon.png" alt="">{{$news->seen}}</span></p>
+								<p>{{formatDate($news->date_st)}}<span><img src="images/view-icon.png" alt="">{{$news->seen}}</span></p>
 							</div>
 							<h6>{{$news->title}}</h6>
 						</div>

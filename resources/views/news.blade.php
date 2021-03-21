@@ -21,7 +21,7 @@
 					</div>
 					<div class="inner-news">
 						<div class="date">
-							<p>{{$news->date_st}}<span><img src="images/view-icon.png" alt="">{{$news->seen}}</span></p>
+							<p>{{formatDate($news->date_st)}}<span><img src="images/view-icon.png" alt="">{{$news->seen}}</span></p>
 						</div>
 					</div>
 					<div class="inner-text">
@@ -38,7 +38,7 @@
 						@foreach($mostPopularNews as $news)
 						<div class="news-lent-item">
 							<div class="date">
-								<p>{{$news->date_st}}<span><img src="images/view-icon.png" alt="">{{$news->seen}}</span>
+								<p>{{formatDate($news->date_st)}}<span><img src="images/view-icon.png" alt="">{{$news->seen}}</span>
 								</p>
 							</div>
 							<a href="{{"/$locale/$news->categorySlug/".$news->slug}}"

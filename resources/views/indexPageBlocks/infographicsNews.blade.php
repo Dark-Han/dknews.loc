@@ -15,7 +15,7 @@
 				<div class="diagram-news">
 					<a href="{{"/$locale/$category->slug/$news->slug"}}">
 						<div class="date">
-							<p>{{$news->date_st}}<span><img src="images/view-icon.png" alt="">{{$news->seen}}</span></p>
+							<p>{{formatDate($news->date_st)}}<span><img src="images/view-icon.png" alt="">{{$news->seen}}</span></p>
 						</div>
 						<h6>{{$news->title}}</h6>
 					</a>

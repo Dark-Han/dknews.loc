@@ -5,7 +5,7 @@
 		<img src="{{asset('storage/'.$topNews[0]->cover)}}" alt="" class="img-top-news"
 		     style="width: 100% !important;height:100%">
 		<div class="big-news-caption">
-			<p>Финансы <span><img src="images/view-icon-white.png" alt="">{{$topNews[0]->seen}}</span></p>
+			<p>{{$topNews[0]->categoryName}}<span><img src="images/view-icon-white.png" alt="">{{$topNews[0]->seen}}</span></p>
 			<h5>{{$topNews[0]->title}}</h5>
 		</div>
 		</a>
@@ -21,7 +21,7 @@
 		<img src="{{asset('storage/'.$topNews[$i]->cover)}}" alt="" class="img-top-news"
 		     style="width: 100% !important;height:100%">
 		<div class="big-news-caption">
-			<p>Общество <span><img src="images/view-icon-white.png" alt="">{{$topNews[$i]->seen}}</span></p>
+			<p>{{$topNews[$i]->categoryName}}<span><img src="images/view-icon-white.png" alt="">{{$topNews[$i]->seen}}</span></p>
 			<h5>{{$topNews[$i]->title}}</h5>
 		</div>
 		</a>
@@ -38,7 +38,7 @@
 		<img src="{{asset('storage/'.$topNews[$i]->cover)}}" alt="" class="img-top-news"
 		     style="width: 100% !important;height:100%">
 		<div class="big-news-caption">
-			<p>Есть мнение! <span><img src="images/view-icon-white.png" alt="">{{$topNews[$i]->seen}}</span></p>
+			<p>{{$topNews[$i]->categoryName}}<span><img src="images/view-icon-white.png" alt="">{{$topNews[$i]->seen}}</span></p>
 			<h5>{{$topNews[$i]->title}}</h5>
 		</div>
 		</a>

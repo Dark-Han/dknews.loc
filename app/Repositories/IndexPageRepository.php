@@ -56,9 +56,16 @@ class IndexPageRepository
     private function getGeneratedQueryFromDispositionIdArr($dispositionIds)
     {
         $categorySlugColumn = CategoryColumnGenerater::getSlugColumn();
+        $categoriesNameColumn=CategoryColumnGenerater::getNameColumn();
         $query = DB::table('news')
             ->join('categories', 'news.category_id', '=', 'categories.id')
-            ->select('news.cover', 'news.title', 'news.seen', 'news.slug', "categories.$categorySlugColumn as categorySlug")
+            ->select('news.cover'
+                , 'news.title'
+                , 'news.seen'
+                , 'news.slug'
+                , "categories.$categorySlugColumn as categorySlug"
+                , "categories.$categoriesNameColumn as categoryName"
+            )
             ->whereIn('news.disposition_id', $dispositionIds)
             ->where('news.language_id', App::getLocale())
             ->orderBy('date_st', 'DESC');

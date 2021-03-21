@@ -4,7 +4,7 @@ namespace App\Contracts;
 
 interface iParserCommand{
 
-    public function execute():void ;
+    public function getParsedData():array;
 
 }
 

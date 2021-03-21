@@ -10,7 +10,7 @@ use App\Services\Parsers\Receivers\StockIndicesParsers\TraidingviewLinkParser;
 class StockIndicesParseCommand implements iParserCommand
 {
 
-    public function execute(): void
+    public function getParsedData(): array
     {
         $traidingLinkParser = new TraidingviewLinkParser('https://ru.tradingview.com/markets/indices/quotes-major/');
         $traidingLinkParsedData = $traidingLinkParser->getParsedData();
@@ -22,6 +22,7 @@ class StockIndicesParseCommand implements iParserCommand
         $kaseLinkParsedData = $kaseLinkParser->getParsedData();
 
         $stockIndicesData=array_merge($traidingLinkParsedData,$investfundsLinkParsedData,$kaseLinkParsedData);
+        return $stockIndicesData;
     }
 }
 

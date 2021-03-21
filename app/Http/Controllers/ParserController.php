@@ -11,16 +11,20 @@ class ParserController extends Controller
 {
     public function parse()
     {
+        $parsedData=[];
+
         $weatherParserCommand = new WeatherParseCommand();
-        $weatherParserCommand->execute();
+        $parsedData['weather']=$weatherParserCommand->getParsedData();
 
         $stockIndicesParserCommand = new StockIndicesParseCommand();
-        $stockIndicesParserCommand->execute();
+        $parsedData['stockIndices']=$stockIndicesParserCommand->getParsedData();
 
         $currencyParserCommand = new CurrencyParseCommand();
-        $currencyParserCommand->execute();
+        $parsedData['currency']=$currencyParserCommand->getParsedData();
 
         $oilParserCommand = new OilParseCommand();
-        $oilParserCommand->execute();
+        $parsedData['oil']=$oilParserCommand->getParsedData();
+
+        cache(['parsedData'=>$parsedData],now()->addMinutes(1));
     }
 }

@@ -12,6 +12,9 @@ class TraidingviewLinkParser implements iParserFromHtml
     private $dom;
     private $parsedData;
 
+    const UP_ICON_PATH = '/images/st_up.svg';
+    const DOWN_ICON_PATH = '/images/st_down.svg';
+
     public function __construct(string $url)
     {
         $this->url = $url;
@@ -29,35 +32,47 @@ class TraidingviewLinkParser implements iParserFromHtml
 
     private function setFtseIndex()
     {
-        $index = $this->dom->find('[data-symbol="TVC:UKX"] td')[3]->innerHtml;
+        $index = (float)$this->dom->find('[data-symbol="TVC:UKX"] td')[3]->innerHtml;
         $value = (float)$this->dom->find('[data-symbol="TVC:UKX"] td')[1]->innerHtml;
         $value = number_format($value, 2, '.', '');
         $this->parsedData['ftse'] = [
-            'index' => $index,
+            'index' => $this->getIconFromIndexValue($index),
             'value' => $value
         ];
     }
 
     private function setDowIndex()
     {
-        $index = $this->dom->find('[data-symbol="DJ:DJI"] td')[3]->innerHtml;
+        $index = (float)$this->dom->find('[data-symbol="DJ:DJI"] td')[3]->innerHtml;
         $value = (float)$this->dom->find('[data-symbol="DJ:DJI"] td')[1]->innerHtml;
         $value = number_format($value, 2, '.', '');
         $this->parsedData['dow'] = [
-            'index' => $index,
+            'index' => $this->getIconFromIndexValue($index),
             'value' => $value
         ];
     }
 
     private function setSseIndex()
     {
-        $index = $this->dom->find('[data-symbol="TVC:SHCOMP"] td')[3]->innerHtml;
+        $index = (float)$this->dom->find('[data-symbol="TVC:SHCOMP"] td')[3]->innerHtml;
         $value = (float)$this->dom->find('[data-symbol="TVC:SHCOMP"] td')[1]->innerHtml;
         $value = number_format($value, 2, '.', '');
         $this->parsedData['sse'] = [
-            'index' => $index,
+            'index' => $this->getIconFromIndexValue($index),
             'value' => $value
         ];
+    }
+
+    private function getIconFromIndexValue($index)
+    {
+        if ($index > 0) {
+            return self::UP_ICON_PATH;
+        }
+        if ($index < 0) {
+            return self::DOWN_ICON_PATH;
+        }
+
+        return '';
     }
 
     public function getParsedData(): array

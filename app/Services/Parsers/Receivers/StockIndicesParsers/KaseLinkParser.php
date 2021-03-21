@@ -11,6 +11,9 @@ class KaseLinkParser implements iParserFromHtml
     private $dom;
     private $parsedData;
 
+    const UP_ICON_PATH = '/images/st_up.svg';
+    const DOWN_ICON_PATH = '/images/st_down.svg';
+
     public function __construct(string $url)
     {
         $this->url = $url;
@@ -21,12 +24,24 @@ class KaseLinkParser implements iParserFromHtml
     private function parse()
     {
         $this->dom->loadFromUrl($this->url);
-        $index = $this->dom->find('.h1-block .h1-block__indicator')[1]->text;
+        $index = (float)$this->dom->find('.h1-block .h1-block__indicator')[1]->text;
         $value = $this->dom->find('.h1-block .h1-block__indicator')[0]->text;
         $this->parsedData['kase'] = [
-            'index' => $index,
+            'index' => $this->getIconFromIndexValue($index),
             'value' => $value
         ];
+    }
+
+    private function getIconFromIndexValue($index)
+    {
+        if ($index > 0) {
+            return self::UP_ICON_PATH;
+        }
+        if ($index < 0) {
+            return self::DOWN_ICON_PATH;
+        }
+
+        return '';
     }
 
     public function getParsedData(): array

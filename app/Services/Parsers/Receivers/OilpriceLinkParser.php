@@ -12,6 +12,9 @@ class OilpriceLinkParser implements iParserFromHtml
     private $dom;
     private $parsedData;
 
+    const UP_ICON_PATH = '/images/st_up.svg';
+    const DOWN_ICON_PATH = '/images/st_down.svg';
+
     public function __construct(string $url)
     {
         $this->url = $url;
@@ -28,22 +31,34 @@ class OilpriceLinkParser implements iParserFromHtml
 
     private function parseBrent()
     {
-        $index = $this->dom->find('[data-spread="Crude Oil Brent"] .change_amount')[0]->innerHtml;
+        $index = (float)$this->dom->find('[data-spread="Crude Oil Brent"] .change_amount')[0]->innerHtml;
         $value = $this->dom->find('[data-spread="Crude Oil Brent"] .value')[0]->innerHtml;
         $this->parsedData['brent'] = [
-            'index' => (float)$index,
+            'index' => $this->getIconFromIndexValue($index),
             'value' => (float)$value
         ];
     }
 
     private function parseWti()
     {
-        $index = $this->dom->find('[data-spread="Crude Oil WTI"] .change_amount')[0]->innerHtml;
+        $index = (float)$this->dom->find('[data-spread="Crude Oil WTI"] .change_amount')[0]->innerHtml;
         $value = $this->dom->find('[data-spread="Crude Oil WTI"] .value')[0]->innerHtml;
         $this->parsedData['wti'] = [
-            'index' => (float)$index,
+            'index' => $this->getIconFromIndexValue($index),
             'value' => (float)$value
         ];
+    }
+
+    private function getIconFromIndexValue($index)
+    {
+        if ($index > 0) {
+            return self::UP_ICON_PATH;
+        }
+        if ($index < 0) {
+            return self::DOWN_ICON_PATH;
+        }
+
+        return '';
     }
 
     public function getParsedData(): array

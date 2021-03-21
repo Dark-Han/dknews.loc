@@ -25,6 +25,9 @@ class NationalBankCurrencyParser implements iParserFromApi
      */
     private $parsedData = [];
 
+    const UP_ICON_PATH = '/images/st_up.svg';
+    const DOWN_ICON_PATH = '/images/st_down.svg';
+
     /**
      *
      */
@@ -63,7 +66,7 @@ class NationalBankCurrencyParser implements iParserFromApi
     private function writeToParsedData($item)
     {
         $currencyName = (string)$item->title;
-        $this->parsedData[$currencyName]['index'] = (string)$item->index;
+        $this->parsedData[$currencyName]['index'] = $this->getIconFromIndexValue((string)$item->index);
         $this->parsedData[$currencyName]['title'] = $currencyName;
         $this->parsedData[$currencyName]['description'] = (float)$item->description;
     }
@@ -74,6 +77,18 @@ class NationalBankCurrencyParser implements iParserFromApi
     private function isCountOfParsedDataEqualToNeededCurrencyCount()
     {
         return count($this->parsedData) === count(self::NEEDED_CURRENCY);
+    }
+
+    private function getIconFromIndexValue($index)
+    {
+        if ($index === 'UP') {
+            return self::UP_ICON_PATH;
+        }
+        if ($index === 'DOWN') {
+            return self::DOWN_ICON_PATH;
+        }
+
+        return '';
     }
 
     /**

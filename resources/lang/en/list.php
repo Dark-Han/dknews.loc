@@ -17,7 +17,7 @@ return [
     'Газета'=>'Newspaper',
     'ПОДПИСКА НА НОВОСТИ'=>'SUBSCRIBE TO NEWS',
     'Подписывайтесь на наши новости и оставайтесь в курсе последних событий'=>'Subscribe to our news and stay updated on the latest events',
-    'Выбор читателей'=>'Readers\' Choice',
+    'Выбор читателей'=>'Readers Choice',
     'ВЫБОР ЧИТАТЕЛЕЙ'=>'CHOICE OF READERS',
     'Читайте в номере'=>'Read in the issue',
     'Свежий выпуск ДК'=>'Fresh issue of DK',

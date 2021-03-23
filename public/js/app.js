@@ -4818,26 +4818,32 @@ __webpack_require__.r(__webpack_exports__);
           'Content-Type': 'multipart/form-data'
         }
       }).then(function (response) {
-        var path = response.data.path;
+        var allSizePath = response.data.allSizePath;
 
-        _this9.editedItem.uploadedImages.push({
-          'path': path
-        });
+        _this9.addToUploadedImages(allSizePath);
 
-        _this9.editedItem.cover = path; //Ищем обложку в теле новости
+        _this9.editedItem.cover = allSizePath.small; //Ищем обложку в теле новости
 
         var editor = document.querySelector('iframe').contentDocument.body;
         var cover = editor.querySelector('#cover'); //Если обложка существует то заменяем её
 
         if (cover !== null) {
-          _this9.updateCoverForAllLngEditors();
+          _this9.updateCoverForEditor();
         } //Если не существует создаём новую
         else {
-            _this9.setCoverForAllLngEditors();
+            _this9.setCoverForEditor();
           }
       })["catch"](function (error) {
         console.log(error);
       });
+    },
+    addToUploadedImages: function addToUploadedImages(allSizePath) {
+      for (var i in allSizePath) {
+        var path = allSizePath[i];
+        this.editedItem.uploadedImages.push({
+          'path': path
+        });
+      }
     },
     setTinymceImageUploaderConfig: function setTinymceImageUploaderConfig() {
       this.tinymceInit.images_upload_handler = this.imageUploadhandler;
@@ -4852,13 +4858,11 @@ __webpack_require__.r(__webpack_exports__);
           'Content-Type': 'multipart/form-data'
         }
       }).then(function (response) {
-        var path = response.data.path;
+        var allSizePath = response.data.allSizePath;
 
-        _this10.editedItem.uploadedImages.push({
-          'path': path
-        });
+        _this10.addToUploadedImages(allSizePath);
 
-        success('/storage/' + path);
+        success('/storage/' + allSizePath.small);
       })["catch"](function (error) {
         console.log(error);
       });
@@ -4879,12 +4883,12 @@ __webpack_require__.r(__webpack_exports__);
         console.log(error);
       });
     },
-    setCoverForAllLngEditors: function setCoverForAllLngEditors() {
+    setCoverForEditor: function setCoverForEditor() {
       var newCoverPath = '/storage/' + this.editedItem.cover;
       this.editor.execCommand('mceInsertContent', false, "</br>" + "<img\n                            src=\"" + newCoverPath + "\"\n                            data-mce-src=\"" + newCoverPath + "\"\n                            id=\"cover\"\n                            height=\"250px\"\n                            width=\"350px\">\n                    </img>");
       this.editedItem.text = this.editor.getContent();
     },
-    updateCoverForAllLngEditors: function updateCoverForAllLngEditors() {
+    updateCoverForEditor: function updateCoverForEditor() {
       var updatedCoverPath = '/storage/' + this.editedItem.cover;
       this.editor.dom.setAttrib(this.editor.dom.select('#cover'), {
         'src': updatedCoverPath

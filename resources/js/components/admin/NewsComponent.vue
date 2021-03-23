@@ -486,24 +486,30 @@
                         'Content-Type': 'multipart/form-data'
                     }
                 }).then((response) => {
-                    let path = response.data.path;
-                    this.editedItem.uploadedImages.push({'path': path});
-                    this.editedItem.cover = path;
+                    let allSizePath = response.data.allSizePath;
+                    this.addToUploadedImages(allSizePath);
+                    this.editedItem.cover = allSizePath.small;
                     //Ищем обложку в теле новости
                     var editor = document.querySelector('iframe').contentDocument.body;
                     let cover = editor.querySelector('#cover');
                     //Если обложка существует то заменяем её
                     if (cover !== null) {
-                        this.updateCoverForAllLngEditors();
+                        this.updateCoverForEditor();
                     }
                     //Если не существует создаём новую
                     else {
-                        this.setCoverForAllLngEditors();
+                        this.setCoverForEditor();
                     }
                 })
                     .catch(function (error) {
                         console.log(error);
                     });
+            },
+            addToUploadedImages(allSizePath){
+                for(let i in allSizePath){
+                    let path=allSizePath[i];
+                    this.editedItem.uploadedImages.push({'path': path});
+                }
             },
             setTinymceImageUploaderConfig() {
                 this.tinymceInit.images_upload_handler = this.imageUploadhandler;
@@ -516,9 +522,9 @@
                         'Content-Type': 'multipart/form-data'
                     }
                 }).then((response) => {
-                    let path = response.data.path;
-                    this.editedItem.uploadedImages.push({'path': path});
-                    success('/storage/' + path);
+                    let allSizePath = response.data.allSizePath;
+                    this.addToUploadedImages(allSizePath);
+                    success('/storage/' + allSizePath.small);
                 })
                     .catch(function (error) {
                         console.log(error);
@@ -541,7 +547,7 @@
                         console.log(error);
                     });
             },
-            setCoverForAllLngEditors(){
+            setCoverForEditor(){
                 let newCoverPath='/storage/'+this.editedItem.cover;
                     this.editor.execCommand('mceInsertContent', false, `</br>` +
                         `<img
@@ -553,7 +559,7 @@
                         </img>`);
                     this.editedItem.text = this.editor.getContent();
             },
-            updateCoverForAllLngEditors(){
+            updateCoverForEditor(){
                 let updatedCoverPath='/storage/'+this.editedItem.cover;
                 this.editor.dom.setAttrib(
                     this.editor.dom.select('#cover'), {'src': updatedCoverPath}

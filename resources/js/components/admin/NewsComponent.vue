@@ -477,7 +477,10 @@
                 this.editedItem = {
                     id: item.id,
                     title: item.title,
-                    cover: item.cover,
+                    cover: {
+                        small:item.cover1,
+	                    large:item.cover2
+                    },
                     disposition_id: item.disposition.id,
                     language_id: item.language_id,
                     limit_id: item.limit.id,
@@ -519,7 +522,7 @@
                 }).then((response) => {
                     let allSizePath = response.data.allSizePath;
                     this.addToUploadedImages(allSizePath);
-                    this.editedItem.cover = allSizePath.small;
+                    this.editedItem.cover = allSizePath;
                     //Ищем обложку в теле новости
                     var editor = document.querySelector('iframe').contentDocument.body;
                     let cover = editor.querySelector('#cover');
@@ -580,7 +583,7 @@
                     });
             },
             setCoverForEditor() {
-                let newCoverPath = '/storage/' + this.editedItem.cover;
+                let newCoverPath = '/storage/' + this.editedItem.cover.small;
                 this.editor.execCommand('mceInsertContent', false, `</br>` +
                     `<img
                                 src="` + newCoverPath + `"
@@ -592,7 +595,7 @@
                 this.editedItem.text = this.editor.getContent();
             },
             updateCoverForEditor() {
-                let updatedCoverPath = '/storage/' + this.editedItem.cover;
+                let updatedCoverPath = '/storage/' + this.editedItem.cover.small;
                 this.editor.dom.setAttrib(
                     this.editor.dom.select('#cover'), {'src': updatedCoverPath}
                 );

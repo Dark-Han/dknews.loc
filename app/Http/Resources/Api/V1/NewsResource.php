@@ -34,7 +34,8 @@ class NewsResource extends JsonResource
             'limit' => new LimitResource($this->whenLoaded('limit')),
             'foreverStr' => $this->forever?'Да':'Нет',
             'forever'=>$this->forever,
-            'cover' => $this->cover
+            'cover1' => $this->cover1,
+            'cover2' => $this->cover2,
         ];
     }
 }

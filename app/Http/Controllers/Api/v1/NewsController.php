@@ -70,8 +70,8 @@ class NewsController extends Controller
      */
     public function uploadImage(ImageUploadRequest $request, NewsService $newsService)
     {
-        $path=$newsService->uploadImage($request->file);
-        return response()->json(['path'=>$path]);
+        $allSizePath=$newsService->uploadImage($request->file);
+        return response()->json(['allSizePath'=>$allSizePath]);
     }
 
     /**

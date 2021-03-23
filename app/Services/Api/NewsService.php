@@ -57,7 +57,8 @@ class NewsService
             'must_seen' => $data['must_seen'],
             'category_id' => $data['category_id'],
             'forever' => $data['forever'],
-            'cover' => $data['cover'],
+            'cover1' => $data['cover']['small'],
+            'cover2' => $data['cover']['large'],
             'date_st' => $data['timestampSt']['date'] . ' ' . $data['timestampSt']['time'],
             'date_en' => $data['timestampEn']['date'] . ' ' . $data['timestampEn']['time']
         ]);
@@ -102,7 +103,8 @@ class NewsService
         $news->must_seen = $data['must_seen'];
         $news->category_id = $data['category_id'];
         $news->forever = $data['forever'];
-        $news->cover = $data['cover'];
+        $news->cover1 = $data['cover']['small'];
+        $news->cover2 = $data['cover']['large'];
         $news->date_st = $data['timestampSt']['date'] . ' ' . $data['timestampSt']['time'];
         $news->date_en = $data['timestampEn']['date'] . ' ' . $data['timestampEn']['time'];
         $news->images()->createMany($data['uploadedImages']);

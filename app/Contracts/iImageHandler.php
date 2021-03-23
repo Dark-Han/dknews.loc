@@ -9,7 +9,7 @@ interface iImageHandler {
      * @param $image
      * @return string
      */
-    public function put($folder, $image):string;
+    public function put($folder, $image);
 
     /**
      * @param $path

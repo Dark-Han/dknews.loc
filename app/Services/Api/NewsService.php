@@ -131,7 +131,7 @@ class NewsService
      * @param $image
      * @return string
      */
-    public function uploadImage($image): string
+    public function uploadImage($image): array
     {
         return $this->imageHandler->put('/news', $image);
     }

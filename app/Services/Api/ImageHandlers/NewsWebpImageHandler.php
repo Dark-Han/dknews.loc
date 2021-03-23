@@ -22,14 +22,14 @@ class NewsWebpImageHandler implements iImageHandler
     private function saveImageToGivenFolderInAllSizes($image, string $folder): array
     {
         $allPathes = [];
+        $hash = md5(uniqid() . time());
+        $basePath = $folder . '/' . $hash . '-';
         foreach (self::SIZES as $type => $size) {
             $webpImage = Image::make($image)
                 ->resize($size)
                 ->encode('webp', 80);
 
-            $hash = md5(uniqid() . time());
-
-            $path = $folder . '/' . $hash . '-' . $size . 'px.webp';
+            $path = $basePath . $size . 'px.webp';
             $allPathes[$type] = $path;
             Storage::put($path, (string)$webpImage);
         }

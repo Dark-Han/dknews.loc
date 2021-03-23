@@ -559,7 +559,7 @@
                 }).then((response) => {
                     let allSizePath = response.data.allSizePath;
                     this.addToUploadedImages(allSizePath);
-                    success('/storage/' + allSizePath.small);
+                    success('/storage/' + allSizePath.large);
                 })
                     .catch(function (error) {
                         console.log(error);
@@ -583,7 +583,7 @@
                     });
             },
             setCoverForEditor() {
-                let newCoverPath = '/storage/' + this.editedItem.cover.small;
+                let newCoverPath = '/storage/' + this.editedItem.cover.large;
                 this.editor.execCommand('mceInsertContent', false, `</br>` +
                     `<img
                                 src="` + newCoverPath + `"
@@ -595,7 +595,7 @@
                 this.editedItem.text = this.editor.getContent();
             },
             updateCoverForEditor() {
-                let updatedCoverPath = '/storage/' + this.editedItem.cover.small;
+                let updatedCoverPath = '/storage/' + this.editedItem.cover.large;
                 this.editor.dom.setAttrib(
                     this.editor.dom.select('#cover'), {'src': updatedCoverPath}
                 );

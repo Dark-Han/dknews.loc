@@ -4531,6 +4531,26 @@ __webpack_require__.r(__webpack_exports__);
 //
 //
 //
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
 
 
 
@@ -4544,6 +4564,7 @@ __webpack_require__.r(__webpack_exports__);
   data: function data() {
     return {
       editor: null,
+      overlay: false,
       editorActivated: false,
       showLimit: false,
       showLimitList: false,
@@ -4672,6 +4693,7 @@ __webpack_require__.r(__webpack_exports__);
     dialog: function dialog(val) {
       if (!val) {
         this.$refs.newsCover.reset();
+        this.overlay = false;
       }
     }
   },
@@ -4729,6 +4751,7 @@ __webpack_require__.r(__webpack_exports__);
       var validate = this.$refs.form.validate();
 
       if (validate) {
+        this.overlay = true;
         axios.post('/api/v1/news', this.editedItem).then(function (response) {
           _this6.showSnack("success", "Данные успешно добавлены!");
 
@@ -4752,16 +4775,20 @@ __webpack_require__.r(__webpack_exports__);
     update: function update() {
       var _this7 = this;
 
-      console.log(this.editedItem);
-      axios.put('/api/v1/news/' + this.editedItem.id, this.editedItem).then(function (response) {
-        _this7.showSnack("success", "Данные успешно изменены!");
+      var validate = this.$refs.form.validate();
 
-        Object.assign(_this7.data[_this7.editedIndex], response.data.data);
+      if (validate) {
+        this.overlay = true;
+        axios.put('/api/v1/news/' + this.editedItem.id, this.editedItem).then(function (response) {
+          _this7.showSnack("success", "Данные успешно изменены!");
 
-        _this7.close();
-      })["catch"](function (error) {
-        _this7.showSnack("error", "Ошибка при изменении данных!");
-      });
+          Object.assign(_this7.data[_this7.editedIndex], response.data.data);
+
+          _this7.close();
+        })["catch"](function (error) {
+          _this7.showSnack("error", "Ошибка при изменении данных!");
+        });
+      }
     },
     deleteItem: function deleteItem() {
       var _this8 = this;
@@ -4811,6 +4838,12 @@ __webpack_require__.r(__webpack_exports__);
     coverUploadhandler: function coverUploadhandler(image) {
       var _this9 = this;
 
+      //Если был нажат крестик в форме загрузки картинки
+      if (image === undefined) {
+        return;
+      }
+
+      this.overlay = true;
       var formData = new FormData();
       formData.append('file', image);
       axios.post('/api/v1/news/image?_method=PUT', formData, {
@@ -4833,6 +4866,8 @@ __webpack_require__.r(__webpack_exports__);
         else {
             _this9.setCoverForEditor();
           }
+
+        _this9.overlay = false;
       })["catch"](function (error) {
         console.log(error);
       });
@@ -45943,8 +45978,22 @@ var render = function() {
           }
         ],
         staticClass: "mx-auto",
-        attrs: { type: "table-heading,table-thead,table-tbody" }
+        attrs: {
+          type: "table-heading,table-thead,table-tbody",
+          "z-index": "1000"
+        }
       }),
+      _vm._v(" "),
+      _c(
+        "v-overlay",
+        { attrs: { value: _vm.overlay, "z-index": "1000" } },
+        [
+          _c("v-progress-circular", {
+            attrs: { indeterminate: "", width: 7, size: "100" }
+          })
+        ],
+        1
+      ),
       _vm._v(" "),
       _c("v-data-table", {
         directives: [
@@ -46008,11 +46057,7 @@ var render = function() {
                                             },
                                             on
                                           ),
-                                          [
-                                            _vm._v(
-                                              "Добавить\n                                "
-                                            )
-                                          ]
+                                          [_vm._v("Добавить\n\t\t\t\t\t\t\t\t")]
                                         )
                                       ],
                                       1
@@ -46097,7 +46142,7 @@ var render = function() {
                                       },
                                       [
                                         _vm._v(
-                                          "\n                                    Сохранить\n                                "
+                                          "\n\t\t\t\t\t\t\t\t\tСохранить\n\t\t\t\t\t\t\t\t"
                                         )
                                       ]
                                     )
@@ -46212,24 +46257,34 @@ var render = function() {
                                                   }
                                                 }),
                                                 _vm._v(" "),
-                                                _c("v-file-input", {
-                                                  ref: "newsCover",
-                                                  attrs: {
-                                                    accept: "image/*",
-                                                    label: "Обложка",
-                                                    rules: _vm.requiredImage(
-                                                      "Обложка"
-                                                    ),
-                                                    placeholder:
-                                                      _vm.editedIndex > -1
-                                                        ? "Заменить обложку"
-                                                        : ""
-                                                  },
-                                                  on: {
-                                                    change:
-                                                      _vm.coverUploadhandler
-                                                  }
-                                                }),
+                                                _vm.editedIndex === -1
+                                                  ? _c("v-file-input", {
+                                                      ref: "newsCover",
+                                                      attrs: {
+                                                        accept: "image/*",
+                                                        label: "Обложка",
+                                                        rules: _vm.requiredImage(
+                                                          "Обложка"
+                                                        )
+                                                      },
+                                                      on: {
+                                                        change:
+                                                          _vm.coverUploadhandler
+                                                      }
+                                                    })
+                                                  : _c("v-file-input", {
+                                                      ref: "newsCover",
+                                                      attrs: {
+                                                        accept: "image/*",
+                                                        label: "Обложка",
+                                                        placeholder:
+                                                          "Заменить обложку"
+                                                      },
+                                                      on: {
+                                                        change:
+                                                          _vm.coverUploadhandler
+                                                      }
+                                                    }),
                                                 _vm._v(" "),
                                                 _c(
                                                   "p",
@@ -46613,7 +46668,7 @@ var render = function() {
                       }
                     }
                   },
-                  [_vm._v("mdi-pencil\n            ")]
+                  [_vm._v("mdi-pencil\n\t\t\t")]
                 ),
                 _vm._v(" "),
                 _c(
@@ -46626,7 +46681,7 @@ var render = function() {
                       }
                     }
                   },
-                  [_vm._v("mdi-delete\n            ")]
+                  [_vm._v("mdi-delete\n\t\t\t")]
                 )
               ]
             }
@@ -46665,7 +46720,7 @@ var render = function() {
                     { staticClass: "headline deleteDialogHead" },
                     [
                       _vm._v(
-                        "Вы действительно хотите удалить выбранную строку ?\n                "
+                        "Вы действительно хотите удалить выбранную строку ?\n\t\t\t\t"
                       )
                     ]
                   ),
@@ -46685,7 +46740,7 @@ var render = function() {
                             }
                           }
                         },
-                        [_vm._v("Нет\n                    ")]
+                        [_vm._v("Нет\n\t\t\t\t\t")]
                       ),
                       _vm._v(" "),
                       _c(
@@ -46734,7 +46789,7 @@ var render = function() {
                         }
                       }
                     },
-                    [_vm._v("mdi-close-cir-outline\n            ")]
+                    [_vm._v("mdi-close-cir-outline\n\t\t\t")]
                   )
                 ]
               }
@@ -46748,7 +46803,7 @@ var render = function() {
             expression: "snackbar.show"
           }
         },
-        [_vm._v("\n        " + _vm._s(_vm.snackbar.text) + "\n        ")]
+        [_vm._v("\n\t\t" + _vm._s(_vm.snackbar.text) + "\n\t\t")]
       )
     ],
     1

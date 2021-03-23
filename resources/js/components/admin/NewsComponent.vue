@@ -1,240 +1,260 @@
 <template>
-    <div>
-        <v-skeleton-loader
-            class="mx-auto"
-            type="table-heading,table-thead,table-tbody"
-            v-show="skeleton"
-        ></v-skeleton-loader>
-        <v-data-table
-            :headers="headers"
-            :items="data"
-            :items-per-page="data.length"
-            class="elevation-1"
-            :search="search"
-            hide-default-footer
-            v-show="!skeleton"
-        >
-            <template v-slot:top>
-                <v-toolbar flat color="white">
-                    <v-toolbar-title>Новости</v-toolbar-title>
-                    <v-divider class="mx-4" inset vertical></v-divider>
-                    <v-dialog v-model="dialog" fullscreen eager>
-                        <template v-slot:activator="{ on }">
-                            <v-row>
-                                <v-col cols="8">
-                                    <v-btn color="success" dark class="mb-2" v-on="on"
-                                    >Добавить
-                                    </v-btn
-                                    >
-                                </v-col>
-                                <v-col cols="4">
-                                    <v-text-field
-                                        v-model="search"
-                                        append-icon="mdi-magnify"
-                                        label="Поиск"
-                                        single-line
-                                        hide-details
-                                        class="searchInput"
-                                    ></v-text-field>
-                                </v-col>
-                            </v-row>
-                        </template>
-                        <v-card>
-                            <v-toolbar
-                                class="headline" :class="[isSuccess ? 'success' : 'warning']"
-                            >
-                                <v-btn
-                                    icon
-                                    dark
-                                    @click="closeDialog"
-                                >
-                                    <v-icon>mdi-close</v-icon>
-                                </v-btn>
-                                    <v-toolbar-title style="color: white">{{formTitle}}</v-toolbar-title>
-                                <v-spacer></v-spacer>
-                                <v-toolbar-items>
-                                    <v-btn
-                                        dark
-                                        text
-                                        @click="save"
-                                    >
-                                        Сохранить
-                                    </v-btn>
-                                </v-toolbar-items>
-                            </v-toolbar>
-                            <v-card-text>
-                                <v-container fluid>
-                                    <v-form ref="form"
-                                            v-model="valid"
-                                            lazy-validation
-                                            :class="[isSuccess ? 'addForm' : 'editForm']">
-                                        <v-row>
-                                            <v-col cols="4">
-                                                <v-text-field
-                                                    label="Название"
-                                                    :rules="requiredText('Название')"
-                                                    v-model="editedItem.title"
-                                                ></v-text-field>
-                                                <v-autocomplete
-                                                    v-model="editedItem.category_id"
-                                                    item-value="id"
-                                                    item-text="name_ru"
-                                                    :items="categories"
-                                                    label="Категория"
-                                                    :rules="requiredList('Категория')"
-                                                ></v-autocomplete>
-                                                <v-autocomplete
-                                                        v-model="editedItem.language_id"
-                                                        item-value="id"
-                                                        item-text="name"
-                                                        :items="languages"
-                                                        label="Тип языка"
-                                                        :rules="requiredList('Тип языка')"
-                                                ></v-autocomplete>
-                                                <v-file-input
-                                                        accept="image/*"
-                                                        ref="newsCover"
-                                                    label="Обложка"
-                                                    @change="coverUploadhandler"
-                                                    :rules="requiredImage('Обложка')"
-                                                    :placeholder="editedIndex>-1?'Заменить обложку':''"
-                                                ></v-file-input>
-
-                                                <p class="radioBtnTitle primary--text">Расположение</p>
-                                                <v-radio-group v-model="editedItem.disposition_id">
-                                                    <v-row>
-                                                        <v-col
-                                                            v-for="(disposition,i) in dispositions"
-                                                            :key="i">
-                                                            <v-radio
-                                                                :label="disposition.name"
-                                                                color="success"
-                                                                hide-details
-                                                                class="checkboxBtn"
-                                                                :value="disposition.id"
-                                                            ></v-radio>
-                                                        </v-col>
-                                                    </v-row>
-                                                </v-radio-group>
-
-                                                <v-col cols="4 foreverSwitch">
-                                                    <v-switch
-                                                        v-model="editedItem.forever"
-                                                        inset
-                                                        label="На вечно"
-                                                    ></v-switch>
-                                                </v-col>
-
-                                                <div v-show="!editedItem.forever">
-                                                    <div v-show="showLimitList">
-                                                        <p class="radioBtnTitle primary--text">Тип лимита</p>
-                                                        <v-radio-group v-model="editedItem.limit_id">
-                                                            <v-row>
-                                                                <v-col
-                                                                    v-for="(limit,i) in limits"
-                                                                    :key="i">
-                                                                    <v-radio
-                                                                        :label="limit.name"
-                                                                        color="success"
-                                                                        hide-details
-                                                                        class="checkboxBtn"
-                                                                        :value="limit.id"
-                                                                    ></v-radio>
-                                                                </v-col>
-                                                            </v-row>
-                                                        </v-radio-group>
-                                                    </div>
-                                                    <v-text-field
-                                                        v-show="showLimit"
-                                                        v-model="editedItem.must_seen"
-                                                        label="Лимит"
-                                                        type="number"
-                                                        min="0"
-                                                    ></v-text-field>
-                                                    <timestamp-component
-                                                        :currentDate="editedItem.timestampSt"
-                                                        :editedIndex="editedIndex"
-                                                        @onSetTimestamp="setTimestamp('timestampSt',$event)"
-                                                        v-if="dialog"
-                                                    ></timestamp-component>
-
-                                                    <timestamp-component
-                                                        v-show="showDateEn"
-                                                        :currentDate="editedItem.timestampEn"
-                                                        :editedIndex="editedIndex"
-                                                        @onSetTimestamp="setTimestamp('timestampEn',$event)"
-                                                        v-if="dialog"
-                                                    ></timestamp-component>
-                                                </div>
-                                            </v-col>
-                                            <v-col cols="8" id="editor">
-                                                    <editor-component
-                                                            :api-key="tinymceApiKey"
-                                                            :init='tinymceInit'
-                                                            v-model="editedItem.text"
-                                                            @onInit="editorLoad"
-                                                            v-if="editorActivated"
-                                                    />
-                                            </v-col>
-                                        </v-row>
-                                    </v-form>
-                                </v-container>
-                            </v-card-text>
-                        </v-card>
-                    </v-dialog>
-                </v-toolbar>
-            </template>
-            <template v-slot:item.actions="{ item }">
-                <v-icon color="warning" small class="mr-2" @click="editItem(item)"
-                >mdi-pencil
-                </v-icon
-                >
-                <v-icon color="error" small @click="showDeleteDialog(item)"
-                >mdi-delete
-                </v-icon
-                >
-            </template>
-            <template v-slot:no-data>Нет данных !</template>
-        </v-data-table>
-        <v-row>
-            <v-dialog
-                justify="center"
-                v-model="deleteDialog"
-                persistent
-                max-width="350"
-            >
-                <v-card>
-                    <v-card-title class="headline deleteDialogHead"
-                    >Вы действительно хотите удалить выбранную строку ?
-                    </v-card-title
-                    >
-                    <v-card-actions>
-                        <v-spacer></v-spacer>
-                        <v-btn color="error darken-1" text @click="deleteDialog = false"
-                        >Нет
-                        </v-btn
-                        >
-                        <v-btn color="success darken-1" text @click="deleteItem">Да</v-btn>
-                    </v-card-actions>
-                </v-card>
-            </v-dialog>
-        </v-row>
-        <v-snackbar
-            v-model="snackbar.show"
-            right
-            top
-            :color="snackbar.color"
-            :timeout="snackbar.time"
-        >
-            {{ snackbar.text }}
-            <template v-slot:action="{ attrs }">
-                <v-icon @click="snackbar.show = false" color="white"
-                >mdi-close-cir-outline
-                </v-icon
-                >
-            </template>
-        </v-snackbar>
-    </div>
+	<div>
+		<v-skeleton-loader
+				class="mx-auto"
+				type="table-heading,table-thead,table-tbody"
+				v-show="skeleton"
+				z-index="1000"
+		></v-skeleton-loader>
+		<v-overlay
+				:value="overlay"
+				z-index="1000"
+		>
+			<v-progress-circular
+					indeterminate
+					:width="7"
+					size="100"
+			></v-progress-circular>
+		</v-overlay>
+		<v-data-table
+				:headers="headers"
+				:items="data"
+				:items-per-page="data.length"
+				class="elevation-1"
+				:search="search"
+				hide-default-footer
+				v-show="!skeleton"
+		>
+			<template v-slot:top>
+				<v-toolbar flat color="white">
+					<v-toolbar-title>Новости</v-toolbar-title>
+					<v-divider class="mx-4" inset vertical></v-divider>
+					<v-dialog v-model="dialog" fullscreen eager>
+						<template v-slot:activator="{ on }">
+							<v-row>
+								<v-col cols="8">
+									<v-btn color="success" dark class="mb-2" v-on="on"
+									>Добавить
+									</v-btn
+									>
+								</v-col>
+								<v-col cols="4">
+									<v-text-field
+											v-model="search"
+											append-icon="mdi-magnify"
+											label="Поиск"
+											single-line
+											hide-details
+											class="searchInput"
+									></v-text-field>
+								</v-col>
+							</v-row>
+						</template>
+						<v-card>
+							<v-toolbar
+									class="headline" :class="[isSuccess ? 'success' : 'warning']"
+							>
+								<v-btn
+										icon
+										dark
+										@click="closeDialog"
+								>
+									<v-icon>mdi-close</v-icon>
+								</v-btn>
+								<v-toolbar-title style="color: white">{{formTitle}}</v-toolbar-title>
+								<v-spacer></v-spacer>
+								<v-toolbar-items>
+									<v-btn
+											dark
+											text
+											@click="save"
+									>
+										Сохранить
+									</v-btn>
+								</v-toolbar-items>
+							</v-toolbar>
+							<v-card-text>
+								<v-container fluid>
+									<v-form ref="form"
+									        v-model="valid"
+									        lazy-validation
+									        :class="[isSuccess ? 'addForm' : 'editForm']">
+										<v-row>
+											<v-col cols="4">
+												<v-text-field
+														label="Название"
+														:rules="requiredText('Название')"
+														v-model="editedItem.title"
+												></v-text-field>
+												<v-autocomplete
+														v-model="editedItem.category_id"
+														item-value="id"
+														item-text="name_ru"
+														:items="categories"
+														label="Категория"
+														:rules="requiredList('Категория')"
+												></v-autocomplete>
+												<v-autocomplete
+														v-model="editedItem.language_id"
+														item-value="id"
+														item-text="name"
+														:items="languages"
+														label="Тип языка"
+														:rules="requiredList('Тип языка')"
+												></v-autocomplete>
+												
+												<v-file-input
+														v-if="editedIndex===-1"
+														accept="image/*"
+														ref="newsCover"
+														label="Обложка"
+														@change="coverUploadhandler"
+														:rules="requiredImage('Обложка')"
+												></v-file-input>
+												<v-file-input
+														v-else
+														accept="image/*"
+														ref="newsCover"
+														label="Обложка"
+														@change="coverUploadhandler"
+														placeholder="Заменить обложку"
+												></v-file-input>
+												
+												<p class="radioBtnTitle primary--text">Расположение</p>
+												<v-radio-group v-model="editedItem.disposition_id">
+													<v-row>
+														<v-col
+																v-for="(disposition,i) in dispositions"
+																:key="i">
+															<v-radio
+																	:label="disposition.name"
+																	color="success"
+																	hide-details
+																	class="checkboxBtn"
+																	:value="disposition.id"
+															></v-radio>
+														</v-col>
+													</v-row>
+												</v-radio-group>
+												
+												<v-col cols="4 foreverSwitch">
+													<v-switch
+															v-model="editedItem.forever"
+															inset
+															label="На вечно"
+													></v-switch>
+												</v-col>
+												
+												<div v-show="!editedItem.forever">
+													<div v-show="showLimitList">
+														<p class="radioBtnTitle primary--text">Тип лимита</p>
+														<v-radio-group v-model="editedItem.limit_id">
+															<v-row>
+																<v-col
+																		v-for="(limit,i) in limits"
+																		:key="i">
+																	<v-radio
+																			:label="limit.name"
+																			color="success"
+																			hide-details
+																			class="checkboxBtn"
+																			:value="limit.id"
+																	></v-radio>
+																</v-col>
+															</v-row>
+														</v-radio-group>
+													</div>
+													<v-text-field
+															v-show="showLimit"
+															v-model="editedItem.must_seen"
+															label="Лимит"
+															type="number"
+															min="0"
+													></v-text-field>
+													<timestamp-component
+															:currentDate="editedItem.timestampSt"
+															:editedIndex="editedIndex"
+															@onSetTimestamp="setTimestamp('timestampSt',$event)"
+															v-if="dialog"
+													></timestamp-component>
+													
+													<timestamp-component
+															v-show="showDateEn"
+															:currentDate="editedItem.timestampEn"
+															:editedIndex="editedIndex"
+															@onSetTimestamp="setTimestamp('timestampEn',$event)"
+															v-if="dialog"
+													></timestamp-component>
+												</div>
+											</v-col>
+											<v-col cols="8" id="editor">
+												<editor-component
+														:api-key="tinymceApiKey"
+														:init='tinymceInit'
+														v-model="editedItem.text"
+														@onInit="editorLoad"
+														v-if="editorActivated"
+												/>
+											</v-col>
+										</v-row>
+									</v-form>
+								</v-container>
+							</v-card-text>
+						</v-card>
+					</v-dialog>
+				</v-toolbar>
+			</template>
+			<template v-slot:item.actions="{ item }">
+				<v-icon color="warning" small class="mr-2" @click="editItem(item)"
+				>mdi-pencil
+				</v-icon
+				>
+				<v-icon color="error" small @click="showDeleteDialog(item)"
+				>mdi-delete
+				</v-icon
+				>
+			</template>
+			<template v-slot:no-data>Нет данных !</template>
+		</v-data-table>
+		<v-row>
+			<v-dialog
+					justify="center"
+					v-model="deleteDialog"
+					persistent
+					max-width="350"
+			>
+				<v-card>
+					<v-card-title class="headline deleteDialogHead"
+					>Вы действительно хотите удалить выбранную строку ?
+					</v-card-title
+					>
+					<v-card-actions>
+						<v-spacer></v-spacer>
+						<v-btn color="error darken-1" text @click="deleteDialog = false"
+						>Нет
+						</v-btn
+						>
+						<v-btn color="success darken-1" text @click="deleteItem">Да</v-btn>
+					</v-card-actions>
+				</v-card>
+			</v-dialog>
+		</v-row>
+		<v-snackbar
+				v-model="snackbar.show"
+				right
+				top
+				:color="snackbar.color"
+				:timeout="snackbar.time"
+		>
+			{{ snackbar.text }}
+			<template v-slot:action="{ attrs }">
+				<v-icon @click="snackbar.show = false" color="white"
+				>mdi-close-cir-outline
+				</v-icon
+				>
+			</template>
+		</v-snackbar>
+	</div>
 </template>
 
 <script>
@@ -250,11 +270,12 @@
             'timestamp-component': Timestamp
         },
         data: () => ({
-            editor:null,
-            editorActivated:false,
-            showLimit:false,
-            showLimitList:false,
-            showDateEn:true,
+            editor: null,
+            overlay: false,
+            editorActivated: false,
+            showLimit: false,
+            showLimitList: false,
+            showDateEn: true,
             categories: [],
             dispositions: [],
             limits: [],
@@ -273,33 +294,33 @@
             ],
             coverUrl: '',
             editedItem: {
-                title:'',
+                title: '',
                 category_id: '',
-                language_id:1,
-                text:'',
+                language_id: 1,
+                text: '',
                 disposition_id: 1,
                 timestampSt: null,
                 timestampEn: null,
                 seen: 0,
                 must_seen: 0,
                 limit_id: 1,
-                limit:0,
+                limit: 0,
                 forever: false,
                 cover: null,
                 uploadedImages: []
             },
             defaultItem: {
-                title:'',
+                title: '',
                 category_id: '',
-                language_id:1,
-                text:'',
+                language_id: 1,
+                text: '',
                 disposition_id: 1,
                 timestampSt: null,
                 timestampEn: null,
                 seen: 0,
                 must_seen: 0,
                 limit_id: 1,
-                limit:0,
+                limit: 0,
                 forever: false,
                 cover: null,
                 uploadedImages: []
@@ -313,7 +334,7 @@
             this.getLanguages();
             this.setTinymceImageUploaderConfig();
         },
-        mounted(){
+        mounted() {
             this.activateEditor();
         },
         watch: {
@@ -323,30 +344,31 @@
             'editedItem.date_en': function (val) {
                 this.dateEnFormatted = this.formatDate(val);
             },
-            'editedItem.disposition_id':function (val) {
-                if(val===1){
-                    this.showLimit=false;
-                    this.showLimitList=false;
-                    this.showDateEn=true;
-                }else{
-                    this.showLimitList=true;
+            'editedItem.disposition_id': function (val) {
+                if (val === 1) {
+                    this.showLimit = false;
+                    this.showLimitList = false;
+                    this.showDateEn = true;
+                } else {
+                    this.showLimitList = true;
                 }
             },
-            'editedItem.limit_id':function (val) {
-                if(val===2){
-                    this.showDateEn=false;
-                }else{
-                    this.showDateEn=true;
+            'editedItem.limit_id': function (val) {
+                if (val === 2) {
+                    this.showDateEn = false;
+                } else {
+                    this.showDateEn = true;
                 }
-                if (val===1){
-                    this.showLimit=false;
-                }else{
-                    this.showLimit=true;
+                if (val === 1) {
+                    this.showLimit = false;
+                } else {
+                    this.showLimit = true;
                 }
             },
-            dialog(val){
-                if(!val){
+            dialog(val) {
+                if (!val) {
                     this.$refs.newsCover.reset();
+                    this.overlay = false;
                 }
             }
         },
@@ -403,6 +425,7 @@
             store() {
                 var validate = this.$refs.form.validate();
                 if (validate) {
+                    this.overlay = true;
                     axios.post('/api/v1/news', this.editedItem)
                         .then((response) => {
                             this.showSnack("success", "Данные успешно добавлены!");
@@ -422,17 +445,20 @@
                 return formData;
             },
             update() {
-                console.log(this.editedItem);
-                axios
-                    .put('/api/v1/news/' + this.editedItem.id, this.editedItem)
-                    .then((response) => {
-                        this.showSnack("success", "Данные успешно изменены!");
-                        Object.assign(this.data[this.editedIndex], response.data.data);
-                        this.close();
-                    })
-                    .catch((error)=>{
-                        this.showSnack("error", "Ошибка при изменении данных!");
-                    });
+                var validate = this.$refs.form.validate();
+                if (validate) {
+                    this.overlay = true;
+                    axios
+                        .put('/api/v1/news/' + this.editedItem.id, this.editedItem)
+                        .then((response) => {
+                            this.showSnack("success", "Данные успешно изменены!");
+                            Object.assign(this.data[this.editedIndex], response.data.data);
+                            this.close();
+                        })
+                        .catch((error) => {
+                            this.showSnack("error", "Ошибка при изменении данных!");
+                        });
+                }
             },
             deleteItem() {
                 axios
@@ -479,6 +505,11 @@
                 };
             },
             coverUploadhandler(image) {
+                //Если был нажат крестик в форме загрузки картинки
+                if(image===undefined){
+                    return;
+                }
+                this.overlay = true;
                 let formData = new FormData();
                 formData.append('file', image);
                 axios.post('/api/v1/news/image?_method=PUT', formData, {
@@ -500,14 +531,15 @@
                     else {
                         this.setCoverForEditor();
                     }
+                    this.overlay = false;
                 })
                     .catch(function (error) {
                         console.log(error);
                     });
             },
-            addToUploadedImages(allSizePath){
-                for(let i in allSizePath){
-                    let path=allSizePath[i];
+            addToUploadedImages(allSizePath) {
+                for (let i in allSizePath) {
+                    let path = allSizePath[i];
                     this.editedItem.uploadedImages.push({'path': path});
                 }
             },
@@ -530,37 +562,37 @@
                         console.log(error);
                     });
             },
-            closeDialog(){
-                if(this.editedItem.uploadedImages.length!==0){
+            closeDialog() {
+                if (this.editedItem.uploadedImages.length !== 0) {
                     this.deleteUploadedImagesOfNotCreatedNews();
                 }
-                this.dialog=false;
+                this.dialog = false;
             },
             deleteUploadedImagesOfNotCreatedNews() {
                 axios.post('/api/v1/news/image?_method=DELETE', {
-                    uploadedImages:this.editedItem.uploadedImages
+                    uploadedImages: this.editedItem.uploadedImages
                 })
                     .then((response) => {
-                    let path = response.data.path;
-                })
+                        let path = response.data.path;
+                    })
                     .catch(function (error) {
                         console.log(error);
                     });
             },
-            setCoverForEditor(){
-                let newCoverPath='/storage/'+this.editedItem.cover;
-                    this.editor.execCommand('mceInsertContent', false, `</br>` +
-                        `<img
+            setCoverForEditor() {
+                let newCoverPath = '/storage/' + this.editedItem.cover;
+                this.editor.execCommand('mceInsertContent', false, `</br>` +
+                    `<img
                                 src="` + newCoverPath + `"
-                                data-mce-src="`+newCoverPath+`"
+                                data-mce-src="` + newCoverPath + `"
                                 id="cover"
                                 height="250px"
                                 width="350px">
                         </img>`);
-                    this.editedItem.text = this.editor.getContent();
+                this.editedItem.text = this.editor.getContent();
             },
-            updateCoverForEditor(){
-                let updatedCoverPath='/storage/'+this.editedItem.cover;
+            updateCoverForEditor() {
+                let updatedCoverPath = '/storage/' + this.editedItem.cover;
                 this.editor.dom.setAttrib(
                     this.editor.dom.select('#cover'), {'src': updatedCoverPath}
                 );
@@ -569,8 +601,8 @@
                 );
                 this.editedItem.text = this.editor.getContent();
             },
-            activateEditor(){
-                this.editorActivated=true;
+            activateEditor() {
+                this.editorActivated = true;
             }
         }
     };

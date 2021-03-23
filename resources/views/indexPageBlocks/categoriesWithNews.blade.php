@@ -12,7 +12,7 @@
 	<div class="category-news">
 		<a href="{{"/$locale/$category->slug/$news->slug"}}">
 		<div class="category-img">
-			<img src="{{"/storage/$news->cover"}}" class="img-fluid" alt="">
+			<img src="{{"/storage/$news->cover1"}}" class="img-fluid" alt="">
 		</div>
 		<div class="date">
 			<p>{{formatDate($news->date_st)}}<span><img src="images/view-icon.png" alt="">{{$news->seen}}</span>

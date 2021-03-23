@@ -79,7 +79,7 @@ class CategoryRepository
             ->join('categories', 'news.category_id', '=', 'categories.id')
             ->join('languages', 'news.language_id', '=', 'languages.id')
             ->select(
-                'news.cover'
+                'news.cover1'
                 , 'news.title'
                 , 'news.seen'
                 , 'news.slug'

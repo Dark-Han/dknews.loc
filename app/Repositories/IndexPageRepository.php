@@ -59,7 +59,7 @@ class IndexPageRepository
         $categoriesNameColumn=CategoryColumnGenerater::getNameColumn();
         $query = DB::table('news')
             ->join('categories', 'news.category_id', '=', 'categories.id')
-            ->select('news.cover'
+            ->select('news.cover1'
                 , 'news.title'
                 , 'news.seen'
                 , 'news.slug'
@@ -80,7 +80,7 @@ class IndexPageRepository
         $categorySlug = CategoryColumnGenerater::getSlugColumn();
         $news = DB::table('news')
             ->join('categories', 'news.category_id', '=', 'categories.id')
-            ->select('news.cover', 'news.title', 'news.seen', 'news.slug', 'news.date_st', "categories.$categorySlug as categorySlug")
+            ->select('news.cover1', 'news.title', 'news.seen', 'news.slug', 'news.date_st', "categories.$categorySlug as categorySlug")
             ->where('news.language_id', App::getLocale())
             ->orderBy('date_st', 'DESC')
             ->limit(20)
@@ -204,7 +204,7 @@ class IndexPageRepository
                 [
                     'news' => function ($query) {
                         return $query
-                            ->select('category_id', 'title', 'cover', 'date_st', 'seen', 'slug')
+                            ->select('category_id', 'title', 'cover1', 'date_st', 'seen', 'slug')
                             ->where('language_id', App::getLocale())
                             ->limit(5);
                     }

@@ -11,7 +11,7 @@
 			    @if(!$silkAndRoadNews->news->isEmpty())
 				<div class="thematic-news-lg">
 					<a href="{{ "/$locale/$silkAndRoadNews->slug/".$silkAndRoadNews->news[0]->slug }}">
-						<img src="/storage/{{$silkAndRoadNews->news[0]->cover}}" class="img-fluid" alt="">
+						<img src="/storage/{{$silkAndRoadNews->news[0]->cover1}}" class="img-fluid" alt="">
 						<div class="date">
 							<p>{{formatDate($silkAndRoadNews->news[0]->date_st)}}<span><img src="images/view-icon.png" alt="">{{$silkAndRoadNews->news[0]->seen}}</span></p>
 						</div>
@@ -25,7 +25,7 @@
 				<div class="thematic-news-sm">
 					<a href="{{"/$locale/$silkAndRoadNews->slug/$news->slug"}}">
 						<div class="thematic-news-sm-img">
-							<img src="/storage/{{$news->cover}}" style="width: 125px;height: 84px;">
+							<img src="/storage/{{$news->cover1}}" style="width: 125px;height: 84px;">
 						</div>
 						<div class="text-block">
 							<div class="date">
@@ -45,7 +45,7 @@
 				<div class="thematic-news-sm thematic-journale">
 					<div class="thematic-card">
 						<div class="thematic-news-sm-img">
-							<img src="/storage/{{$silkAndRoadJournal->cover}}" style="width: 125px;">
+							<img src="/storage/{{$silkAndRoadJournal->cover1}}" style="width: 125px;">
 							<a href="/storage/{{$silkAndRoadJournal->journal}}" target="_blank">@lang('list.СКАЧАТЬ PDF')</a>
 						</div>
 

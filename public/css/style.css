@@ -280,6 +280,10 @@ a {
   position: relative;
 }
 
+.big-img-news img {
+max-height: 340px;
+}
+
 .big-news-caption {
   position: absolute;
   bottom: 0;

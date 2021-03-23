@@ -11,7 +11,7 @@
 			@if(!$category->news->isEmpty())
 				<div class="thematic-news-lg">
 					<a href='{{"/$locale/$category->slug/".$category->news[0]->slug}}'>
-						<img src="{{"/storage/".$category->news[0]->cover}}" class="img-fluid" alt="">
+						<img src="{{"/storage/".$category->news[0]->cover1}}" class="img-fluid" alt="">
 						<div class="date">
 							<p>
 							    {{formatDate($category->news[0]->date_st)}}
@@ -31,7 +31,7 @@
 				<div class="thematic-news-sm">
 					<a href="{{"/$locale/$category->slug/$news->slug"}}">
 						<div class="thematic-news-sm-img">
-							<img src="{{"/storage/$news->cover"}}" style="width: 125px;height: 84px;" alt="">
+							<img src="{{"/storage/$news->cover1"}}" style="width: 125px;height: 84px;" alt="">
 						</div>
 						<div class="text-block">
 							<div class="date">

@@ -3,7 +3,7 @@
 	<div class="inner-lang-news">
 		<a href="{{"/$locale/$news->categorySlug/".$news->slug}}">
 		<div class="category-img">
-			<img src='{{asset("storage/".$news->cover)}}' class="img-fluid" alt="">
+			<img src='{{asset("storage/".$news->cover1)}}' class="img-fluid" alt="">
 		</div>
 		<div class="date">
 			<p>{{formatDate($news->date_st)}}<span><img src="images/view-icon.png"

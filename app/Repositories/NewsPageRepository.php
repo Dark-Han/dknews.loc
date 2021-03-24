@@ -2,6 +2,7 @@
 
 namespace App\Repositories;
 
+use App\Models\News;
 use App\Services\CategoryColumnGenerater;
 use Illuminate\Support\Facades\App;
 use Illuminate\Support\Facades\DB;
@@ -12,6 +13,25 @@ use Illuminate\Support\Facades\DB;
  */
 class NewsPageRepository
 {
+
+    /**
+     * @param int $id
+     * @return News|\Illuminate\Database\Eloquent\Builder|\Illuminate\Database\Eloquent\Model
+     */
+    public function getById(int $id)
+    {
+        $news = News::where('id', $id)->firstOrFail();
+        $this->increaseNumberOfViews($news);
+        return $news;
+    }
+
+    /**
+     * @param News $news
+     */
+    private function increaseNumberOfViews(News $news):void{
+        $news->seen = $news->seen + 1;
+        $news->save();
+    }
 
     /**
      * @return \Illuminate\Support\Collection

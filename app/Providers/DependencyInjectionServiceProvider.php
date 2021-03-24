@@ -22,9 +22,7 @@ class DependencyInjectionServiceProvider extends ServiceProvider
 
     public $singletons = [
         'IndexService'=>IndexService::class,
-        'CategoryService'=>CategoryService::class,
-        'IndexPageRepository'=>IndexPageRepository::class,
-        'NewsSlugParser'=>NewsSlugParser::class
+        'IndexPageRepository'=>IndexPageRepository::class
     ];
 
     public function register()

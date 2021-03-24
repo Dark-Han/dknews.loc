@@ -6,6 +6,7 @@ use App\Models\Category;
 use App\Models\News;
 use App\Repositories\NewsPageRepository;
 use App\Services\CategoryService;
+use App\Services\NewsSlugParser;
 use Illuminate\Support\Facades\App;
 use Illuminate\Http\Request;
 
@@ -19,9 +20,10 @@ class NewsController extends Controller
         $this->newsPageRepository = new NewsPageRepository();
     }
 
-    public function index(Request $request,CategoryService $categoryService)
+    public function index(Request $request,CategoryService $categoryService,NewsSlugParser $newsSlugParser)
     {
-        $news=News::where('slug',$request->newsSlug)->first();
+        $newsId=$newsSlugParser->getIdFromSlug($request->newsSlug);
+        $news=News::where('id',$newsId)->firstOrFail();
         $mostPopularNews = $this->newsPageRepository->getMostPopularNews();
 
         $category=$categoryService->getCategoryBySlug($request->categorySlug);

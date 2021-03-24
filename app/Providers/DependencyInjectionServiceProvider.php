@@ -7,6 +7,7 @@ use App\Services\Api\ImageHandlers\NewsWebpImageHandler;
 use App\Services\Api\MediaService;
 use App\Services\Api\NewspaperService;
 use App\Services\IndexService;
+use App\Services\NewsSlugParser;
 use Illuminate\Support\ServiceProvider;
 
 use App\Services\Api\CategoryService;
@@ -22,7 +23,8 @@ class DependencyInjectionServiceProvider extends ServiceProvider
     public $singletons = [
         'IndexService'=>IndexService::class,
         'CategoryService'=>CategoryService::class,
-        'IndexPageRepository'=>IndexPageRepository::class
+        'IndexPageRepository'=>IndexPageRepository::class,
+        'NewsSlugParser'=>NewsSlugParser::class
     ];
 
     public function register()

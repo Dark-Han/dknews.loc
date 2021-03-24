@@ -279,7 +279,7 @@
 			<div class="row">
 				<div class="col-xl-3 col-sm-2">
 					<div class="logo">
-						<a href="/"><img src="images/logo.png" alt=""></a>
+						<a href="/"><img src="{{asset('images/logo.png')}}" alt=""></a>
 					</div>
 					<div class="app-btn">
 						@foreach($links as $item)
@@ -381,7 +381,7 @@
 							<div class="search">
 								<input type="text" id="search" name="search">
 								<a style="margin-left: 10px;cursor: pointer;" onclick="header_search()"><img
-										src="../images/search.png"></a>
+										src="{{asset('images/search.png')}}"></a>
 							</div>
 						</div>
 					</div>
@@ -484,7 +484,7 @@
 			<div class="row wow fadeInUp">
 				<div class="col-sm-3">
 					<div class="fot-logo">
-						<a href=""><img src="images/logo.png" alt=""></a>
+						<a href=""><img src="{{asset('images/logo.png')}}" alt=""></a>
 					</div>
 					<div class="app-btn">
 

@@ -8,7 +8,7 @@
 					<ul>
 						<li><a href="/{{$locale}}">Главная</a></li>
 						<li>/</li>
-						<li><a href="{{" $locale/$category->slug"}}">{{$category->name}}</a></li>
+						<li><a href="/{{"$locale/$category->slug"}}">{{$category->name}}</a></li>
 						<li>/</li>
 						<li>{{$news->title}}</li>
 					</ul>

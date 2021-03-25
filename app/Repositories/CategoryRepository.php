@@ -2,6 +2,7 @@
 
 namespace App\Repositories;
 
+use App\Models\Category;
 use App\Services\CategoryColumnGenerater;
 use Illuminate\Support\Facades\App;
 use Illuminate\Support\Facades\DB;
@@ -19,7 +20,23 @@ class CategoryRepository
      */
     public function getNewsBySlug($slug)
     {
-        $news = $this->getGenerateMainQueryBySlug($slug)
+        if ($slug !== 'all') {
+            $news = $this->getGenerateMainQueryBySlug($slug)
+                ->orderBy('date_st', 'DESC')
+                ->paginate(100);
+        } else {
+            $news = $this->getNewsFromAllCategory();
+        }
+
+        return $news;
+    }
+
+    /**
+     * @return \Illuminate\Contracts\Pagination\LengthAwarePaginator
+     */
+    private function getNewsFromAllCategory()
+    {
+        $news = $this->getGeneratedMainQuery()
             ->orderBy('date_st', 'DESC')
             ->paginate(100);
         return $news;
@@ -31,18 +48,66 @@ class CategoryRepository
      * @return \Illuminate\Contracts\Pagination\LengthAwarePaginator
      */
     public function getNewsBySlugAndPerPageValue($slug, $perPage){
-        $news = $this->getGenerateMainQueryBySlug($slug)
+        if ($slug !== 'all') {
+            $news = $this->getGenerateMainQueryBySlug($slug)
+                ->orderBy('date_st', 'DESC')
+                ->paginate($perPage);
+        } else {
+            $news = $this->getNewsFromAllCategoryByPerPageValue($perPage);
+        }
+
+        return $news;
+    }
+
+    /**
+     * @param $perPage
+     * @return \Illuminate\Contracts\Pagination\LengthAwarePaginator
+     */
+    public function getNewsFromAllCategoryByPerPageValue($perPage)
+    {
+        $news = $this->getGeneratedMainQuery()
             ->orderBy('date_st', 'DESC')
             ->paginate($perPage);
         return $news;
     }
+
+    public function getCategoryBySlug($slug)
+    {
+        if ($slug !== 'all') {
+            $nameColumn = CategoryColumnGenerater::getNameColumn();
+            $slugColumn = CategoryColumnGenerater::getSlugColumn();
+            $category = Category::select("$nameColumn as name", "$slugColumn as slug")
+                ->where($slugColumn, $slug)
+                ->first();
+        } else {
+            $category = new \stdClass();
+            $category->name = trans('Все новости');
+            $category->slug='all';
+        }
+        return $category;
+    }
+
     /**
      * @param $slug
      * @return \Illuminate\Support\Collection
      */
     public function getTopNewsBySlug($slug){
-        $news=$this->getGenerateMainQueryBySlug($slug)
-            ->orderBy('seen','DESC')
+        if ($slug !== 'all') {
+            $news = $this->getGenerateMainQueryBySlug($slug)
+                ->orderBy('seen', 'DESC')
+                ->limit(10)
+                ->get();
+        } else {
+            $news = $this->getTopNewsFromAllCategories();
+        }
+
+        return $news;
+    }
+
+    private function getTopNewsFromAllCategories()
+    {
+        $news = $this->getGeneratedMainQuery()
+            ->orderBy('seen', 'DESC')
             ->limit(10)
             ->get();
         return $news;
@@ -54,8 +119,8 @@ class CategoryRepository
      */
     public function getArchiveNewsByDate($date){
         $news=$this->getGeneratedMainQuery()
-        ->whereDate('date_st',$date)
-        ->paginate();
+            ->whereDate('date_st',$date)
+            ->paginate();
         return $news;
     }
 

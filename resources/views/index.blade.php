@@ -40,7 +40,7 @@
 						</div>
 						<div class="col-sm-12">
 							<div class="all-lent">
-								<a href="topics.php?id_cat=all">@lang('list.Все последние новости')</a>
+								<a href="/{{$locale}}/all">@lang('list.Все последние новости')</a>
 							</div>
 						</div>
 					</div>

@@ -64,7 +64,7 @@
 					@for($i=6;$i<$categoryNews->total();$i++)
 					<div class="col-sm-3" style="margin-top: 20px;">
 						<div class="inner-lang-news">
-							<a href="{{"/$locale/$category->slug/".$categoryNews[$i]->slug}}">
+							<a href="{{"/$locale/".$categoryNews[$i]->categorySlug."/".$categoryNews[$i]->slug}}">
 								<div class="category-img">
 									<img src='{{asset("storage/".$categoryNews[$i]->cover1)}}' class="img-fluid" alt="">
 								</div>

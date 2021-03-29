@@ -29,7 +29,8 @@ return [
     'Правовая информация'=>'Legal information',
     'Контакты'=>'Contacts',
     'Карта сайта'=>'Site Map',
-    'Медиа партнёры'=>'Media partners'
+    'Медиа партнёры'=>'Media partners',
+    'Свернуть'=>'Hide'
 ];
 
 ?>

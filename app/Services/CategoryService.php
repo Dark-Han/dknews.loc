@@ -66,6 +66,14 @@ class CategoryService
         return $news;
     }
 
+    /**
+     * @return \Illuminate\Support\Collection
+     */
+    public function getCategoriesWithMostPopularNews(){
+        $news=$this->categoryRepository->getCategoriesWithMostPopularNews();
+        return $news;
+    }
+
 }
 
 ?>

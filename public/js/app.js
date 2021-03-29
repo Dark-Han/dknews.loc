@@ -4808,7 +4808,10 @@ __webpack_require__.r(__webpack_exports__);
       this.editedItem = {
         id: item.id,
         title: item.title,
-        cover: item.cover,
+        cover: {
+          small: item.cover1,
+          large: item.cover2
+        },
         disposition_id: item.disposition.id,
         language_id: item.language_id,
         limit_id: item.limit.id,
@@ -4855,7 +4858,7 @@ __webpack_require__.r(__webpack_exports__);
 
         _this9.addToUploadedImages(allSizePath);
 
-        _this9.editedItem.cover = allSizePath.small; //Ищем обложку в теле новости
+        _this9.editedItem.cover = allSizePath; //Ищем обложку в теле новости
 
         var editor = document.querySelector('iframe').contentDocument.body;
         var cover = editor.querySelector('#cover'); //Если обложка существует то заменяем её
@@ -4897,7 +4900,7 @@ __webpack_require__.r(__webpack_exports__);
 
         _this10.addToUploadedImages(allSizePath);
 
-        success('/storage/' + allSizePath.small);
+        success('/storage/' + allSizePath.large);
       })["catch"](function (error) {
         console.log(error);
       });
@@ -4919,12 +4922,12 @@ __webpack_require__.r(__webpack_exports__);
       });
     },
     setCoverForEditor: function setCoverForEditor() {
-      var newCoverPath = '/storage/' + this.editedItem.cover;
-      this.editor.execCommand('mceInsertContent', false, "</br>" + "<img\n                            src=\"" + newCoverPath + "\"\n                            data-mce-src=\"" + newCoverPath + "\"\n                            id=\"cover\"\n                            height=\"250px\"\n                            width=\"350px\">\n                    </img>");
+      var newCoverPath = '/storage/' + this.editedItem.cover.large;
+      this.editor.execCommand('mceInsertContent', false, "</br>" + "<img\n                                src=\"" + newCoverPath + "\"\n                                data-mce-src=\"" + newCoverPath + "\"\n                                id=\"cover\"\n                                height=\"250px\"\n                                width=\"350px\">\n                        </img>");
       this.editedItem.text = this.editor.getContent();
     },
     updateCoverForEditor: function updateCoverForEditor() {
-      var updatedCoverPath = '/storage/' + this.editedItem.cover;
+      var updatedCoverPath = '/storage/' + this.editedItem.cover.large;
       this.editor.dom.setAttrib(this.editor.dom.select('#cover'), {
         'src': updatedCoverPath
       });

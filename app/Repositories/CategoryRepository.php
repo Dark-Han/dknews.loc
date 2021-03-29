@@ -6,7 +6,7 @@ use App\Models\Category;
 use App\Services\CategoryColumnGenerater;
 use Illuminate\Support\Facades\App;
 use Illuminate\Support\Facades\DB;
-
+use App\Models\News;
 /**
  * Class CategoryRepository
  * @package App\Repositories
@@ -47,7 +47,8 @@ class CategoryRepository
      * @param $perPage
      * @return \Illuminate\Contracts\Pagination\LengthAwarePaginator
      */
-    public function getNewsBySlugAndPerPageValue($slug, $perPage){
+    public function getNewsBySlugAndPerPageValue($slug, $perPage)
+    {
         if ($slug !== 'all') {
             $news = $this->getGenerateMainQueryBySlug($slug)
                 ->orderBy('date_st', 'DESC')
@@ -71,6 +72,10 @@ class CategoryRepository
         return $news;
     }
 
+    /**
+     * @param $slug
+     * @return \Illuminate\Database\Eloquent\Model|\Illuminate\Database\Query\Builder|object|\stdClass|null
+     */
     public function getCategoryBySlug($slug)
     {
         if ($slug !== 'all') {
@@ -82,7 +87,7 @@ class CategoryRepository
         } else {
             $category = new \stdClass();
             $category->name = trans('Все новости');
-            $category->slug='all';
+            $category->slug = 'all';
         }
         return $category;
     }
@@ -91,7 +96,8 @@ class CategoryRepository
      * @param $slug
      * @return \Illuminate\Support\Collection
      */
-    public function getTopNewsBySlug($slug){
+    public function getTopNewsBySlug($slug)
+    {
         if ($slug !== 'all') {
             $news = $this->getGenerateMainQueryBySlug($slug)
                 ->orderBy('seen', 'DESC')
@@ -104,6 +110,9 @@ class CategoryRepository
         return $news;
     }
 
+    /**
+     * @return \Illuminate\Support\Collection
+     */
     private function getTopNewsFromAllCategories()
     {
         $news = $this->getGeneratedMainQuery()
@@ -117,20 +126,73 @@ class CategoryRepository
      * @param $date
      * @return \Illuminate\Contracts\Pagination\LengthAwarePaginator
      */
-    public function getArchiveNewsByDate($date){
-        $news=$this->getGeneratedMainQuery()
-            ->whereDate('date_st',$date)
+    public function getArchiveNewsByDate($date)
+    {
+        $news = $this->getGeneratedMainQuery()
+            ->whereDate('date_st', $date)
             ->paginate();
         return $news;
     }
 
     /**
+     * @return array
+     */
+    public function getCategoriesWithMostPopularNews()
+    {
+        $slugColumn = CategoryColumnGenerater::getSlugColumn();
+        $nameColumn = CategoryColumnGenerater::getNameColumn();
+        $categories = Category::select('id', "$nameColumn as name", "$slugColumn as slug")
+            ->get();
+        $categoriesWithMostPopularNews = $this->loadMostPopularNewsToCategories($categories);
+        return $categoriesWithMostPopularNews;
+    }
+
+    /**
+     * @param $categories
+     * @return array
+     */
+    private function loadMostPopularNewsToCategories($categories)
+    {
+        $categoriesWithMostPopularNews = [];
+        foreach ($categories as $category) {
+            $categoriesWithMostPopularNews[] = $category->load(
+                [
+                    'news' => function ($query) {
+                        return $query
+                            ->select('id','title','cover1','date_st','seen','category_id','slug')
+                            ->where('language_id', App::getLocale())
+                            ->orderBy('seen', 'DESC')
+                            ->first();
+                    }
+                ]
+            );
+        }
+        return $this->getSortedPopularNews($categoriesWithMostPopularNews);
+    }
+
+    /**
+     * @param $categories
+     * @return array
+     */
+    private function getSortedPopularNews($categories){
+        $categoriesWithMostPopularNews=[];
+        foreach ($categories as $category){
+            $seen=$category->news[0]->seen;
+            if(isset($categoriesWithMostPopularNews[$seen])){
+                $seen+=1;
+            }
+            $categoriesWithMostPopularNews[$seen]=$category;
+        }
+        return $categoriesWithMostPopularNews;
+    }
+    /**
      * @param $slug
      * @return \Illuminate\Database\Query\Builder
      */
-    private function getGenerateMainQueryBySlug($slug){
+    private function getGenerateMainQueryBySlug($slug)
+    {
         $categorySlugColumn = CategoryColumnGenerater::getSlugColumn();
-        $categoryNewsMainQuery=$this->getGeneratedMainQuery()
+        $categoryNewsMainQuery = $this->getGeneratedMainQuery()
             ->where("categories.$categorySlugColumn", $slug);
         return $categoryNewsMainQuery;
     }
@@ -138,22 +200,23 @@ class CategoryRepository
     /**
      * @return \Illuminate\Database\Query\Builder
      */
-    private function getGeneratedMainQuery(){
+    private function getGeneratedMainQuery()
+    {
         $categorySlugColumn = CategoryColumnGenerater::getSlugColumn();
-        $mainQuery=DB::table('news')
+        $mainQuery = DB::table('news')
             ->join('categories', 'news.category_id', '=', 'categories.id')
-            ->join('languages', 'news.language_id', '=', 'languages.id')
             ->select(
                 'news.cover1'
                 , 'news.title'
                 , 'news.seen'
                 , 'news.slug'
-                ,'news.date_st'
+                , 'news.date_st'
                 , "categories.$categorySlugColumn as categorySlug"
             )
-            ->where('languages.name',App::getLocale());
+            ->where('news.language_id', App::getLocale());
         return $mainQuery;
     }
+
 }
 
 ?>

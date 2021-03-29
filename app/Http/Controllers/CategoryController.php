@@ -13,10 +13,12 @@ class CategoryController extends Controller
         $category = $categoryService->getCategoryBySlug($request->categorySlug);
         $categoryNews = $categoryService->getNewsBySlug($request->categorySlug);
         $categoryTopNews=$categoryService->getTopNewsBySlug($request->categorySlug);
+        $categoriesWithMostPopularNews=collect($categoryService->getCategoriesWithMostPopularNews())->take(8);
         return view('category', compact(
             'categoryNews'
             , 'category'
             ,'categoryTopNews'
+            ,'categoriesWithMostPopularNews'
         ));
     }
 

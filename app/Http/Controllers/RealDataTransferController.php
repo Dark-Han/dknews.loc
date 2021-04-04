@@ -2,16 +2,126 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\Category;
+use App\Models\Disposition;
+use App\Models\Journal;
+use App\Models\JournalType;
+use App\Models\News;
 use Illuminate\Support\Facades\DB;
 
 class RealDataTransferController extends Controller
 {
+
+    private $imgBasePath = "https://dknews.kz/admin/img/";
+
     public function transfer()
     {
-        $data=DB::connection('DB_REAL_DATA_CONNECTION')
+//        $this->transferNews();
+//        $this->transferCategories();
+//        $this->transferDispositions();
+//        $this->transferJournals();
+//        $this->transferJournalTypes();
+    }
+
+    private function transferNews()
+    {
+        $oldNews = DB::connection('old_db')
             ->table('news')
             ->get();
 
-        dd($data);
+        //Переносим старые новости в новую базу
+        foreach ($oldNews as $i => $news) {
+            News::create(
+                [
+                    'id' => $news->id,
+                    'title' => $news->title,
+                    'text' => str_replace('<img src="/admin/img/', $this->imgBasePath, $news->text),
+                    'language_id' => 1,
+                    'disposition_id' => $news->disposition,
+                    'limit_id' => $news->lim_type,
+                    'seen' => $news->seen,
+                    'must_seen' => is_null($news->must_seen) ? -1 : $news->must_seen,
+                    'category_id' => $news->category_id,
+                    'forever' => is_null($news->forever) || $news->forever === 'Нет' ? false : true,
+                    'cover1' => $this->imgBasePath . $news->cover,
+                    'cover2' => $news->title,
+                    'date_st' => $news->date_st,
+                    'date_en' => is_null($news->date_en) ? $news->date_st : $news->date_en,
+                    'created_at' => $news->ins_date,
+                    'old' => true
+                ]
+            );
+        }
     }
+
+    private function transferCategories()
+    {
+        $oldCategories = DB::connection('old_db')
+            ->table('categories')
+            ->get();
+
+        foreach ($oldCategories as $category) {
+            Category::create([
+                'id' => $category->id,
+                'name_ru' => $category->name,
+                'name_kz' => '',
+                'name_en' => '',
+                'name_cn' => '',
+                'serial_number_web' => is_null($category->num) ? 100 : $category->num,
+                'serial_number_mob' => is_null($category->num_mob) ? 100 : $category->num,
+                'cover' => $this->imgBasePath . $category->img
+            ]);
+        }
+    }
+
+    private function transferDispositions()
+    {
+        $oldDispositions = DB::connection('old_db')
+            ->table('disposition')
+            ->get();
+
+        foreach ($oldDispositions as $disposition) {
+            Disposition::create([
+                'id' => $disposition->id,
+                'name' => $disposition->name
+            ]);
+        }
+
+    }
+
+    private function transferJournals()
+    {
+        $oldJournals = DB::connection('old_db')
+            ->table('journals')
+            ->get();
+
+        foreach ($oldJournals as $journal) {
+            Journal::create([
+                'id' => $journal->id,
+                'name' => $journal->name,
+                'journal_type_id' => $journal->type,
+                'release_date' => $journal->ins_date,
+                'cover' => $this->imgBasePath . $journal->img,
+                'journal' => "https://dknews.kz/admin/arh/" . $journal->file,
+                'for_year_serial_number' => $journal->nom_god,
+                'for_all_time_serial_number' => $journal->nom_vse,
+                'old' => true
+            ]);
+        }
+    }
+
+    private function transferJournalTypes()
+    {
+        $oldJournalTypes = DB::connection('old_db')
+            ->table('journal_types')
+            ->get();
+
+        foreach ($oldJournalTypes as $oldJournalType) {
+            JournalType::create([
+                'id' => $oldJournalType->id,
+                'name' => $oldJournalType->name
+            ]);
+        }
+    }
+
 }

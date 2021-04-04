@@ -15,7 +15,7 @@
 								@foreach($mediaPartners[1] as $media)
 								<a href="{{$media->link1}}" target="_blank">
 									<img
-											src="/storage/{{$media->cover}}"
+											src="{{showCover($media->cover)}}"
 											class="img-fluid" alt=""
 									>
 								</a>
@@ -30,7 +30,7 @@
 									<div class="size-img-2">
 										<a href="{{$media->link1}}" target="_blank">
 											<img
-													src="/storage/{{$media->cover}}"
+													src="{{showCover($media->cover)}}"
 													class="img-fluid"
 													alt=""
 											>
@@ -46,7 +46,7 @@
 							<div class="size-img-3">
 								<a href="{{$media->link1}}" target="_blank">
 									<div class="icon vh570 third-block">
-										<img src="/storage/{{$media->cover}}" class="img-fluid" alt="">
+										<img src="{{showCover($media->cover)}}" class="img-fluid" alt="">
 									</div>
 								</a>
 							</div>

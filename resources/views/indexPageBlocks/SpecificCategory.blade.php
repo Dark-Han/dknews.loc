@@ -11,7 +11,7 @@
 			@if(!$category->news->isEmpty())
 				<div class="thematic-news-lg">
 					<a href='{{"/$locale/$category->slug/".$category->news[0]->slug}}'>
-						<img src="{{"/storage/".$category->news[0]->cover1}}" class="img-fluid" alt="">
+						<img src="{{showCover($category->news[0]->cover1)}}" class="img-fluid" alt="">
 						<div class="date">
 							<p>
 							    {{formatDate($category->news[0]->date_st)}}
@@ -26,12 +26,12 @@
 				</div>
 		    @endif
 			</div>
-			@foreach($category->news->skip(1) as $news)
 			<div class="col-xl-6 col-sm-12">
+			@foreach($category->news->skip(1) as $news)
 				<div class="thematic-news-sm">
 					<a href="{{"/$locale/$category->slug/$news->slug"}}">
 						<div class="thematic-news-sm-img">
-							<img src="{{"/storage/$news->cover1"}}" style="width: 125px;height: 84px;" alt="">
+							<img src="{{showCover($news->cover1)}}" style="width: 125px;height: 84px;" alt="">
 						</div>
 						<div class="text-block">
 							<div class="date">
@@ -41,8 +41,8 @@
 						</div>
 					</a>
 				</div>
-			</div>
 			@endforeach
+			</div>
 			<div class="offset-lg-6 col-sm-6">
 				<div class="show-more-link">
 					<a href="/topics.php?id_cat=27">@lang('list.Показать ещё')</a>

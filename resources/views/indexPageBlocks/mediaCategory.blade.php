@@ -7,13 +7,13 @@
 <div class="col-sm-12">
 	<div class="main-white-section wow fadeIn" style="visibility: visible;">
 		<div class="row">
-		@foreach($category->news as $news)
+		@foreach($category->news->take(3) as $news)
 			<div class="col-sm-4">
 				<div class="category-news">
 					<a href="{{"/$locale/$category->slug/$news->slug"}}"
 					   style="font:16px 'RCR',sans-serif !important;color: #717171">
 						<div class="category-img">
-							<img src="{{"/storage/".$news->cover1}}" style="margin: 0px;" alt="">
+							<img src="{{showCover($news->cover1)}}" style="margin: 0px;" alt="">
 						</div>
 					</a>
 					<div class="date">

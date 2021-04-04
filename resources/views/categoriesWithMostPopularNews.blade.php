@@ -8,7 +8,7 @@
 							<div class="inner-category">
 								<a href="/{{$locale}}/{{$category->slug}}/{{$category->news[0]->slug}}">
 									<div class="inner-cat-img">
-										<img src="{{asset('storage/'.$category->news[0]->cover1)}}" alt=""
+										<img src="{{showCover($category->news[0]->cover1)}}" alt=""
 										     style="width: 170px;height: 114px;">
 									</div>
 									<div class="inner-category-text">

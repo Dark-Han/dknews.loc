@@ -62,7 +62,8 @@ class CategoryService
      * @return \Illuminate\Support\Collection
      */
     public function getTopNewsBySlug($slug){
-        $news=$this->categoryRepository->getTopNewsBySlug($slug);
+        $news = $this->categoryRepository
+            ->getTopNewsBySlug($slug);
         return $news;
     }
 
@@ -70,8 +71,9 @@ class CategoryService
      * @return \Illuminate\Support\Collection
      */
     public function getCategoriesWithMostPopularNews(){
-        $news=$this->categoryRepository->getCategoriesWithMostPopularNews();
-        return $news;
+        $categoryWithMostPopularNews = $this->categoryRepository
+            ->getCategoriesWithMostPopularNews();
+        return $categoryWithMostPopularNews;
     }
 
 }

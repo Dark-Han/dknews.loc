@@ -37,17 +37,12 @@
 					</div>
 					<div class="col-sm-9">
 						<div class="row">
-							@foreach($categoryNews as $i=>$news)
-							@php
-							if($i>5){
-							break;
-							}
-							@endphp
+							@foreach($categoryNews->take(6) as $i=>$news)
 							<div class="col-sm-4">
 								<div class="inner-lang-news">
 									<a href='{{"/$locale/$news->categorySlug/$news->slug"}}'>
 										<div class="category-img">
-											<img src='{{asset("storage/$news->cover1")}}' class="img-fluid" alt="">
+											<img src='{{showCover($news->cover1)}}' class="img-fluid" alt="">
 										</div>
 										<div class="date">
 											<p>{{formatDate($news->date_st)}}<span><img src="images/view-icon.png"
@@ -61,25 +56,23 @@
 							@endforeach
 						</div>
 					</div>
-					@if($categoryNews->total()>6)
-					@for($i=6;$i<$categoryNews->total();$i++)
+					@foreach($categoryNews->skip(6) as $news)
 					<div class="col-sm-3" style="margin-top: 20px;">
 						<div class="inner-lang-news">
-							<a href="{{"/$locale/".$categoryNews[$i]->categorySlug."/".$categoryNews[$i]->slug}}">
+							<a href="{{"/$locale/".$news->categorySlug."/".$news->slug}}">
 							<div class="category-img">
-								<img src='{{asset("storage/".$categoryNews[$i]->cover1)}}' class="img-fluid" alt="">
+								<img src='{{showCover($news->cover1)}}' class="img-fluid" alt="">
 							</div>
 							<div class="date">
-								<p>{{formatDate($categoryNews[$i]->date_st)}}<span><img src="images/view-icon.png"
-								                                                        alt="">{{$categoryNews[$i]->seen}}</span>
+								<p>{{formatDate($news->date_st)}}<span><img src="images/view-icon.png"
+								                                                        alt="">{{$news->seen}}</span>
 								</p>
 							</div>
-							<h6>{{$categoryNews[$i]->title}}</h6>
+							<h6>{{$news->title}}</h6>
 							</a>
 						</div>
 					</div>
-					@endfor
-					@endif
+					@endforeach
 					<div id="moreNewsBlock" class="row">
 
 					</div>

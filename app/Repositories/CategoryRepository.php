@@ -23,7 +23,7 @@ class CategoryRepository
         if ($slug !== 'all') {
             $news = $this->getGenerateMainQueryBySlug($slug)
                 ->orderBy('date_st', 'DESC')
-                ->paginate(100);
+                ->paginate(102);
         } else {
             $news = $this->getNewsFromAllCategory();
         }
@@ -98,15 +98,17 @@ class CategoryRepository
      */
     public function getTopNewsBySlug($slug)
     {
-        if ($slug !== 'all') {
-            $news = $this->getGenerateMainQueryBySlug($slug)
-                ->orderBy('seen', 'DESC')
-                ->limit(10)
-                ->get();
-        } else {
-            $news = $this->getTopNewsFromAllCategories();
-        }
-
+        $news = cache()->remember("topNewsOfCategory-$slug", now()->addMinutes(90), function () use ($slug) {
+            if ($slug !== 'all') {
+                $news = $this->getGenerateMainQueryBySlug($slug)
+                    ->orderBy('seen', 'DESC')
+                    ->limit(10)
+                    ->get();
+            } else {
+                $news = $this->getTopNewsFromAllCategories();
+            }
+            return $news;
+        });
         return $news;
     }
 
@@ -139,11 +141,14 @@ class CategoryRepository
      */
     public function getCategoriesWithMostPopularNews()
     {
-        $slugColumn = CategoryColumnGenerater::getSlugColumn();
-        $nameColumn = CategoryColumnGenerater::getNameColumn();
-        $categories = Category::select('id', "$nameColumn as name", "$slugColumn as slug")
-            ->get();
-        $categoriesWithMostPopularNews = $this->loadMostPopularNewsToCategories($categories);
+        $categoriesWithMostPopularNews = cache()->remember('categoriesWithMostPopularNews', now()->addMinutes(90), function () {
+            $slugColumn = CategoryColumnGenerater::getSlugColumn();
+            $nameColumn = CategoryColumnGenerater::getNameColumn();
+            $categories = Category::select('id', "$nameColumn as name", "$slugColumn as slug")
+                ->get();
+            $categoriesWithMostPopularNews = $this->loadMostPopularNewsToCategories($categories);
+            return $categoriesWithMostPopularNews;
+        });
         return $categoriesWithMostPopularNews;
     }
 
@@ -162,7 +167,7 @@ class CategoryRepository
                             ->select('id','title','cover1','date_st','seen','category_id','slug')
                             ->where('language_id', App::getLocale())
                             ->orderBy('seen', 'DESC')
-                            ->first();
+                            ->limit(1);
                     }
                 ]
             );
@@ -177,6 +182,9 @@ class CategoryRepository
     private function getSortedPopularNews($categories){
         $categoriesWithMostPopularNews=[];
         foreach ($categories as $category){
+            if (!isset($category->news[0])) {
+                continue;
+            }
             $seen=$category->news[0]->seen;
             if(isset($categoriesWithMostPopularNews[$seen])){
                 $seen+=1;

@@ -20,6 +20,9 @@ Route::get('/category/getNewsByPage','CategoryController@getNewsByPage');
 //
 Route::get('/not-russian-news','NotRussianNewsController@index');
 
+//Трансфер данных со сторого сайта
+Route::get('/transfer','RealDataTransferController@transfer');
+
 //Фронт
 Route::middleware([Localization::class])->group(function () {
     Route::get('/last-newspaper','NewspapersController@showLastNewspaper');

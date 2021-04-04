@@ -7,4 +7,5 @@ use Illuminate\Database\Eloquent\Model;
 class Disposition extends Model
 {
     public $timestamps = false;
+    public $guarded=[];
 }

@@ -8,4 +8,5 @@ class JournalType extends Model
 {
     protected $table='journal_types';
     public $timestamps=false;
+    public $guarded=[];
 }

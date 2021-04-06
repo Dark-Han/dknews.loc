@@ -16,7 +16,7 @@ class RealDataTransferController extends Controller
 
     public function transfer()
     {
-//        $this->transferNews();
+        $this->transferNews();
 //        $this->transferCategories();
 //        $this->transferDispositions();
 //        $this->transferJournals();
@@ -27,30 +27,36 @@ class RealDataTransferController extends Controller
     {
         $oldNews = DB::connection('old_db')
             ->table('news')
+            ->orderBy('id','DESC')
+            ->limit(10000)
             ->get();
-
+        $oldNews = $oldNews->split(20);
         //Переносим старые новости в новую базу
-        foreach ($oldNews as $i => $news) {
-            News::create(
-                [
-                    'id' => $news->id,
-                    'title' => $news->title,
-                    'text' => str_replace('<img src="/admin/img/', $this->imgBasePath, $news->text),
-                    'language_id' => 1,
-                    'disposition_id' => $news->disposition,
-                    'limit_id' => $news->lim_type,
-                    'seen' => $news->seen,
-                    'must_seen' => is_null($news->must_seen) ? -1 : $news->must_seen,
-                    'category_id' => $news->category_id,
-                    'forever' => is_null($news->forever) || $news->forever === 'Нет' ? false : true,
-                    'cover1' => $this->imgBasePath . $news->cover,
-                    'cover2' => $news->title,
-                    'date_st' => $news->date_st,
-                    'date_en' => is_null($news->date_en) ? $news->date_st : $news->date_en,
-                    'created_at' => $news->ins_date,
-                    'old' => true
-                ]
-            );
+        foreach ($oldNews as $i => $newsGroup) {
+            DB::beginTransaction();
+            foreach ($newsGroup as $news) {
+                News::create(
+                    [
+                        'id' => $news->id,
+                        'title' => $news->title,
+                        'text' => str_replace('/admin/img/', $this->imgBasePath, $news->text),
+                        'language_id' => "ru",
+                        'disposition_id' => $news->disposition,
+                        'limit_id' => $news->lim_type,
+                        'seen' => $news->seen,
+                        'must_seen' => is_null($news->must_seen) ? -1 : $news->must_seen,
+                        'category_id' => $news->category_id,
+                        'forever' => is_null($news->forever) || $news->forever === 'Нет' ? false : true,
+                        'cover1' => $this->imgBasePath . $news->cover,
+                        'cover2' => "",
+                        'date_st' => $news->date_st,
+                        'date_en' => is_null($news->date_en) ? $news->date_st : $news->date_en,
+                        'created_at' => $news->ins_date,
+                        'old' => true
+                    ]
+                );
+            }
+            DB::commit();
         }
     }
 

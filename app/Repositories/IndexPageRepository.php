@@ -93,7 +93,10 @@ class IndexPageRepository
      */
     public function getMediaPartners()
     {
-        $mediaPartners = Media::all()->groupBy('size_id');
+        $mediaPartners = cache()->remember("indexPageMediaPartners", now()->addMinutes(90), function () {
+            $mediaPartners = Media::all()->groupBy('size_id');
+            return $mediaPartners;
+        });
         return $mediaPartners;
     }
 
@@ -125,7 +128,7 @@ class IndexPageRepository
      */
     public function getInfographicsNews(){
         return $this->categoriesWithNews
-            ->where('id',64)->first();;
+            ->where('id',64)->first();
     }
 
     /**

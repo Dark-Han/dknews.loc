@@ -6,26 +6,27 @@ use App\Models\BannerWeb;
 use App\Models\Language;
 use App\Models\Link;
 use App\Models\Newspaper;
+use App\Repositories\LayoutRepository;
 use App\Services\CategoryService;
 use Illuminate\Support\Facades\App;
 use Illuminate\View\View;
 
 class LayoutComposer
 {
-    private $categoryService;
+    private $layoutRepository;
 
     public function __construct()
     {
-        $this->categoryService=new CategoryService();
+        $this->layoutRepository=new LayoutRepository();
     }
 
     public function compose(View $view)
     {
-        $languages = Language::orderBy('serial_number','ASC')->get();
+        $languages = $this->layoutRepository->getLanguages();
         $firstBanner = BannerWeb::where('serial_number_id', 1)->first();
-        $links = Link::with('linkTypes')->get();
-        $categories=$this->categoryService->getHeaderCategories();
-        $parsedData=cache('parsedData');
+        $links = $this->layoutRepository->getLinks();
+        $categories=$this->layoutRepository->getCategories();
+        $parsedData=cache('indicesAndCurrencyAndWeatherParsedData');
 
         $view->with('locale',App::getLocale());
         $view->with('languages', $languages);

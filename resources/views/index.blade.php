@@ -71,16 +71,16 @@
 			</div>
 
 			@foreach($specificCategories as $category)
-                @include('indexPageBlocks.specificCategory')
+                @include('indexPageBlocks.specificCategory',['category'=>$category])
             @endforeach
 
             @include('indexPageBlocks.silkRoadWithJournals')
             
             @foreach($mediaCategories as $category)
-                @include('indexPageBlocks.mediaCategory')
+                @include('indexPageBlocks.mediaCategory',['category'=>$category])
             @endforeach
 
-            @include('indexPageBlocks.infographicsNews')
+            @include('indexPageBlocks.infographicsNews',['category'=>$infographicsNews])
 
             @include('indexPageBlocks.mediaPartners')
 

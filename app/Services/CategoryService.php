@@ -33,7 +33,7 @@ class CategoryService
         $nameColumn = CategoryColumnGenerater::getNameColumn();
         $slugColumn = CategoryColumnGenerater::getSlugColumn();
         $category = Category::select("$nameColumn as name", "$slugColumn as slug")
-            ->orderBy('serial_number_web', 'DESC')
+            ->orderBy('serial_number_web', 'ASC')
             ->get();
         return $category;
     }

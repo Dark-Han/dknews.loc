@@ -24,9 +24,9 @@ class NewsController extends Controller
      * @param NewsService $newsService
      * @return \Illuminate\Http\Resources\Json\AnonymousResourceCollection
      */
-    public function index(NewsService $newsService)
+    public function index(NewsService $newsService,Request $request)
     {
-        $news=$newsService->all();
+        $news=$newsService->all($request->searched);
         return NewsResource::collection($news);
     }
 

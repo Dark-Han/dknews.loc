@@ -21,10 +21,13 @@
 				:items="data"
 				:items-per-page="data.length"
 				class="elevation-1"
-				:search="search"
 				hide-default-footer
 				v-show="!skeleton"
 		>
+			<template v-slot:item.title="{item}">
+				<span v-html="item.title">
+				</span>
+			</template>
 			<template v-slot:top>
 				<v-toolbar flat color="white">
 					<v-toolbar-title>Новости</v-toolbar-title>
@@ -40,12 +43,13 @@
 								</v-col>
 								<v-col cols="5">
 									<v-text-field
-											v-model="search"
+											v-model="searched"
 											append-icon="mdi-magnify"
 											label="Поиск"
 											single-line
 											hide-details
 											class="searchInput"
+											v-on:keyup.enter="searchByText"
 									></v-text-field>
 								</v-col>
 								<v-col cols="5">
@@ -305,6 +309,7 @@
               current:1,
 		      total:0
 	        },
+	        searched:'',
             editedItem: {
                 title: '',
                 category_id: '',
@@ -386,9 +391,21 @@
         },
         methods: {
             index() {
+                this.getData();
+            },
+	        searchByText(){
+              this.pagination.current=1;
+              this.getData();
+	        },
+	        getData(){
                 this.showOverlay();
                 axios
-                    .get('/api/v1/news?page=' + this.pagination.current)
+                    .get('/api/v1/news',{
+                        params: {
+                            page: this.pagination.current,
+                            searched: this.searched
+                        }
+                    })
                     .then((response) => {
                         this.data = response.data.data;
                         this.pagination.current = response.data.meta.current_page;
@@ -397,7 +414,7 @@
                     })
                     .catch(function (error) {
                     });
-            },
+	        },
 	        showOverlay(){
                 if(!this.skeleton){
                     this.overlay=true;

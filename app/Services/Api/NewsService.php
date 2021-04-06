@@ -27,17 +27,34 @@ class NewsService
     /**
      * @return \Illuminate\Contracts\Pagination\LengthAwarePaginator
      */
-    public function all()
+    public function all($searched)
     {
-        return News::with([
+        $news = News::with([
             'disposition',
             'limit',
             'category' => function ($query) {
                 return $query->select('id', 'name_ru');
             }
         ])
-            ->orderBy('id', 'DESC')
-            ->paginate(100);
+            ->orderBy('id', 'DESC');
+        if (!empty($searched)) {
+            $news = $news->where('title', 'like', "%$searched%")->paginate(100);
+            return $this->highlightSearchedText($news, $searched);
+        }
+        return $news->paginate(100);
+    }
+
+    public function highlightSearchedText($allNews, $searched)
+    {
+        $searched = mb_strtolower($searched);
+        $ucSearched = mb_convert_case($searched, MB_CASE_TITLE, "UTF-8");
+        foreach ($allNews as $news) {
+            $replace = "<span style='color: #4caf50'>$searched</span>";
+            $ucReplace = "<span style='color: #4caf50'>$ucSearched</span>";
+            $news->title = str_replace($searched, $replace, $news->title);
+            $news->title = str_replace($ucSearched, $ucReplace, $news->title);
+        }
+        return $allNews;
     }
 
     /**
@@ -141,9 +158,10 @@ class NewsService
     /**
      * @param $images
      */
-    public function deleteUploadedImagesOfNotCreatedNews($images){
-        if(!empty($images->uploadedImages)){
-            $images=$images->uploadedImages;
+    public function deleteUploadedImagesOfNotCreatedNews($images)
+    {
+        if (!empty($images->uploadedImages)) {
+            $images = $images->uploadedImages;
             foreach ($images as $image) {
                 $this->imageHandler->delete($image->path);
             }

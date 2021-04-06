@@ -28,7 +28,8 @@ class NewsPageRepository
     /**
      * @param News $news
      */
-    private function increaseNumberOfViews(News $news):void{
+    private function increaseNumberOfViews(News $news): void
+    {
         $news->seen = $news->seen + 1;
         $news->save();
     }
@@ -38,11 +39,13 @@ class NewsPageRepository
      */
     public function getMostPopularNews()
     {
-        $news = $this->getGeneratedMainQuery()
-            ->orderBy('seen', 'DESC')
-            ->limit(10)
-            ->get();
-
+        $news = cache()->remember("newsPageMostPopularNews", now()->addMinutes(24 * 60), function () {
+            $news = $this->getGeneratedMainQuery()
+                ->orderBy('seen', 'DESC')
+                ->limit(10)
+                ->get();
+            return $news;
+        });
         return $news;
     }
 

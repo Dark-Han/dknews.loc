@@ -17,7 +17,7 @@
 						</div>
 					</a>
 					<div class="date">
-						<p>{{formatDate($news->date_st)}}<span><img src="images/view-icon.png" alt="">{{$news->seen}}</span></p>
+						<p>{{formatDate($news->date_st)}}<span><img src="{{asset('images/view-icon.png')}}" alt="">{{$news->seen}}</span></p>
 					</div>
 					<a href="inner-news.php?id_cat=69 &amp;&amp; id=168959"
 					   style="font:16px 'RCR',sans-serif !important;color: #717171">

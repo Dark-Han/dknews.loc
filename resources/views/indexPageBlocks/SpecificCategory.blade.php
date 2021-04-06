@@ -16,7 +16,7 @@
 							<p>
 							    {{formatDate($category->news[0]->date_st)}}
 							    <span>
-							    <img src="images/view-icon.png" alt="">
+							    <img src="{{asset('images/view-icon.png')}}" alt="">
 							        {{$category->news[0]->seen}}
 							    </span>
 							</p>
@@ -35,7 +35,7 @@
 						</div>
 						<div class="text-block">
 							<div class="date">
-								<p>{{formatDate($news->date_st)}}<span><img src="images/view-icon.png" alt="">{{$news->seen}}</span></p>
+								<p>{{formatDate($news->date_st)}}<span><img src="{{asset('images/view-icon.png')}}" alt="">{{$news->seen}}</span></p>
 							</div>
 							<h6>{{$news->title}}</h6>
 						</div>

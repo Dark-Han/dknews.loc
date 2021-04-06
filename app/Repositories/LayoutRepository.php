@@ -5,6 +5,7 @@ namespace App\Repositories;
 use App\Models\Language;
 use App\Models\Link;
 use App\Services\CategoryService;
+use Illuminate\Support\Facades\App;
 
 /**
  * Class LayoutRepository
@@ -43,7 +44,7 @@ class LayoutRepository
      */
     public function getCategories()
     {
-        $categories = cache()->remember("layoutCategories", now()->addMinutes(90), function () {
+        $categories = cache()->remember("layoutCategories-".App::getLocale(), now()->addMinutes(90), function () {
             $categoryService=new CategoryService();
             return $categoryService->getHeaderCategories();
         });

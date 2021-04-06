@@ -32,13 +32,13 @@
 					<v-dialog v-model="dialog" fullscreen eager>
 						<template v-slot:activator="{ on }">
 							<v-row>
-								<v-col cols="8">
+								<v-col cols="2">
 									<v-btn color="success" dark class="mb-2" v-on="on"
 									>Добавить
 									</v-btn
 									>
 								</v-col>
-								<v-col cols="4">
+								<v-col cols="5">
 									<v-text-field
 											v-model="search"
 											append-icon="mdi-magnify"
@@ -47,6 +47,14 @@
 											hide-details
 											class="searchInput"
 									></v-text-field>
+								</v-col>
+								<v-col cols="5">
+									<v-pagination
+											v-model="pagination.current"
+											:length="pagination.total"
+											total-visible="7"
+											@input="index"
+									></v-pagination>
 								</v-col>
 							</v-row>
 						</template>
@@ -293,6 +301,10 @@
                 {text: "Лимит", value: "must_seen", sortable: false},
             ],
             coverUrl: '',
+	        pagination:{
+              current:1,
+		      total:0
+	        },
             editedItem: {
                 title: '',
                 category_id: '',
@@ -374,15 +386,27 @@
         },
         methods: {
             index() {
+                this.showOverlay();
                 axios
-                    .get('/api/v1/news')
+                    .get('/api/v1/news?page=' + this.pagination.current)
                     .then((response) => {
                         this.data = response.data.data;
-                        this.skeleton = false;
+                        this.pagination.current = response.data.meta.current_page;
+                        this.pagination.total = response.data.meta.last_page;
+                        this.showTable();
                     })
                     .catch(function (error) {
                     });
             },
+	        showOverlay(){
+                if(!this.skeleton){
+                    this.overlay=true;
+                }
+	        },
+	        showTable(){
+                this.overlay = false;
+                this.skeleton = false;
+	        },
             getCategories() {
                 axios.get('/api/v1/categories')
                     .then((response) => {

@@ -37,7 +37,7 @@ class NewsService
             }
         ])
             ->orderBy('id', 'DESC')
-            ->paginate(20);
+            ->paginate(100);
     }
 
     /**

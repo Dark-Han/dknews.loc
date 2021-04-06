@@ -7,6 +7,7 @@ use App\Services\CategoryColumnGenerater;
 use Illuminate\Support\Facades\App;
 use Illuminate\Support\Facades\DB;
 use App\Models\News;
+
 /**
  * Class CategoryRepository
  * @package App\Repositories
@@ -79,11 +80,14 @@ class CategoryRepository
     public function getCategoryBySlug($slug)
     {
         if ($slug !== 'all') {
-            $nameColumn = CategoryColumnGenerater::getNameColumn();
-            $slugColumn = CategoryColumnGenerater::getSlugColumn();
-            $category = Category::select("$nameColumn as name", "$slugColumn as slug")
-                ->where($slugColumn, $slug)
-                ->first();
+            $category = cache()->remember("category-$slug", now()->addMinutes(24*60), function () use ($slug) {
+                $nameColumn = CategoryColumnGenerater::getNameColumn();
+                $slugColumn = CategoryColumnGenerater::getSlugColumn();
+                $category = Category::select("$nameColumn as name", "$slugColumn as slug")
+                    ->where($slugColumn, $slug)
+                    ->first();
+                return $category;
+            });
         } else {
             $category = new \stdClass();
             $category->name = trans('Все новости');
@@ -164,7 +168,7 @@ class CategoryRepository
                 [
                     'news' => function ($query) {
                         return $query
-                            ->select('id','title','cover1','date_st','seen','category_id','slug')
+                            ->select('id', 'title', 'cover1', 'date_st', 'seen', 'category_id', 'slug')
                             ->where('language_id', App::getLocale())
                             ->orderBy('seen', 'DESC')
                             ->limit(1);
@@ -179,20 +183,22 @@ class CategoryRepository
      * @param $categories
      * @return array
      */
-    private function getSortedPopularNews($categories){
-        $categoriesWithMostPopularNews=[];
-        foreach ($categories as $category){
+    private function getSortedPopularNews($categories)
+    {
+        $categoriesWithMostPopularNews = [];
+        foreach ($categories as $category) {
             if (!isset($category->news[0])) {
                 continue;
             }
-            $seen=$category->news[0]->seen;
-            if(isset($categoriesWithMostPopularNews[$seen])){
-                $seen+=1;
+            $seen = $category->news[0]->seen;
+            if (isset($categoriesWithMostPopularNews[$seen])) {
+                $seen += 1;
             }
-            $categoriesWithMostPopularNews[$seen]=$category;
+            $categoriesWithMostPopularNews[$seen] = $category;
         }
         return $categoriesWithMostPopularNews;
     }
+
     /**
      * @param $slug
      * @return \Illuminate\Database\Query\Builder

@@ -8,6 +8,8 @@ Route::get('/admin', 'Admin\MainController@index');
 
 Route::get('/admin/{any}', 'Admin\MainController@index')->where('any', '.*');
 
+Route::get('/search/getNewsByPage','SearchController@getNewsByPage');
+Route::get('/search/{searched?}','SearchController@index');
 //парсеры
 Route::get('/parse','ParserController@parse');
 

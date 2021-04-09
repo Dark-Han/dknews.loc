@@ -47,7 +47,7 @@ class NewsService
     public function highlightSearchedText($allNews, $searched)
     {
         $searched = mb_strtolower($searched);
-        $ucSearched = mb_convert_case($searched, MB_CASE_TITLE, "UTF-8");
+        $ucSearched = ucfirst($searched);
         foreach ($allNews as $news) {
             $replace = "<span style='color: #4caf50'>$searched</span>";
             $ucReplace = "<span style='color: #4caf50'>$ucSearched</span>";

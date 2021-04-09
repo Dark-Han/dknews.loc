@@ -22,6 +22,30 @@ $(document).ready(function () {
 
     });
 
+    //страница ПОИСКА
+    //кнопка показать ещё
+    $('#showMoreNewsBtnBySearched').on('click', function () {
+        let searched = $(this).attr('data-searched');
+        let nextPage = Number($(this).attr('data-page')) + 1;
+        $(this).attr('data-page', nextPage);
+        $.ajax({
+            url: '/search/getNewsByPage',
+            type: 'GET',
+            data: {
+                searched: searched,
+                page: nextPage,
+                perPage: 20
+            },
+            success: function (res) {
+                $('#moreNewsBlock').append(res.view);
+            },
+            error: function (err) {
+                console.log(err);
+            }
+        });
+
+    });
+
     //Кнопка показать ещё в блоке ВЫБОР ЧИТАТЕЛЕЙ
     $('#readersChoiceBlock #showMoreNewsBtn').on('click',function (e) {
         let visible=$('#readersChoiceBlock #hiddenByDefaultBlock').toggle().is(":visible");

@@ -379,8 +379,8 @@
 						</div>
 						<div class="col-xl-8">
 							<div class="search">
-								<input type="text" id="search" name="search">
-								<a style="margin-left: 10px;cursor: pointer;" onclick="header_search()"><img
+								<input type="text" id="searched" name="search">
+								<a style="margin-left: 10px;cursor: pointer;" id="searchBtn"><img
 										src="{{asset('images/search.png')}}"></a>
 							</div>
 						</div>
@@ -552,6 +552,7 @@
 
 <script src="{{asset('js/jquery-3.2.1.min.js')}}"></script>
 <script src="{{asset('js/category.js')}}"></script>
+<script src="{{asset('js/layout.js')}}"></script>
 
 <script src="https://cdn.jsdelivr.net/npm/js-cookie@rc/dist/js.cookie.min.js"></script>
 

@@ -2,6 +2,8 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\BannerDisposition;
+use App\Models\BannerWeb;
 use App\Models\Category;
 use App\Models\Disposition;
 use App\Models\Journal;
@@ -16,11 +18,13 @@ class RealDataTransferController extends Controller
 
     public function transfer()
     {
-        $this->transferNews();
+//        $this->transferNews();
 //        $this->transferCategories();
 //        $this->transferDispositions();
 //        $this->transferJournals();
 //        $this->transferJournalTypes();
+//        $this->transferBanners();
+//        $this->transferBannerDispositions();
     }
 
     private function transferNews()
@@ -129,5 +133,42 @@ class RealDataTransferController extends Controller
             ]);
         }
     }
+
+    private function transferBanners()
+    {
+        $oldBanners = DB::connection('old_db')
+            ->table('banners')
+            ->get();
+
+        foreach ($oldBanners as $banner) {
+            BannerWeb::create([
+                'name' => $banner->title,
+                'link' => $banner->link,
+                'disposition_id' => $banner->dis,
+                'serial_number_id' => $banner->num,
+                'limit_id' => $banner->lim_type,
+                'must_seen' => $banner->must_seen,
+                'seen' => $banner->seen,
+                'category_id' => $banner->cat_type,
+                'date_st' => $banner->date_st,
+                'date_en' => $banner->date_en,
+                'cover' => $this->imgBasePath . $banner->img
+            ]);
+        }
+    }
+
+    private function transferBannerDispositions()
+    {
+        $oldBannerDispositions=DB::connection('old_db')
+            ->table('dis_ban')
+            ->get();
+        foreach ($oldBannerDispositions as $disposition) {
+            BannerDisposition::create([
+                'id'=>$disposition->id,
+                'name' => $disposition->name
+            ]);
+        }
+    }
+
 
 }

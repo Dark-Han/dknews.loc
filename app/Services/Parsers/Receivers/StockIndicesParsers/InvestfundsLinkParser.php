@@ -25,12 +25,25 @@ class InvestfundsLinkParser implements iParserFromHtml
     private function parse()
     {
         $this->dom->loadFromUrl($this->url);
-        $index = (float)$this->dom->find('ul.switch_graph_position li .rght_info .differ')[1]->text;
-        $value = $this->dom->find('ul.switch_graph_position li .rght_info .price')[1]->text;
+        $ptcStr=$this->dom->find('.indicators ul li .price')[1]->text;
+        $index = (float)$this->getIndexFrom($ptcStr);
+        $value = $this->getValueFrom($ptcStr);
         $this->parsedData['ptc'] = [
             'index' => $this->getIconFromIndexValue($index),
             'value' => $value
         ];
+    }
+
+    private function getValueFrom(string $ptc){
+        $arr=explode('(',$ptc);
+        $value=substr($arr[0],0,-1);
+        return $value;
+    }
+
+    private function getIndexFrom(string $ptc){
+        $arr=explode('(',$ptc);
+        $index=str_replace(['%',')'],'',$arr[1]);
+        return $index;
     }
 
     private function getIconFromIndexValue($index)

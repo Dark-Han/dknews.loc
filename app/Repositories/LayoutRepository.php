@@ -2,6 +2,7 @@
 
 namespace App\Repositories;
 
+use App\Models\BannerWeb;
 use App\Models\Language;
 use App\Models\Link;
 use App\Services\CategoryService;

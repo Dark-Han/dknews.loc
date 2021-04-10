@@ -1,4 +1,4 @@
-@foreach($categories as $category)
+@foreach($categories as $row=>$category)
 <div class="col-sm-12">
 	<div class="link-title">
 		<span>■</span>
@@ -7,7 +7,18 @@
 		</a>
 	</div>
 </div>
-@foreach($category->news->take(4) as $news)
+@foreach($category->news->take(4) as $col=>$news)
+@if(!empty(categoryBlockIndexPageBanner($row,$col)))
+<div class="col-xl-3 col-md-4 col-sm-6">
+	<div class="banner-m bannerBlock" data-id="{{categoryBlockIndexPageBanner($row,$col)->id}}">
+		<a href="{{categoryBlockIndexPageBanner($row,$col)->link}}" target="_blank">
+		    <img src="{{categoryBlockIndexPageBanner($row,$col)->cover}}"
+		    class="img-fluid"
+		    alt="">
+		</a>
+	</div>
+</div>
+@else
 <div class="col-xl-3 col-md-4 col-sm-6">
 	<div class="category-news">
 		<a href="{{"/$locale/$category->slug/$news->slug"}}">
@@ -22,5 +33,6 @@
 		</a>
 	</div>
 </div>
+@endif
 @endforeach
 @endforeach

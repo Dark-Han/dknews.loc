@@ -1,3 +1,4 @@
+@foreach($categories as $row=>$category)
 <div class="col-sm-12">
 	<div class="main-title wow slideInUp" style="visibility: visible;">
 		<h4><a href="{{"/$locale/$category->slug"}}">{{$category->name}}</a></h4>
@@ -8,7 +9,12 @@
 	<div class="main-white-section wow fadeIn" style="visibility: visible;">
 		<div class="row">
 		@foreach($category->news->take(3) as $news)
+		{{-- $row=3 означает что это первая медиа категория (комментарии) --}}
+		    @if($row===3 AND !empty(bannerBySerialNumber(7)))
+			<div class="col-sm-3">
+			@else
 			<div class="col-sm-4">
+			@endif
 				<div class="category-news">
 					<a href="{{"/$locale/$category->slug/$news->slug"}}"
 					   style="font:16px 'RCR',sans-serif !important;color: #717171">
@@ -26,6 +32,17 @@
 				</div>
 			</div>
 	    @endforeach
+	    @if($row===3 AND !empty(bannerBySerialNumber(7)))
+                        <div class="col-xl-3 col-md-4 col-sm-6">
+                        	<div class="banner-m bannerBlock" data-id="{{bannerBySerialNumber(7)->id}}">
+                        		<a href="{{bannerBySerialNumber(7)->link}}" target="_blank">
+                        		    <img src="{{bannerBySerialNumber(7)->cover}}"
+                        		    class="img-fluid"
+                        		    alt="">
+                        		</a>
+                        	</div>
+                        </div>
+        			@endif
 			<div class="col-sm-12">
 				<div class="show-more-link">
 					<a href="{{"/$locale/$category->slug"}}">@lang('list.Показать ещё')</a>
@@ -34,3 +51,4 @@
 		</div>
 	</div>
 </div>
+@endforeach

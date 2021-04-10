@@ -46,18 +46,35 @@
 					</div>
 				</div>
 			</div>
+			@if(!empty(bannerBySerialNumber(2)))
+			<div class="col-sm-12">
+				<div class="banner-img wow slideInUp bannerBlock"
+				    data-id='{{bannerBySerialNumber(2)->id}}'
+				    style="visibility: visible;"
+				    >
+					<a href="{{bannerBySerialNumber(2)->link}}"
+					    target="_blank">
+					    <img src="{{bannerBySerialNumber(2)->cover}}"
+					    style="height: 90px;"
+					    class="img-fluid"
+					    alt=""
+					    >
+					    </a>
+				</div>
+			</div>
+			@endif
 			<div class="col-sm-12">
 				<div class="main-white-section wow fadeIn popular_sections">
 					<div class="row">
 						<div class="col-sm-12">
 							<div class="row">
-                              @include('indexPageBlocks.categoriesWithNews',['categories'=>$categories->take(4)])
+								@include('indexPageBlocks.categoriesWithNews',['categories'=>$categories->take(4)])
 							</div>
 						</div>
 						<div class="col-sm-12">
 							<div id="demo" class="collapse">
 								<div class="row">
-                                   @include('indexPageBlocks.categoriesWithNews',['categories'=>$categories->skip(4)])
+									@include('indexPageBlocks.categoriesWithNews',['categories'=>$categories->skip(4)])
 								</div>
 							</div>
 						</div>
@@ -70,18 +87,34 @@
 				</div>
 			</div>
 
-			@foreach($specificCategories as $category)
-                @include('indexPageBlocks.specificCategory',['category'=>$category])
-            @endforeach
+			@foreach($specificCategories as $i=>$category)
+			@include('indexPageBlocks.specificCategory',['category'=>$category])
+			@if($i===0)
+			    @if(!empty(bannerBySerialNumber(6)))
+                			<div class="col-sm-12">
+                				<div class="banner-img wow slideInUp bannerBlock"
+                				 data-id='{{bannerBySerialNumber(2)->id}}'
+                				 style="visibility: visible;">
+                					<a href="{{bannerBySerialNumber(6)->link}}"
+                					    target="_blank">
+                					    <img src="{{bannerBySerialNumber(6)->cover}}"
+                					    style="height: 90px;"
+                					    class="img-fluid"
+                					    alt=""
+                					    >
+                					    </a>
+                				</div>
+                			</div>
+                			@endif
+			@endif
+			@endforeach
 
-            @include('indexPageBlocks.silkRoadWithJournals')
-            
-            @foreach($mediaCategories as $category)
-                @include('indexPageBlocks.mediaCategory',['category'=>$category])
-            @endforeach
+			@include('indexPageBlocks.silkRoadWithJournals')
 
-            @include('indexPageBlocks.infographicsNews',['category'=>$infographicsNews])
+			@include('indexPageBlocks.mediaCategory',['categories'=>$mediaCategories])
 
-            @include('indexPageBlocks.mediaPartners')
+			@include('indexPageBlocks.infographicsNews',['category'=>$infographicsNews])
+
+			@include('indexPageBlocks.mediaPartners')
 
 			@endsection

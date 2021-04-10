@@ -165,10 +165,12 @@
 <div class="content">
 
 	<!--    header-->
-	@if(!empty($firstBanner))
+	@if(!empty(bannerBySerialNumber(1)))
 	<div class="pre-header">
-		<div class="container">
-			<a href="{{$firstBanner->link}}"><img src="{{asset('storage/'.$firstBanner->cover)}}"
+		<div class="container bannerBlock"
+		data-id='{{bannerBySerialNumber(1)->id}}'
+		>
+			<a href="{{bannerBySerialNumber(1)->link}}"><img src="{{bannerBySerialNumber(1)->cover}}"
 			                                      style="height: 49px;width: 100%" class="img-fluid" alt=""></a>
 		</div>
 	</div>

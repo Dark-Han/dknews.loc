@@ -10,6 +10,9 @@ Route::get('/admin/{any}', 'Admin\MainController@index')->where('any', '.*');
 
 Route::get('/search/getNewsByPage','SearchController@getNewsByPage');
 Route::get('/search/{searched?}','SearchController@index');
+
+Route::get('/banner/click', 'BannerController@click');
+
 //парсеры
 Route::get('/parse','ParserController@parse');
 

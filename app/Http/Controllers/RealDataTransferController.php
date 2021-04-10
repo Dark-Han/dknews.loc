@@ -31,7 +31,7 @@ class RealDataTransferController extends Controller
     {
         $oldNews = DB::connection('old_db')
             ->table('news')
-            ->orderBy('id','DESC')
+            ->orderBy('id', 'DESC')
             ->limit(10000)
             ->get();
         $oldNews = $oldNews->split(20);
@@ -152,19 +152,20 @@ class RealDataTransferController extends Controller
                 'category_id' => $banner->cat_type,
                 'date_st' => $banner->date_st,
                 'date_en' => $banner->date_en,
-                'cover' => $this->imgBasePath . $banner->img
+                'cover' => $this->imgBasePath . $banner->img,
+                'old'=>true
             ]);
         }
     }
 
     private function transferBannerDispositions()
     {
-        $oldBannerDispositions=DB::connection('old_db')
+        $oldBannerDispositions = DB::connection('old_db')
             ->table('dis_ban')
             ->get();
         foreach ($oldBannerDispositions as $disposition) {
             BannerDisposition::create([
-                'id'=>$disposition->id,
+                'id' => $disposition->id,
                 'name' => $disposition->name
             ]);
         }

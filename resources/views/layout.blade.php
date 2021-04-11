@@ -372,7 +372,7 @@
 								<button class="dropdown-toggle" data-toggle="dropdown">@lang('list.Газета')
 									<span class="caret"></span></button>
 								<ul class="dropdown-menu">
-									<li><a href="topics.php?id_cat=27">@lang('list.Читайте в номере')</a></li>
+									<li><a href="/{{$locale}}/{{$readInIssueLink}}">@lang('list.Читайте в номере')</a></li>
 									<li><a onclick="window.open('/last-newspaper')"
 									       style="color: white;cursor: pointer;">@lang('list.Свежий выпуск ДК')</a></li>
 									<li><a href="/{{$locale}}/newspapers-archive">@lang('list.Архив газеты')</a></li>
@@ -400,7 +400,7 @@
 					break;
 					}
 					@endphp
-					<li><a href="/{{" $locale/$category->slug"}}">{{$category->name}}</a></li>
+					<li><a href="/{{"$locale/$category->slug"}}">{{$category->name}}</a></li>
 					@endforeach
 					<li>
 						<div class="dropdown show">
@@ -413,7 +413,7 @@
 							<div class="dropdown-menu dropdown-right" aria-labelledby="dropdownMenuLink">
 								@for($i=8;$i<$headerCategories->count();$i++)
 								<a class="dropdown-item"
-								   href="/{{" $locale/$headerCategories[$i]->slug"}}"
+								   href="/{{"$locale/$headerCategories[$i]->slug"}}"
 								style="color: white">{{$headerCategories[$i]->name}}</a>
 								@endfor
 							</div>

@@ -13,6 +13,8 @@ Route::get('/search/{searched?}','SearchController@index');
 
 Route::get('/banner/click', 'BannerController@click');
 
+Route::get('/china_dayli/parse','ChinaDayliController@parse');
+Route::get('/china_dayli/get_parsed_news','ChinaDayliController@getParsedNews');
 //парсеры
 Route::get('/parse','ParserController@parse');
 

@@ -6,6 +6,7 @@
 
 <div class="col-sm-12">
 	<div class="main-white-section wow fadeIn" style="visibility: visible;">
+	<div id="chinaDayliRssBlock"></div>
 		<div class="owl-carousel owl-slider-one owl-loaded">
 			<div class="owl-stage-outer">
 				<div class="item">

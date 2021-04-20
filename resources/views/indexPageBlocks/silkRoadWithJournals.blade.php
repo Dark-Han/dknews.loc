@@ -51,7 +51,7 @@
 
 						<div class="link-right-thematic">
 							<div>
-								<img src="images/logo-j2.jpg" class="theamtic-logo" alt="">
+								<img src="images/silk-and-road.jpg" class="theamtic-logo" alt="">
 								<p>@lang('list.ЕЖЕМЕСЯЧНЫЙ ЖУРНАЛ')</p>
 							</div>
 							<div class="thematic-down-pdf">
@@ -72,7 +72,7 @@
 
 						<div class="link-right-thematic">
 							<div>
-								<img src="images/logo-j.jpg" class="theamtic-logo" alt="">
+								<img src="images/belt-and-road.jpg" class="theamtic-logo" alt="">
 								<p>@lang('list.ЕЖЕМЕСЯЧНЫЙ ЖУРНАЛ')</p>
 							</div>
 							<div class="thematic-down-pdf">

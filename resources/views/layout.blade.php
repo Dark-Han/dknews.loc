@@ -10,6 +10,7 @@
 	<link rel="stylesheet" href="{{asset('css/owl.theme.default.min.css')}}">
 	<link rel="stylesheet" href="{{asset('css/animate.css')}}">
 	<link rel="stylesheet" href="{{asset('css/style.css?v=13')}}">
+	<link rel="stylesheet" href="{{asset('css/main.css?v=13')}}">
 	<link rel="stylesheet" href="{{asset('css/smoothbox.css')}}">
 	<link rel="stylesheet" href="{{asset('css/hc-offcanvas-nav.css')}}">
 	<link rel="stylesheet" href="https://use.fontawesome.com/releases/v5.7.1/css/all.css">

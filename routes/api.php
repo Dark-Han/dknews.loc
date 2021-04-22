@@ -18,24 +18,30 @@ Route::middleware('auth:api')->get('/user', function (Request $request) {
     return $request->user();
 });
 
-Route::apiResource('v1/categories','Api\V1\CategoryController');
+    Route::post('v1/register','Api\V1\AuthController@register');
+    Route::post('v1/login','Api\V1\AuthController@login');
 
-Route::put('v1/news/image','Api\V1\NewsController@uploadImage');
-Route::delete('v1/news/image','Api\V1\NewsController@deleteImage');
-Route::apiResource('v1/news','Api\V1\NewsController');
+    Route::middleware('auth:api')->group(function () {
+    Route::apiResource('v1/categories','Api\V1\CategoryController');
 
-Route::apiResource('v1/links','Api\V1\LinkController');
-Route::apiResource('v1/newspapers','Api\V1\NewspaperController');
-Route::get('v1/dispositions','Api\V1\DispositionController@index');
-Route::get('v1/limits','Api\V1\LimitController@index');
-Route::get('v1/languages','Api\V1\LanguageController@index');
-Route::apiResource('v1/journals','Api\V1\JournalController');
-Route::get('v1/journal_types','Api\V1\JournalTypeController@index');
-Route::apiResource('v1/banners_web','Api\V1\BannerWebController');
-Route::apiResource('v1/medias','Api\V1\MediaController');
+    Route::put('v1/news/image','Api\V1\NewsController@uploadImage');
+    Route::delete('v1/news/image','Api\V1\NewsController@deleteImage');
+    Route::apiResource('v1/news','Api\V1\NewsController');
 
-Route::namespace('Api\V1')->prefix('v1/banners')->group(function () {
-    Route::get('dispositions', 'BannerDispositionController@index');
-    Route::get('limits', 'BannerLimitController@index');
-    Route::get('serial_numbers', 'BannerSerialNumberController@index');
+    Route::apiResource('v1/links','Api\V1\LinkController');
+    Route::apiResource('v1/newspapers','Api\V1\NewspaperController');
+    Route::get('v1/dispositions','Api\V1\DispositionController@index');
+    Route::get('v1/limits','Api\V1\LimitController@index');
+    Route::get('v1/languages','Api\V1\LanguageController@index');
+    Route::apiResource('v1/journals','Api\V1\JournalController');
+    Route::get('v1/journal_types','Api\V1\JournalTypeController@index');
+    Route::apiResource('v1/banners_web','Api\V1\BannerWebController');
+    Route::apiResource('v1/medias','Api\V1\MediaController');
+
+    Route::namespace('Api\V1')->prefix('v1/banners')->group(function () {
+        Route::get('dispositions', 'BannerDispositionController@index');
+        Route::get('limits', 'BannerLimitController@index');
+        Route::get('serial_numbers', 'BannerSerialNumberController@index');
+    });
 });
+

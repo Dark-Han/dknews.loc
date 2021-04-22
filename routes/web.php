@@ -2,11 +2,17 @@
 
 use App\Http\Middleware\Localization;
 use Illuminate\Support\Facades\Route;
-
+Route::get('/test1',function (){
+    \Illuminate\Support\Facades\Session::flush();
+    \Illuminate\Support\Facades\Session::save();
+});
 //Админка
-Route::get('/admin', 'Admin\MainController@index');
 
-Route::get('/admin/{any}', 'Admin\MainController@index')->where('any', '.*');
+Route::get('/login','AuthController@login')->name('login');
+Route::get('/register','AuthController@register');
+
+Route::get('/admin', 'Admin\MainController@index')->middleware('auth:api');
+Route::get('/admin/{any}', 'Admin\MainController@index')->where('any', '.*')->middleware('auth:api');
 
 Route::get('/search/getNewsByPage','SearchController@getNewsByPage');
 Route::get('/search/{searched?}','SearchController@index');

@@ -5,9 +5,11 @@ use App\Http\Requests\V1\LoginRequest;
 use App\Http\Requests\V1\RegisterRequest;
 use App\Services\PassportTokenService;
 use App\User;
+use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Hash;
 
 class AuthController {
+
     public function login(LoginRequest $request,PassportTokenService $passportTokenService){
         $data=$request->validated();
         $user=User::where('email',$data['email'])->first();
@@ -50,6 +52,14 @@ class AuthController {
         ]);
 
         return response()->json(['token'=>$token],201);
+    }
+
+    public function logout(Request $request){
+        $user=$request->user();
+        foreach ($user->tokens as $token) {
+            $token->delete();
+        }
+        return response()->json([],200);
     }
 }
 

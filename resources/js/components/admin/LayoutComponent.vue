@@ -1,6 +1,16 @@
 <template>
-  <v-app id="inspire">
     <v-app id="inspire">
+      <v-overlay
+              :value="overlay"
+              z-index="1000"
+      >
+        <v-progress-circular
+                indeterminate
+                :width="7"
+                size="100"
+        ></v-progress-circular>
+      </v-overlay>
+      
       <v-navigation-drawer v-model="drawer" app clipped class>
         <v-list dense>
           <v-list-item to="/admin/categories">
@@ -30,13 +40,20 @@
       <v-app-bar app clipped-left>
         <v-app-bar-nav-icon @click.stop="drawer = !drawer"></v-app-bar-nav-icon>
         <v-toolbar-title>Админ панель</v-toolbar-title>
+        <v-spacer></v-spacer>
+        <v-btn
+                depressed
+                color="error"
+                @click="logout"
+        >
+          выход
+        </v-btn>
       </v-app-bar>
 
       <v-main>
         <router-view></router-view>
       </v-main>
     </v-app>
-  </v-app>
 </template>
 
 <script>
@@ -44,8 +61,24 @@ export default {
   mounted() {},
   data: () => ({
     drawer: null,
+    overlay:false
   }),
 
   created() {},
+  
+  methods:{
+    logout(){
+      this.overlay=true;
+      axios.post('/api/v1/logout').then(res=>{
+        localStorage.removeItem('authToken');
+        
+        this.overlay=false;
+        this.$router.push('/login');
+      }).catch(err=>{
+        this.overlay=false;
+        console.log(err);
+      });
+    }
+  }
 };
 </script>

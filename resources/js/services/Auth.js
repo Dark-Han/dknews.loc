@@ -1,5 +1,5 @@
 
-function ifLocalStorageHaveTokenRedirectToAdminPage(router) {
+function handleTokenFromLocalStorage(router) {
     const currentLink=window.location.href;
     if (currentLink.indexOf('register')>0){
         return;
@@ -25,4 +25,4 @@ function ifLocalStorageHaveTokenRedirectToAdminPage(router) {
     });
 }
 
-export {ifLocalStorageHaveTokenRedirectToAdminPage,unAuthorizedApiResponseGlobalHandler}
+export {handleTokenFromLocalStorage,unAuthorizedApiResponseGlobalHandler}

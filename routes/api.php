@@ -22,6 +22,7 @@ Route::middleware('auth:api')->get('/user', function (Request $request) {
     Route::post('v1/login','Api\V1\AuthController@login');
 
     Route::middleware('auth:api')->group(function () {
+        Route::post('v1/logout','Api\V1\AuthController@logout');
     Route::apiResource('v1/categories','Api\V1\CategoryController');
 
     Route::put('v1/news/image','Api\V1\NewsController@uploadImage');

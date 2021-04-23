@@ -7,7 +7,7 @@ import "@mdi/font/css/materialdesignicons.css";
 import VueRouter from "vue-router";
 import VueCookies from 'vue-cookies'
 
-import {ifLocalStorageHaveTokenRedirectToAdminPage,unAuthorizedApiResponseGlobalHandler} from './services/Auth'
+import {handleTokenFromLocalStorage,unAuthorizedApiResponseGlobalHandler} from './services/Auth'
 
 Vue.use(VueCookies);
 Vue.use(Vuetify);
@@ -77,7 +77,7 @@ Vue.component(
 );
 
 
-ifLocalStorageHaveTokenRedirectToAdminPage(router);
+handleTokenFromLocalStorage(router);
 unAuthorizedApiResponseGlobalHandler(router);
 
 

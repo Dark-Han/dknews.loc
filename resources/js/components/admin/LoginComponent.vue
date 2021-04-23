@@ -1,5 +1,17 @@
 <template>
 	<div class="flexCenter">
+		
+		<v-overlay
+				:value="overlay"
+				z-index="1000"
+		>
+			<v-progress-circular
+					indeterminate
+					:width="7"
+					size="100"
+			></v-progress-circular>
+		</v-overlay>
+		
 		<v-form color="white" class='loginForm'>
 			<v-form v-model="valid" ref="form">
 				<v-container>
@@ -55,6 +67,7 @@
             return {
                 show: false,
                 valid:true,
+	            overlay:false,
                 form:{
                     email:'',
                     password:''
@@ -65,13 +78,17 @@
             login(){
                 this.$refs.form.validate();
                 if (this.valid) {
+                    this.overlay=true;
                     axios.post("/api/v1/login",this.form).then(response => {
-                        let res = response.data;
-                        let token=res.token;
+                        let token = response.data.token;
                         axios.defaults.headers.common['Authorization'] = token;
                         localStorage.setItem('authToken',token);
+
+                        this.overlay=false;
                         this.$router.push('/admin');
                     }).catch(error =>{
+                        this.overlay=false;
+                        
                         let errResponse=error.response.data;
                         if('errors' in errResponse){
                             let errors=error.response.data.errors;

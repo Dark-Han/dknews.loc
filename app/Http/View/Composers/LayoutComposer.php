@@ -25,7 +25,7 @@ class LayoutComposer
         $languages = $this->layoutRepository->getLanguages();
         $links = $this->layoutRepository->getLinks();
         $categories=$this->layoutRepository->getCategories();
-        $readInIssueLink=$categories->where('id',27)[14]->slug;
+        $readInIssueLink=$categories->where('id',27)->first();
         $parsedData=cache('indicesAndCurrencyAndWeatherParsedData');
 
         $view->with('locale',App::getLocale());

@@ -22,7 +22,7 @@ class CategoryRepository
     public function getNewsBySlug($slug)
     {
         if ($slug !== 'all') {
-            $news = $this->getGenerateMainQueryBySlug($slug)
+            $news = $this->getGeneratedMainQueryBySlugWithDateStTillNow($slug)
                 ->orderBy('date_st', 'DESC')
                 ->paginate(102);
         } else {
@@ -37,7 +37,7 @@ class CategoryRepository
      */
     private function getNewsFromAllCategory()
     {
-        $news = $this->getGeneratedMainQuery()
+        $news = $this->getGeneratedMainQueryWithDateStTillNow()
             ->orderBy('date_st', 'DESC')
             ->paginate(100);
         return $news;
@@ -51,7 +51,7 @@ class CategoryRepository
     public function getNewsBySlugAndPerPageValue($slug, $perPage)
     {
         if ($slug !== 'all') {
-            $news = $this->getGenerateMainQueryBySlug($slug)
+            $news = $this->getGeneratedMainQueryBySlugWithDateStTillNow($slug)
                 ->orderBy('date_st', 'DESC')
                 ->paginate($perPage);
         } else {
@@ -67,7 +67,7 @@ class CategoryRepository
      */
     public function getNewsFromAllCategoryByPerPageValue($perPage)
     {
-        $news = $this->getGeneratedMainQuery()
+        $news = $this->getGeneratedMainQueryWithDateStTillNow()
             ->orderBy('date_st', 'DESC')
             ->paginate($perPage);
         return $news;
@@ -80,7 +80,7 @@ class CategoryRepository
     public function getCategoryBySlug($slug)
     {
         if ($slug !== 'all') {
-            $category = cache()->remember("category-$slug", now()->addMinutes(24*60), function () use ($slug) {
+            $category = cache()->remember("category-$slug", now()->addMinutes(24 * 60), function () use ($slug) {
                 $nameColumn = CategoryColumnGenerater::getNameColumn();
                 $slugColumn = CategoryColumnGenerater::getSlugColumn();
                 $category = Category::select("$nameColumn as name", "$slugColumn as slug")
@@ -199,6 +199,10 @@ class CategoryRepository
         return $categoriesWithMostPopularNews;
     }
 
+    public function getGeneratedMainQueryBySlugWithDateStTillNow($slug){
+        return $this->getGenerateMainQueryBySlug($slug)
+            ->where('news.date_st','<=',now());
+    }
     /**
      * @param $slug
      * @return \Illuminate\Database\Query\Builder
@@ -211,6 +215,10 @@ class CategoryRepository
         return $categoryNewsMainQuery;
     }
 
+    private function getGeneratedMainQueryWithDateStTillNow(){
+        return $this->getGeneratedMainQuery()
+            ->where('news.date_st', '<=', now());
+    }
     /**
      * @return \Illuminate\Database\Query\Builder
      */

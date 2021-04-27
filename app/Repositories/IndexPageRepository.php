@@ -68,6 +68,7 @@ class IndexPageRepository
             )
             ->whereIn('news.disposition_id', $dispositionIds)
             ->where('news.language_id', App::getLocale())
+            ->where('news.date_st','<=',now())
             ->orderBy('date_st', 'DESC');
         return $query;
     }
@@ -83,6 +84,7 @@ class IndexPageRepository
             ->select('news.cover1', 'news.title', 'news.seen', 'news.slug', 'news.date_st', "categories.$categorySlug as categorySlug")
             ->where('news.language_id', App::getLocale())
             ->orderBy('date_st', 'DESC')
+            ->where('date_st','<=',now())
             ->limit(20)
             ->get();
         return $news;
@@ -163,6 +165,7 @@ class IndexPageRepository
                             , 'category_id'
                         )
                         ->orderBy('date_st', 'DESC')
+                        ->where('date_st','<=',now())
                         ->where('language_id', App::getLocale())
                         ->limit(5);
                 }

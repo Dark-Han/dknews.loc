@@ -20,7 +20,12 @@ class NewsPageRepository
      */
     public function getById(int $id)
     {
-        $news = News::where('id', $id)->firstOrFail();
+        $news = cache()->remember("news-$id-".App::getLocale(),
+            now()->addMinutes(5 * 60),
+            function () use ($id){
+                $news = News::where('id', $id)->firstOrFail();
+                return $news;
+            });
         $this->increaseNumberOfViews($news);
         return $news;
     }
@@ -39,7 +44,7 @@ class NewsPageRepository
      */
     public function getMostPopularNews()
     {
-        $news = cache()->remember("newsPageMostPopularNews", now()->addMinutes(24 * 60), function () {
+        $news = cache()->remember("newsPageMostPopularNews-".App::getLocale(), now()->addMinutes(24 * 60), function () {
             $news = $this->getGeneratedMainQuery()
                 ->orderBy('seen', 'DESC')
                 ->limit(10)
@@ -57,7 +62,6 @@ class NewsPageRepository
         $categorySlugColumn = CategoryColumnGenerater::getSlugColumn();
         $mainQuery = DB::table('news')
             ->join('categories', 'news.category_id', '=', 'categories.id')
-            ->join('languages', 'news.language_id', '=', 'languages.id')
             ->select(
                 'news.cover1'
                 , 'news.title'
@@ -66,7 +70,7 @@ class NewsPageRepository
                 , 'news.date_st'
                 , "categories.$categorySlugColumn as categorySlug"
             )
-            ->where('languages.name', App::getLocale());
+            ->where('news.language_id', App::getLocale());
         return $mainQuery;
     }
 }

@@ -29,28 +29,28 @@
       $(".top-btn").fadeOut();
     }
   });
-  $(".owl-carousel").owlCarousel({
-    loop: true,
-    margin: 10,
-    mouseDrag: false,
-    touchDrag: false,
-    responsiveClass: true,
-    responsive: {
-      0: {
-        items: 1,
-        nav: true,
-      },
-      600: {
-        items: 1,
-        nav: false,
-      },
-      1000: {
-        items: 1,
-        nav: true,
-        loop: true,
-      },
-    },
-  });
+  // $(".owl-carousel").owlCarousel({
+  //   loop: true,
+  //   margin: 10,
+  //   mouseDrag: false,
+  //   touchDrag: false,
+  //   responsiveClass: true,
+  //   responsive: {
+  //     0: {
+  //       items: 1,
+  //       nav: true,
+  //     },
+  //     600: {
+  //       items: 1,
+  //       nav: false,
+  //     },
+  //     1000: {
+  //       items: 1,
+  //       nav: true,
+  //       loop: true,
+  //     },
+  //   },
+  // });
 
   new WOW().init();
 })(jQuery);
@@ -115,15 +115,15 @@ function comment(news_id) {
     .show();
 }
 
-window.onload = function () {
-  let preheader = document.querySelector(".pre-header"),
-    preheadersDiv = document.querySelector(".pre-header + div");
-  preheadersDiv.style.paddingTop = preheader.offsetHeight + 10 + "px";
-  window.onscroll = function () {
-    if (window.scrollY <= preheader.offsetHeight) {
-      preheader.style.backgroundColor = "#f3f4f7";
-    } else {
-      preheader.style.backgroundColor = "transparent";
-    }
-  };
-};
+// window.onload = function () {
+//   let preheader = document.querySelector(".pre-header"),
+//     preheadersDiv = document.querySelector(".pre-header + div");
+//   preheadersDiv.style.paddingTop = preheader.offsetHeight + 10 + "px";
+//   window.onscroll = function () {
+//     if (window.scrollY <= preheader.offsetHeight) {
+//       preheader.style.backgroundColor = "#f3f4f7";
+//     } else {
+//       preheader.style.backgroundColor = "transparent";
+//     }
+//   };
+// };

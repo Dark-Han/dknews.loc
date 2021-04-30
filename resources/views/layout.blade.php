@@ -6,8 +6,6 @@
 	<title></title>
 	<meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
 	<link rel="stylesheet" href="{{asset('css/bootstrap.css')}}">
-	<link rel="stylesheet" href="{{asset('css/owl.carousel.min.css')}}">
-	<link rel="stylesheet" href="{{asset('css/owl.theme.default.min.css')}}">
 	<link rel="stylesheet" href="{{asset('css/animate.css')}}">
 	<link rel="stylesheet" href="{{asset('css/style.css?v=13')}}">
 	<link rel="stylesheet" href="{{asset('css/main.css?v=13')}}">
@@ -578,13 +576,12 @@
 <script src="{{asset('js/bootstrap.min.js')}}"></script>
 <script src="{{asset('js/wow.min.js')}}"></script>
 
-<script src="{{asset('js/select-option.min.js')}}"></script>
 <script src="{{asset('js/main.js')}}"></script>
 <script>
     new WOW().init();
 </script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/iScroll/5.2.0/iscroll-infinite.min.js"></script>
-<script src="{{asset('js/owl.carousel.min.js')}}"></script>
+
 <script src="{{asset('js/wow.min.js')}}"></script>
 <script src="{{asset('js/main.js')}}"></script>
 </html>

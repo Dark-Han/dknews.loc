@@ -36,7 +36,11 @@ export default {
             if(typeof(newVal)==='string'){
                 this.cover = null;
                 this.$nextTick(() => {
-                    this.coverUrl='/storage/'+newVal;
+                    if (newVal.indexOf('http')>-1){
+                        this.coverUrl=newVal;
+                    }else{
+                        this.coverUrl='/storage/'+newVal;
+                    }
                 });
             }else if(newVal instanceof File){
                 this.coverUrl= URL.createObjectURL(newVal)

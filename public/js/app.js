@@ -109177,7 +109177,11 @@ function _arrayWithHoles(arr) { if (Array.isArray(arr)) return arr; }
       if (typeof newVal === 'string') {
         this.cover = null;
         this.$nextTick(function () {
-          _this.coverUrl = '/storage/' + newVal;
+          if (newVal.indexOf('http') > -1) {
+            _this.coverUrl = newVal;
+          } else {
+            _this.coverUrl = '/storage/' + newVal;
+          }
         });
       } else if (newVal instanceof File) {
         this.coverUrl = URL.createObjectURL(newVal);

@@ -15,6 +15,7 @@ class RealDataTransferController extends Controller
 {
 
     private $imgBasePath = "https://dknews.kz/admin/img/";
+    private $categoryImgBasePath="https://dknews.kz/admin/mob_img/";
 
     public function transfer()
     {
@@ -79,7 +80,7 @@ class RealDataTransferController extends Controller
                 'name_cn' => '',
                 'serial_number_web' => is_null($category->num) ? 100 : $category->num,
                 'serial_number_mob' => is_null($category->num_mob) ? 100 : $category->num,
-                'cover' => $this->imgBasePath . $category->img
+                'cover' => $this->categoryImgBasePath . $category->img
             ]);
         }
     }

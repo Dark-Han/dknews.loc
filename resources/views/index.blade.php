@@ -33,7 +33,7 @@
 										<p>{{formatDate($news->date_st)}}<span><img src="{{asset('images/view-icon.png')}}" alt="">{{$news->seen}}</span>
 										</p>
 									</div>
-									<a href="#">{{$news->title}}</a>
+									<a href="/{{$locale}}/{{$news->categorySlug}}/{{$news->slug}}">{{$news->title}}</a>
 								</div>
 								@endforeach
 							</div>

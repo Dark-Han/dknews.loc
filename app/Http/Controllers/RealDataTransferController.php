@@ -53,7 +53,7 @@ class RealDataTransferController extends Controller
                         'category_id' => $news->category_id,
                         'forever' => is_null($news->forever) || $news->forever === 'Нет' ? false : true,
                         'cover1' => $this->imgBasePath . $news->cover,
-                        'cover2' => "",
+                        'cover2' => $this->imgBasePath . $news->cover,
                         'date_st' => $news->date_st,
                         'date_en' => is_null($news->date_en) ? $news->date_st : $news->date_en,
                         'created_at' => $news->ins_date,

@@ -145,32 +145,35 @@ class IndexPageRepository
      */
     private function setCategoriesWithNews()
     {
-        $categoryName = CategoryColumnGenerater::getNameColumn();
-        $categorySlug = CategoryColumnGenerater::getSlugColumn();
-        $categories = Category::
-        select("id", "$categoryName as name", "$categorySlug as slug")
-            ->orderBy('id', 'DESC')
-            ->get();
-        foreach ($categories as $category) {
-            $category->load([
-                'news' => function ($query) {
-                    return $query
-                        ->select(
-                            'id'
-                            , 'title'
-                            , 'date_st'
-                            , 'seen'
-                            , 'cover1'
-                            , 'slug'
-                            , 'category_id'
-                        )
-                        ->orderBy('date_st', 'DESC')
-                        ->where('date_st','<=',now())
-                        ->where('language_id', App::getLocale())
-                        ->limit(5);
-                }
-            ]);
-        }
+        $categories = cache()->remember("categoriesWithNews-".App::getLocale(), now()->addMinutes(1), function () {
+            $categoryName = CategoryColumnGenerater::getNameColumn();
+            $categorySlug = CategoryColumnGenerater::getSlugColumn();
+            $categories = Category::
+            select("id", "$categoryName as name", "$categorySlug as slug")
+                ->orderBy('id', 'DESC')
+                ->get();
+            foreach ($categories as $category) {
+                $category->load([
+                    'news' => function ($query) {
+                        return $query
+                            ->select(
+                                'id'
+                                , 'title'
+                                , 'date_st'
+                                , 'seen'
+                                , 'cover1'
+                                , 'slug'
+                                , 'category_id'
+                            )
+                            ->orderBy('date_st', 'DESC')
+                            ->where('date_st', '<=', now())
+                            ->where('language_id', App::getLocale())
+                            ->limit(5);
+                    }
+                ]);
+            }
+            return $categories;
+        });
         return $categories;
     }
 

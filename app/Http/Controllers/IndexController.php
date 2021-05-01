@@ -18,8 +18,8 @@ class IndexController extends Controller
         $infographicsNews = $indexPageRepository->getInfographicsNews();
         $mediaPartners = $indexPageRepository->getMediaPartners();
         $silkAndRoadNews = $indexPageRepository->getSilkRoadNews();
-        $silkAndRoadJournal = Journal::where('journal_type_id', 1)->orderBy('id', 'DESC')->first();
-        $beltAndRoadJournal = Journal::where('journal_type_id', 2)->orderBy('id', 'DESC')->first();
+        $silkAndRoadJournal = $indexPageRepository->getSilkAndRoadJournal();
+        $beltAndRoadJournal = $indexPageRepository->getBeltAndRoadJournal();
         return view('index', compact(
                 'topNews'
                 , 'newsFeedSectionNews'

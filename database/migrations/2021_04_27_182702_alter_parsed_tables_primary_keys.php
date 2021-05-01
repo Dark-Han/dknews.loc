@@ -28,7 +28,7 @@ class AlterParsedTablesPrimaryKeys extends Migration
 //            $table->increments('id')->change();
 //        });
 //
-//        Schema::table('banners', function (Blueprint $table) {
+//        Schema::table('banners_web', function (Blueprint $table) {
 //            $table->increments('id')->change();
 //        });
 //

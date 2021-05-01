@@ -22,11 +22,17 @@ class CategoryRepository
     public function getNewsBySlug($slug)
     {
         if ($slug !== 'all') {
-            $news = $this->getGeneratedMainQueryBySlugWithDateStTillNow($slug)
-                ->orderBy('date_st', 'DESC')
-                ->paginate(102);
+            $news = cache()->remember("news-$slug-1-" . App::getLocale(), now()->addMinutes(1), function () use ($slug) {
+                $news = $this->getGeneratedMainQueryBySlugWithDateStTillNow($slug)
+                    ->orderBy('date_st', 'DESC')
+                    ->paginate(102);
+                return $news;
+            });
         } else {
-            $news = $this->getNewsFromAllCategory();
+            $news = cache()->remember("news-$slug-1-" . App::getLocale(), now()->addMinutes(1), function () use ($slug) {
+                $news = $this->getNewsFromAllCategory();
+                return $news;
+            });
         }
 
         return $news;
@@ -48,14 +54,24 @@ class CategoryRepository
      * @param $perPage
      * @return \Illuminate\Contracts\Pagination\LengthAwarePaginator
      */
-    public function getNewsBySlugAndPerPageValue($slug, $perPage)
+    public function getNewsBySlugAndPerPageValue($slug, $perPage, $page)
     {
         if ($slug !== 'all') {
-            $news = $this->getGeneratedMainQueryBySlugWithDateStTillNow($slug)
-                ->orderBy('date_st', 'DESC')
-                ->paginate($perPage);
+            $news = cache()->remember("news-$slug-$page-" . App::getLocale(),
+                now()->addMinutes(1),
+                function () use ($slug, $perPage, $page) {
+                    $news = $this->getGeneratedMainQueryBySlugWithDateStTillNow($slug)
+                        ->orderBy('date_st', 'DESC')
+                        ->paginate($perPage);
+                    return $news;
+                });
         } else {
-            $news = $this->getNewsFromAllCategoryByPerPageValue($perPage);
+            $news = cache()->remember("news-$slug-$page-" . App::getLocale(),
+                now()->addMinutes(1),
+                function () use ($slug, $perPage, $page) {
+                    $news = $this->getNewsFromAllCategoryByPerPageValue($perPage);
+                    return $news;
+                });
         }
 
         return $news;
@@ -80,7 +96,7 @@ class CategoryRepository
     public function getCategoryBySlug($slug)
     {
         if ($slug !== 'all') {
-            $category = cache()->remember("category-$slug", now()->addMinutes(24 * 60), function () use ($slug) {
+            $category = cache()->remember("category-$slug-" . App::getLocale(), now()->addMinutes(24 * 60), function () use ($slug) {
                 $nameColumn = CategoryColumnGenerater::getNameColumn();
                 $slugColumn = CategoryColumnGenerater::getSlugColumn();
                 $category = Category::select("$nameColumn as name", "$slugColumn as slug")

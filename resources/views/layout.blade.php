@@ -184,27 +184,15 @@
 						</div>
 					</div>
 					<div class="col-6">
-						<select name="" id="" onchange="window.location = this.value">
-							@foreach($languages as $lng)
-							@if($locale===$lng->id)
-							<li><a
-									href="/{{strtolower($lng->name)}}"
-									class='active'
-									data-id='{{$lng->id}}'
-							>{{$lng->name}}
-							</a>
-							</li>
-							@else
-							<li><a
-									href="/{{strtolower($lng->name)}}"
-									data-id='{{$lng->id}}'
-							>
-								{{$lng->name}}
-							</a>
-							</li>
-							@endif
-							@endforeach
-						</select>
+						<select name="" id="localizationListOnMobile">
+						    @foreach($languages as $lng)
+						        @if($locale===strtolower($lng->name))
+                                    <option selected value="{{strtolower($lng->name)}}">{{$lng->name}}</option>
+						        @else
+                                    <option value="{{strtolower($lng->name)}}">{{$lng->name}}</option>
+						        @endif
+                            @endforeach
+                         </select>
 					</div>
 				</div>
 			</div>
@@ -561,12 +549,21 @@
 <script src="{{asset('js/hc-offcanvas-nav.js')}}"></script>
 
 <script>
+    function changeLngTo(lng){
+            Cookies.set('localization', lng, {expires: 100});
+            window.location.href = '/'+lng;
+            }
     $(document).ready(function () {
         $('.localizationList a').on('click', function (e) {
             e.preventDefault();
-            let localization = $(this).attr('data-id');
-            Cookies.set('localization', localization, {expires: 100});
-            window.location.href = $(this).attr('href');
+            let lng = $(this).attr('data-id');
+            changeLngTo(lng);
+        });
+
+        $('#localizationListOnMobile').on('change',function(e){
+            e.preventDefault();
+            let lng=$(this).val();
+            changeLngTo(lng);
         });
     });
 </script>

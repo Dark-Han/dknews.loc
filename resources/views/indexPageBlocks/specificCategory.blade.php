@@ -45,7 +45,7 @@
 			</div>
 			<div class="offset-lg-6 col-sm-6">
 				<div class="show-more-link">
-					<a href="/topics.php?id_cat=27">@lang('list.Показать ещё')</a>
+					<a href="/{{$locale}}/{{$category->slug}}">@lang('list.Показать ещё')</a>
 				</div>
 			</div>
 		</div>

@@ -21,7 +21,7 @@ class NewsPageRepository
     public function getById(int $id)
     {
         $news = cache()->remember("news-$id-".App::getLocale(),
-            now()->addMinutes(5 * 60),
+            now()->addMinutes(5),
             function () use ($id){
                 $news = News::where('id', $id)->firstOrFail();
                 return $news;

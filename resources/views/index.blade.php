@@ -30,7 +30,8 @@
 								@foreach ($newsFeedSectionNews as $news)
 								<div class="news-lent-item">
 									<div class="date">
-										<p>{{formatDate($news->date_st)}}<span><img src="{{asset('images/view-icon.png')}}" alt="">{{$news->seen}}</span>
+										<p>{{formatDate($news->date_st)}}<span><img
+												src="{{asset('images/view-icon.png')}}" alt="">{{$news->seen}}</span>
 										</p>
 									</div>
 									<a href="/{{$locale}}/{{$news->categorySlug}}/{{$news->slug}}">{{$news->title}}</a>
@@ -49,17 +50,17 @@
 			@if(!empty(bannerBySerialNumber(2)))
 			<div class="col-sm-12">
 				<div class="banner-img wow slideInUp bannerBlock"
-				    data-id='{{bannerBySerialNumber(2)->id}}'
-				    style="visibility: visible;"
-				    >
+				     data-id='{{bannerBySerialNumber(2)->id}}'
+				     style="visibility: visible;"
+				>
 					<a href="{{bannerBySerialNumber(2)->link}}"
-					    target="_blank">
-					    <img src="{{bannerBySerialNumber(2)->cover}}"
-					    style="height: 90px;"
-					    class="img-fluid"
-					    alt=""
-					    >
-					    </a>
+					   target="_blank">
+						<img src="{{bannerBySerialNumber(2)->cover}}"
+						     style="height: 90px;"
+						     class="img-fluid"
+						     alt=""
+						>
+					</a>
 				</div>
 			</div>
 			@endif
@@ -90,22 +91,22 @@
 			@foreach($specificCategories as $i=>$category)
 			@include('indexPageBlocks.specificCategory',['category'=>$category])
 			@if($i===0)
-			    @if(!empty(bannerBySerialNumber(6)))
-                			<div class="col-sm-12">
-                				<div class="banner-img wow slideInUp bannerBlock"
-                				 data-id='{{bannerBySerialNumber(2)->id}}'
-                				 style="visibility: visible;">
-                					<a href="{{bannerBySerialNumber(6)->link}}"
-                					    target="_blank">
-                					    <img src="{{bannerBySerialNumber(6)->cover}}"
-                					    style="height: 90px;"
-                					    class="img-fluid"
-                					    alt=""
-                					    >
-                					    </a>
-                				</div>
-                			</div>
-                			@endif
+			@if(!empty(bannerBySerialNumber(6)))
+			<div class="col-sm-12">
+				<div class="banner-img wow slideInUp bannerBlock"
+				     data-id='{{bannerBySerialNumber(2)->id}}'
+				     style="visibility: visible;">
+					<a href="{{bannerBySerialNumber(6)->link}}"
+					   target="_blank">
+						<img src="{{bannerBySerialNumber(6)->cover}}"
+						     style="height: 90px;"
+						     class="img-fluid"
+						     alt=""
+						>
+					</a>
+				</div>
+			</div>
+			@endif
 			@endif
 			@endforeach
 
@@ -117,4 +118,10 @@
 
 			@include('indexPageBlocks.mediaPartners')
 
+
+			<div class="col-sm-12">
+				<div class="top-btn" style="display: block;">
+					<a onclick="topFunction()"><img src="images/scroll-top.png" alt=""></a>
+				</div>
+			</div>
 			@endsection

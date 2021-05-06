@@ -44,6 +44,7 @@ class NewsService
         return $news->paginate(100);
     }
 
+    //подсветка искоемого текста в админке в разделе новостей
     public function highlightSearchedText($allNews, $searched)
     {
         $searched = mb_strtolower($searched);

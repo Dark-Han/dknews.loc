@@ -16,7 +16,7 @@ class News extends Model
     {
         return [
             'slug' => [
-                'source' => ['title','id']
+                'source' => ['id','title']
             ]
         ];
     }

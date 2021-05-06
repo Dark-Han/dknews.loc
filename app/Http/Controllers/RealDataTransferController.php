@@ -35,11 +35,9 @@ class RealDataTransferController extends Controller
             ->orderBy('id', 'DESC')
             ->limit(10000)
             ->get();
-        $oldNews = $oldNews->split(20);
         //Переносим старые новости в новую базу
-        foreach ($oldNews as $i => $newsGroup) {
             DB::beginTransaction();
-            foreach ($newsGroup as $news) {
+            foreach ($oldNews as $news) {
                 News::create(
                     [
                         'id' => $news->id,
@@ -62,7 +60,6 @@ class RealDataTransferController extends Controller
                 );
             }
             DB::commit();
-        }
     }
 
     private function transferCategories()

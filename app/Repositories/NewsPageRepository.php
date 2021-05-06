@@ -21,9 +21,16 @@ class NewsPageRepository
     public function getById(int $id)
     {
         $news = cache()->remember("news-$id-".App::getLocale(),
-            now()->addMinutes(5),
-            function () use ($id){
-                $news = News::where('id', $id)->firstOrFail();
+                now()->addMinutes(5),
+                function () use ($id){
+                $categorySlug = CategoryColumnGenerater::getSlugColumn();
+                $news = News::where('id', $id)
+                    ->with([
+                        'category' => function ($query) use ($categorySlug) {
+                            return $query->select('id', "$categorySlug as slug");
+                        }
+                    ])
+                    ->firstOrFail();
                 return $news;
             });
         $this->increaseNumberOfViews($news);

@@ -16,7 +16,7 @@ class NewsSlugParser
     public function getIdFromSlug(string $slug): int
     {
         $arrayFromSlug = explode('-', $slug);
-        $id = array_pop($arrayFromSlug);
+        $id = array_shift($arrayFromSlug);
         return (int)$id;
     }
 

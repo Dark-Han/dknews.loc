@@ -473,7 +473,9 @@
                             this.data.unshift(response.data.data);
                             this.close();
                         })
-                        .catch(function (error) {
+                        .catch((error) => {
+                            this.showSnack("error", "Ошибка сервера,обратитесь администратору!");
+                            this.overlay = false;
                             console.log(error);
                         });
                 }
@@ -497,7 +499,9 @@
                             this.close();
                         })
                         .catch((error) => {
-                            this.showSnack("error", "Ошибка при изменении данных!");
+                            this.showSnack("error", "Ошибка сервера,обратитесь администратору!");
+                            this.overlay = false;
+                            console.log(error);
                         });
                 }
             },

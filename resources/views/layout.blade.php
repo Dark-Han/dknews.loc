@@ -14,6 +14,10 @@
 	<link rel="stylesheet" href="https://use.fontawesome.com/releases/v5.7.1/css/all.css">
 	<link rel="shortcut icon" href="images/dk_icon.png" type="image/png">
 
+    @isset($currentNewsLink)
+        <link rel="canonical" href="{{asset($currentNewsLink)}}">
+    @endisset
+
 	<meta name="google" content="notranslate">
 
 	<!-- BACKEND DEVELOPER STYLES -->

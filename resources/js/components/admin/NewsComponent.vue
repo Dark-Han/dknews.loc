@@ -314,7 +314,7 @@
             editedItem: {
                 title: '',
                 category_id: '',
-                language_id: 1,
+                language_id: 'ru',
                 text: '',
                 disposition_id: 1,
                 timestampSt: null,
@@ -330,7 +330,7 @@
             defaultItem: {
                 title: '',
                 category_id: '',
-                language_id: 1,
+                language_id: 'ru',
                 text: '',
                 disposition_id: 1,
                 timestampSt: null,

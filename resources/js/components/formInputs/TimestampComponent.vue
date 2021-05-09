@@ -111,7 +111,7 @@
             },
             setDefaultTime(){
                 var date=new Date();
-                this.timestamp.time=(date.getHours()===0?'00':date.getHours())
+                this.timestamp.time=(date.getHours()<10?'00':date.getHours())
                     +':'
                     +(date.getMinutes()<10?'0':'')
                     +date.getMinutes();
@@ -123,7 +123,7 @@
             },
             setCurrentTime(){
                 let date=new Date(this.currentDate.date);
-                this.timestamp.time=(date.getHours()===0?'00':date.getHours())
+                this.timestamp.time=(date.getHours()<10?'00':date.getHours())
                     +':'
                     +(date.getMinutes()<10?'0':'')
                     +date.getMinutes();

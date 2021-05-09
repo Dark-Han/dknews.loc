@@ -274,7 +274,8 @@
     import Editor from '@tinymce/tinymce-vue'
     import tinymce from "../../mixins/tinymce.js";
     import Timestamp from "../formInputs/TimestampComponent";
-
+    import {isFileSizeMoreThanLimit, getFileSizeInKilobyte} from '../../services/fileService';
+    
     export default {
         mixins: [main, tinymce],
         components: {
@@ -557,6 +558,18 @@
                 if(image===undefined){
                     return;
                 }
+
+                if (isFileSizeMoreThanLimit(image)) {
+                    let fileSize = getFileSizeInKilobyte(image);
+                    this.showSnack('error'
+                        , 'Превышен лимит размера загружаемого файла, размер файла: ' + fileSize + ' КБ'
+                        , 4000);
+                    if(this.editedItem.cover===null){
+                        this.$refs.newsCover.reset();
+                    }
+                    return;
+                }
+                
                 this.overlay = true;
                 let formData = new FormData();
                 formData.append('file', image);
@@ -595,8 +608,13 @@
                 this.tinymceInit.images_upload_handler = this.imageUploadhandler;
             },
             imageUploadhandler(blobInfo, success, failure, progress) {
+                let file = blobInfo.blob();
+                if (isFileSizeMoreThanLimit(file)) {
+                    let fileSize = getFileSizeInKilobyte(file);
+                    failure('Превышен лимит размера загружаемого файла, размер файла: ' + fileSize + ' КБ');
+                }
                 let formData = new FormData();
-                formData.append('file', blobInfo.blob(), blobInfo.filename());
+                formData.append('file', file, blobInfo.filename());
                 axios.post('/api/v1/news/image?_method=PUT', formData, {
                     headers: {
                         'Content-Type': 'multipart/form-data'
@@ -604,7 +622,7 @@
                 }).then((response) => {
                     let allSizePath = response.data.allSizePath;
                     this.addToUploadedImages(allSizePath);
-                    success('/storage/' + allSizePath.large);
+                    success('/storage' + allSizePath.large);
                 })
                     .catch(function (error) {
                         console.log(error);

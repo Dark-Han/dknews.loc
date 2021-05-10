@@ -5,15 +5,19 @@ export default {
             height: 500,
             menubar: false,
             language:'ru',
+            toolbar_mode:'Wrap',
             plugins: [
                 "advlist autolink lists link image charmap print preview anchor",
                 "searchreplace visualblocks code fullscreen",
                 "insertdatetime media table paste code help wordcount"
             ],
             toolbar:
-                "undo redo |image|code| formatselect | bold italic backcolor | \
-                alignleft aligncenter alignright alignjustify | \
-                bullist numlist outdent indent | removeformat |fullscreen|preview",
+                `
+                undo redo |image|code| fontsizeselect | blockquote | bold italic strikethrough | 
+                alignleft aligncenter alignright alignjustify | 
+                bullist numlist outdent indent | removeformat |fullscreen|preview|
+                link unlink
+                `,
             toolbar_sticky: true,
             image_uploadtab: true,
             images_upload_base_path: '/some/basepath',

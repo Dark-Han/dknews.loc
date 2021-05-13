@@ -92,7 +92,7 @@
 									        lazy-validation
 									        :class="[isSuccess ? 'addForm' : 'editForm']">
 										<v-row>
-											<v-col lg="4" md="12">
+											<v-col cols="12">
 												<v-text-field
 														label="Название"
 														:rules="requiredText('Название')"
@@ -199,7 +199,7 @@
 													></timestamp-component>
 												</div>
 											</v-col>
-											<v-col lg="8" md="12" id="editor">
+											<v-col cols="12" id="editor">
 												<editor-component
 														:api-key="tinymceApiKey"
 														:init='tinymceInit'
@@ -622,7 +622,7 @@
                 }).then((response) => {
                     let allSizePath = response.data.allSizePath;
                     this.addToUploadedImages(allSizePath);
-                    success('/storage' + allSizePath.large);
+                    success(allSizePath.large);
                 })
                     .catch(function (error) {
                         console.log(error);
@@ -646,14 +646,12 @@
                     });
             },
             setCoverForEditor() {
-                let newCoverPath = '/storage/' + this.editedItem.cover.large;
+                let newCoverPath = this.editedItem.cover.large;
                 this.editor.execCommand('mceInsertContent', false, `</br>` +
                     `<img
                                 src="` + newCoverPath + `"
                                 data-mce-src="` + newCoverPath + `"
                                 id="cover"
-                                height="250px"
-                                width="350px">
                         </img>`);
                 this.editedItem.text = this.editor.getContent();
             },

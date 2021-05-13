@@ -152,7 +152,7 @@ class NewsService
      */
     public function uploadImage($image): array
     {
-        return $this->imageHandler->put('/news', $image);
+        return $this->imageHandler->put('news', $image);
     }
 
     /**

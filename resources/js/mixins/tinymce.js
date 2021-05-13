@@ -2,7 +2,7 @@ export default {
     data: () => ({
         tinymceApiKey:'m963ohe7ztwr5xb9eha6efojiqzzf5nx1bdvt2xs28gbaz59',
         tinymceInit:{
-            height: 500,
+            height: 700,
             menubar: false,
             language:'ru',
             toolbar_mode:'Wrap',
@@ -22,6 +22,8 @@ export default {
             image_uploadtab: true,
             images_upload_base_path: '/some/basepath',
             image_description: false,
-            image_dimensions: false
+            image_dimensions: false,
+            relative_urls: false,
+            remove_script_host: false
         }
     })}

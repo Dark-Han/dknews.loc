@@ -30,7 +30,7 @@ class NewsWebpImageHandler implements iImageHandler
                 ->encode('webp', 80);
 
             $path = $basePath . $size . 'px.webp';
-            $allPathes[$type] = $path;
+            $allPathes[$type] = asset('storage/'.$path);
             Storage::put($path, (string)$webpImage);
         }
 

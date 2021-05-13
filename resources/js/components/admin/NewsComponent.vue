@@ -92,7 +92,7 @@
 									        lazy-validation
 									        :class="[isSuccess ? 'addForm' : 'editForm']">
 										<v-row>
-											<v-col cols="4">
+											<v-col lg="4" md="12">
 												<v-text-field
 														label="Название"
 														:rules="requiredText('Название')"
@@ -199,7 +199,7 @@
 													></timestamp-component>
 												</div>
 											</v-col>
-											<v-col cols="8" id="editor">
+											<v-col lg="8" md="12" id="editor">
 												<editor-component
 														:api-key="tinymceApiKey"
 														:init='tinymceInit'

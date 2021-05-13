@@ -37,6 +37,22 @@ class NewsPageRepository
         return $news;
     }
 
+    public function getNextNewsFrom($dateSt,int $categoryId)
+    {
+        $categorySlug = CategoryColumnGenerater::getSlugColumn();
+        $news = News::where('date_st', '<', $dateSt)
+            ->where('category_id',$categoryId)
+            ->where('date_st', '<', now())
+            ->with([
+                'category' => function ($query) use ($categorySlug) {
+                    return $query->select('id', "$categorySlug as slug");
+                }
+            ])
+            ->orderBy('date_st','DESC')
+            ->firstOrFail();
+        $this->increaseNumberOfViews($news);
+        return $news;
+    }
     /**
      * @param News $news
      */

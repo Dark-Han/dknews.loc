@@ -40,8 +40,11 @@ class NewsController extends Controller
         ));
     }
 
-    public function showNewsPageWithTrueSlug(Request $request)
-    {
-
+    public function getScrolledNextNews(Request $request,NewsPageRepository $newsPageRepository){
+        $news=$newsPageRepository->getNextNewsFrom($request->dateSt,$request->categoryId);
+        $view=view('scrolledNextNews',compact('news'))->render();
+        $link=asset(App::getLocale() . '/' . $news->category->slug . '/' . $news->slug);
+        $title=$news->title;
+        return response()->json(['view'=>$view,'link'=>$link,'title'=>$title]);
     }
 }

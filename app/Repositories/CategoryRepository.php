@@ -99,7 +99,7 @@ class CategoryRepository
             $category = cache()->remember("category-$slug-" . App::getLocale(), now()->addMinutes(24 * 60), function () use ($slug) {
                 $nameColumn = CategoryColumnGenerater::getNameColumn();
                 $slugColumn = CategoryColumnGenerater::getSlugColumn();
-                $category = Category::select("$nameColumn as name", "$slugColumn as slug")
+                $category = Category::select("id","$nameColumn as name", "$slugColumn as slug")
                     ->where($slugColumn, $slug)
                     ->first();
                 return $category;

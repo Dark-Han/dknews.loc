@@ -385,12 +385,7 @@
 		<div class="container">
 			<div class="menu">
 				<ul>
-					@foreach($headerCategories as $i=>$category)
-					@php
-					if($i>7){
-					break;
-					}
-					@endphp
+					@foreach($headerCategories->take(7) as $category)
 					<li><a href="/{{"$locale/$category->slug"}}">{{$category->name}}</a></li>
 					@endforeach
 					<li>
@@ -402,11 +397,11 @@
 								@lang('list.Ещё')
 							</button>
 							<div class="dropdown-menu dropdown-right" aria-labelledby="dropdownMenuLink">
-								@for($i=8;$i<$headerCategories->count();$i++)
+								@foreach($headerCategories->skip(7) as $category)
 								<a class="dropdown-item"
-								   href="/{{"$locale/$headerCategories[$i]->slug"}}"
-								style="color: white">{{$headerCategories[$i]->name}}</a>
-								@endfor
+								   href="/{{"$locale/$category->slug"}}"
+								style="color: white">{{$category->name}}</a>
+								@endforeach
 							</div>
 						</div>
 					</li>

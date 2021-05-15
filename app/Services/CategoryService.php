@@ -4,6 +4,7 @@ namespace App\Services;
 
 use App\Models\Category;
 use App\Repositories\CategoryRepository;
+use Illuminate\Support\Facades\App;
 
 /**
  * Class CategoryService
@@ -32,10 +33,23 @@ class CategoryService
     {
         $nameColumn = CategoryColumnGenerater::getNameColumn();
         $slugColumn = CategoryColumnGenerater::getSlugColumn();
-        $category = Category::select("id","$nameColumn as name", "$slugColumn as slug")
+        $categories = Category::select("id", "$nameColumn as name", "$slugColumn as slug")
             ->orderBy('serial_number_web', 'ASC')
             ->get();
-        return $category;
+
+        foreach ($categories as $i => $category) {
+            $category->load(['news' => function ($query) {
+                return $query
+                    ->where('language_id', App::getLocale())
+                    ->limit(1);
+            }]);
+
+            if ($category->news->isEmpty()) {
+                $categories->forget($i);
+            }
+        }
+
+        return $categories;
     }
 
 

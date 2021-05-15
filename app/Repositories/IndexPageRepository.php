@@ -195,9 +195,9 @@ class IndexPageRepository
             $categorySlug = CategoryColumnGenerater::getSlugColumn();
             $categories = Category::
             select("id", "$categoryName as name", "$categorySlug as slug")
-                ->orderBy('id', 'DESC')
+                ->orderBy('serial_number_web', 'ASC')
                 ->get();
-            foreach ($categories as $category) {
+            foreach ($categories as $i=>$category) {
                 $category->load([
                     'news' => function ($query) {
                         return $query
@@ -216,6 +216,9 @@ class IndexPageRepository
                             ->limit(5);
                     }
                 ]);
+                if($category->news->isEmpty()){
+                    $categories->forget($i);
+                }
             }
             return $categories;
         });

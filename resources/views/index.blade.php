@@ -64,6 +64,7 @@
 				</div>
 			</div>
 			@endif
+
 			<div class="col-sm-12">
 				<div class="main-white-section wow fadeIn popular_sections">
 					<div class="row">
@@ -72,6 +73,7 @@
 								@include('indexPageBlocks.categoriesWithNews',['categories'=>$categories->take(4)])
 							</div>
 						</div>
+						@if(!is_null($categories->skip(4)->first()) AND !$categories->skip(4)->first()->news->isEmpty())
 						<div class="col-sm-12">
 							<div id="demo" class="collapse">
 								<div class="row">
@@ -84,6 +86,7 @@
 								<p id="sh_hi">@lang('list.Показать ещё')</p>
 							</div>
 						</div>
+						@endif
 					</div>
 				</div>
 			</div>
@@ -110,11 +113,17 @@
 			@endif
 			@endforeach
 
-			@include('indexPageBlocks.silkRoadWithJournals')
+            @if(!is_null($silkAndRoadNews))
+			    @include('indexPageBlocks.silkRoadWithJournals')
+            @endif
 
-			@include('indexPageBlocks.mediaCategory',['categories'=>$mediaCategories])
+            @if(!is_null($mediaCategories))
+			    @include('indexPageBlocks.mediaCategory',['categories'=>$mediaCategories])
+            @endif
 
-			@include('indexPageBlocks.infographicsNews',['category'=>$infographicsNews])
+            @if(!is_null($infographicsNews))
+			    @include('indexPageBlocks.infographicsNews',['category'=>$infographicsNews])
+            @endif
 
 			@include('indexPageBlocks.mediaPartners')
 

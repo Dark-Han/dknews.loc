@@ -161,7 +161,7 @@ class CategoryRepository
      */
     public function getCategoriesWithMostPopularNews()
     {
-        $categoriesWithMostPopularNews = cache()->remember('categoriesWithMostPopularNews', now()->addMinutes(90), function () {
+        $categoriesWithMostPopularNews = cache()->remember('categoriesWithMostPopularNews-'.App::getLocale(), now()->addMinutes(90), function () {
             $slugColumn = CategoryColumnGenerater::getSlugColumn();
             $nameColumn = CategoryColumnGenerater::getNameColumn();
             $categories = Category::select('id', "$nameColumn as name", "$slugColumn as slug")

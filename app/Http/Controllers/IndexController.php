@@ -20,6 +20,9 @@ class IndexController extends Controller
         $silkAndRoadNews = $indexPageRepository->getSilkRoadNews();
         $silkAndRoadJournal = $indexPageRepository->getSilkAndRoadJournal();
         $beltAndRoadJournal = $indexPageRepository->getBeltAndRoadJournal();
+
+        $pageTitle = trans('list.Новости Казахстана и мира, экономики и политики, бизнеса и финансов | DKNews');
+
         return view('index', compact(
                 'topNews'
                 , 'newsFeedSectionNews'
@@ -31,6 +34,7 @@ class IndexController extends Controller
                 , 'silkAndRoadNews'
                 , 'silkAndRoadJournal'
                 , 'beltAndRoadJournal'
+                ,'pageTitle'
             )
         );
     }

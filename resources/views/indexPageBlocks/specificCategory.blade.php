@@ -1,6 +1,6 @@
 <div class="col-sm-12">
 	<div class="main-title wow fadeIn" style="visibility: visible;">
-		<h4><a href="/topics.php?id_cat=27">{{$category->name}}</a></h4>
+		<h4><a href="/{{$locale}}/{{$category->slug}}">{{$category->name}}</a></h4>
 	</div>
 </div>
 

@@ -32,15 +32,16 @@ class CategoryService {
             $this->imageHandler->delete($data['cover']);
             $data['cover']=$this->imageHandler->put('/categories/covers',$data['updatedCover']);
         }
-        Category::where('id',$id)->update([
-            'name_ru' => $data['name_ru'],
-            'name_kz' => $data['name_kz'],
-            'name_en' => $data['name_en'],
-            'name_cn' => $data['name_cn'],
-            'serial_number_web'=>$data['serial_number_web'],
-            'serial_number_mob'=>$data['serial_number_mob'],
-            'cover'=>$data['cover']
-        ]);
+
+        $category=Category::find($id);
+        $category->name_ru=$data['name_ru'];
+        $category->name_kz=$data['name_kz'];
+        $category->name_en=$data['name_en'];
+        $category->name_cn=$data['name_cn'];
+        $category->serial_number_web=$data['serial_number_web'];
+        $category->serial_number_mob=$data['serial_number_mob'];
+        $category->cover=$data['cover'];
+        $category->save();
     }
 
     public function delete($id,$data):void{

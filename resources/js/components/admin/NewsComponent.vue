@@ -656,7 +656,7 @@
                 this.editedItem.text = this.editor.getContent();
             },
             updateCoverForEditor() {
-                let updatedCoverPath = '/storage/' + this.editedItem.cover.large;
+                let updatedCoverPath = this.editedItem.cover.large;
                 this.editor.dom.setAttrib(
                     this.editor.dom.select('#cover'), {'src': updatedCoverPath}
                 );

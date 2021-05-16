@@ -32,11 +32,14 @@ class NewsController extends Controller
 
         $category = $categoryService->getCategoryBySlug($request->categorySlug);
 
+        $pageTitle=$news->title.' | DKNews';
+
         return view('news', compact(
             'news'
             , 'category'
             , 'mostPopularNews'
             ,'currentNewsLink'
+            ,'pageTitle'
         ));
     }
 

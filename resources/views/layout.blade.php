@@ -204,7 +204,7 @@
 				<div class="col-sm-3">
 					<div class="socials">
 						@foreach($links as $item)
-						@if($item->link_type_id<10)
+						@if(!in_array($item->link_type_id,[15,16]))
 						<a href="{{$item->link}}"><i class="fab fa-{{$item->linkTypes->name}}"></i></a>
 						@endif
 						@endforeach
@@ -276,10 +276,10 @@
 					</div>
 					<div class="app-btn">
 						@foreach($links as $item)
-						@if($item->link_type_id>9)
+						@if(in_array($item->link_type_id,[15,16]))
 						<a href="{{$item->link}}" target="_blank">
 							<img style="height:44px !important;width:118px !important"
-							     src="{{asset('storage/'.$item->linkTypes->name)}}.png?v=2" alt="">
+							     src="{{asset('images/'.$item->linkTypes->name)}}.png" alt="">
 						</a>
 						@endif
 						@endforeach

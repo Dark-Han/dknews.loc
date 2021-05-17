@@ -58,8 +58,10 @@ class NewsPageRepository
      */
     private function increaseNumberOfViews(News $news): void
     {
-        $news->seen = $news->seen + 1;
-        $news->save();
+        News::where('id',$news->id)
+            ->update([
+                'seen' => DB::raw('seen+1')
+            ]);
     }
 
     /**

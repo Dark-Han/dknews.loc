@@ -39,6 +39,15 @@ class AlterParsedTablesPrimaryKeys extends Migration
 //        Schema::table('categories', function (Blueprint $table) {
 //            $table->increments('id')->change();
 //        });
+
+        Schema::table('links', function (Blueprint $table) {
+            $table->increments('id')->change();
+        });
+
+        Schema::table('link_types', function (Blueprint $table) {
+            $table->increments('id')->change();
+        });
+
     }
 
     public function down()

@@ -8,4 +8,5 @@ class LinkType extends Model
 {
     public $timestamps=false;
     protected $table='link_types';
+    protected $guarded=[];
 }

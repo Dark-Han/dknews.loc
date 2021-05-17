@@ -8,6 +8,8 @@ use App\Models\Category;
 use App\Models\Disposition;
 use App\Models\Journal;
 use App\Models\JournalType;
+use App\Models\Link;
+use App\Models\LinkType;
 use App\Models\News;
 use Illuminate\Support\Facades\DB;
 
@@ -26,6 +28,8 @@ class RealDataTransferController extends Controller
 //        $this->transferJournalTypes();
 //        $this->transferBanners();
 //        $this->transferBannerDispositions();
+//        $this->transferLinkTypes();
+//        $this->transferLinks();
     }
 
     private function transferNews()
@@ -169,5 +173,33 @@ class RealDataTransferController extends Controller
         }
     }
 
+    private function transferLinks()
+    {
+        $oldLinks = DB::connection('old_db')
+            ->table('links')
+            ->get();
+
+        foreach ($oldLinks as $oldLink) {
+            Link::create([
+                'id' => $oldLink->id,
+                'link_type_id' => $oldLink->type,
+                'link' => $oldLink->link
+            ]);
+        }
+    }
+
+    private function transferLinkTypes()
+    {
+        $oldTypes = DB::connection('old_db')
+            ->table('lin_type')
+            ->get();
+
+        foreach ($oldTypes as $oldType) {
+            LinkType::create([
+                'id'=>$oldType->id,
+                'name'=>$oldType->name
+            ]);
+        }
+    }
 
 }

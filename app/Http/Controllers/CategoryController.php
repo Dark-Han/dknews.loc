@@ -11,6 +11,9 @@ class CategoryController extends Controller
     public function index(Request $request, CategoryService $categoryService)
     {
         $category = $categoryService->getCategoryBySlug($request->categorySlug);
+        if (is_null($category)){
+            abort(404);
+        }
         $categoryNews = $categoryService->getNewsBySlug($request->categorySlug);
         $categoryTopNews=$categoryService->getTopNewsBySlug($request->categorySlug);
         $categoriesWithMostPopularNews=collect($categoryService->getCategoriesWithMostPopularNews())->take(8);

@@ -22,8 +22,8 @@
 						@foreach($newspapers as $newspaper)
 						<div class="col-sm-2">
 							<div class="archive-item">
-								<a href="" onclick="window.open('/storage/{{$newspaper->newspaper}}','ddd');">
-									<img src="/storage/{{$newspaper->cover}}" class="img-fluid" alt="">
+								<a href="" onclick="window.open('{{showCover($newspaper->newspaper)}}','ddd');">
+									<img src="{{showCover($newspaper->cover)}}" class="img-fluid" alt="">
 									<p>
 										<span style="font-weight: bold;">{{$newspaper->name}}</span>
 										<br>
@@ -35,7 +35,7 @@
 					</div>
 					<div class="col-sm-12">
 						<div class="pagination">
-								{{ $newspapers->links() }}
+								{{ $newspapers->links('pagination::bootstrap-4') }}
 						</div>
 					</div>
 				</div>

@@ -1,4 +1,4 @@
-<?php
+
 
 namespace App\Http\Controllers;
 
@@ -11,25 +11,28 @@ use App\Models\JournalType;
 use App\Models\Link;
 use App\Models\LinkType;
 use App\Models\News;
+use App\Models\Newspaper;
 use Illuminate\Support\Facades\DB;
 
 class RealDataTransferController extends Controller
 {
 
     private $imgBasePath = "https://dknews.kz/admin/img/";
-    private $categoryImgBasePath="https://dknews.kz/admin/mob_img/";
+    private $newsPapersBasePath = "https://dknews.kz/admin/arh/";
+    private $categoryImgBasePath = "https://dknews.kz/admin/mob_img/";
 
     public function transfer()
     {
-//        $this->transferNews();
+        // $this->transferNews();
 //        $this->transferCategories();
 //        $this->transferDispositions();
 //        $this->transferJournals();
 //        $this->transferJournalTypes();
 //        $this->transferBanners();
 //        $this->transferBannerDispositions();
-//        $this->transferLinkTypes();
-//        $this->transferLinks();
+        //    $this->transferLinkTypes();
+        //    $this->transferLinks();
+<!--        $this->transferNewsPapers();-->
     }
 
     private function transferNews()
@@ -37,33 +40,35 @@ class RealDataTransferController extends Controller
         $oldNews = DB::connection('old_db')
             ->table('news')
             ->orderBy('id', 'DESC')
-            ->limit(10000)
+            ->offset(9993)
+            ->limit(1000)
             ->get();
         //Переносим старые новости в новую базу
-            DB::beginTransaction();
-            foreach ($oldNews as $news) {
-                News::create(
-                    [
-                        'id' => $news->id,
-                        'title' => $news->title,
-                        'text' => str_replace('/admin/img/', $this->imgBasePath, $news->text),
-                        'language_id' => "ru",
-                        'disposition_id' => $news->disposition,
-                        'limit_id' => $news->lim_type,
-                        'seen' => $news->seen,
-                        'must_seen' => is_null($news->must_seen) ? -1 : $news->must_seen,
-                        'category_id' => $news->category_id,
-                        'forever' => is_null($news->forever) || $news->forever === 'Нет' ? false : true,
-                        'cover1' => $this->imgBasePath . $news->cover,
-                        'cover2' => $this->imgBasePath . $news->cover,
-                        'date_st' => $news->date_st,
-                        'date_en' => is_null($news->date_en) ? $news->date_st : $news->date_en,
-                        'created_at' => $news->ins_date,
-                        'old' => true
-                    ]
-                );
-            }
-            DB::commit();
+        // DB::beginTransaction();
+        foreach ($oldNews as $news) {
+            News::updateOrCreate(
+                ['id' => $news->id],
+                [
+                    'id' => $news->id,
+                    'title' => $news->title,
+                    'text' => str_replace('/admin/img/', $this->imgBasePath, $news->text),
+                    'language_id' => "ru",
+                    'disposition_id' => $news->disposition,
+                    'limit_id' => $news->lim_type,
+                    'seen' => $news->seen,
+                    'must_seen' => is_null($news->must_seen) ? -1 : $news->must_seen,
+                    'category_id' => $news->category_id,
+                    'forever' => is_null($news->forever) || $news->forever === 'Нет' ? false : true,
+                    'cover1' => $this->imgBasePath . $news->cover,
+                    'cover2' => $this->imgBasePath . $news->cover,
+                    'date_st' => $news->date_st,
+                    'date_en' => is_null($news->date_en) ? $news->date_st : $news->date_en,
+                    'created_at' => $news->ins_date,
+                    'old' => true
+                ]
+            );
+        }
+        // DB::commit();
     }
 
     private function transferCategories()
@@ -155,7 +160,7 @@ class RealDataTransferController extends Controller
                 'date_st' => $banner->date_st,
                 'date_en' => $banner->date_en,
                 'cover' => $this->imgBasePath . $banner->img,
-                'old'=>true
+                'old' => true
             ]);
         }
     }
@@ -196,8 +201,27 @@ class RealDataTransferController extends Controller
 
         foreach ($oldTypes as $oldType) {
             LinkType::create([
-                'id'=>$oldType->id,
-                'name'=>$oldType->name
+                'id' => $oldType->id,
+                'name' => $oldType->name
+            ]);
+        }
+    }
+
+    public function transferNewsPapers()
+    {
+        $oldNewsPapers = DB::connection('old_db')
+            ->table('arh')
+            ->get();
+
+        foreach ($oldNewsPapers as $oldNewsPaper) {
+            Newspaper::create([
+                'id' => $oldNewsPaper->id,
+                'name' => $oldNewsPaper->name,
+                'for_all_time_serial_number' => $oldNewsPaper->nom_vse,
+                'for_year_serial_number' => $oldNewsPaper->nom_god,
+                'cover' => $this->imgBasePath . $oldNewsPaper->img,
+                'newspaper' => $this->newsPapersBasePath . $oldNewsPaper->file,
+                'release_date' => $oldNewsPaper->ins_date
             ]);
         }
     }

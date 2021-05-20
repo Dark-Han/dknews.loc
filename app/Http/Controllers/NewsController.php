@@ -22,7 +22,7 @@ class NewsController extends Controller
             $news = $newsPageRepository->getById($newsId);
             if ($news->category->slug !== $request->categorySlug OR $news->slug !== $request->newsSlug) {
                 $route = '/' . App::getLocale() . '/' . $news->category->slug . '/' . $news->slug;
-                return redirect($route)->with('newsWithCurrentSlug', $news);
+                return redirect($route,301)->with('newsWithCurrentSlug', $news);
             }
         }
 

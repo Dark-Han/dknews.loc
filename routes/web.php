@@ -2,10 +2,10 @@
 
 use App\Http\Middleware\Localization;
 use Illuminate\Support\Facades\Route;
-Route::get('/test1',function (){
-    \Illuminate\Support\Facades\Session::flush();
-    \Illuminate\Support\Facades\Session::save();
-});
+
+//Route::get('/test1',function (){
+//    abort(500);
+//});
 //Админка
 
 Route::get('/login','AuthController@login')->name('login');

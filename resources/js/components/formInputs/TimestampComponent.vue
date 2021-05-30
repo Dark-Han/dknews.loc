@@ -63,7 +63,7 @@
 
 <script>
     export default {
-        props:['currentDate','editedIndex'],
+        props:['currentDate','editedIndex','type'],
         data:()=>({
             timeMenu:false,
             dateMenu:false,
@@ -106,8 +106,17 @@
                 return `${day}.${month}.${year}`;
             },
             setDefaultDate(){
-                this.formattedDate=this.formatDate(new Date().toISOString().substr(0, 10));
-                this.timestamp.date=new Date().toISOString().substr(0, 10);
+                if(this.type==='date_en'){
+                    var date=new Date();
+                    date.setMonth(date.getMonth() + 2);
+                    date=date.toISOString().substr(0, 10);
+                    this.formattedDate=this.formatDate(date);
+                }else{
+                    var date=new Date().toISOString().substr(0, 10);
+                    this.formattedDate=this.formatDate(date);
+                }
+                
+                this.timestamp.date=date;
             },
             setDefaultTime(){
                 var date=new Date();

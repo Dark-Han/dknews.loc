@@ -194,6 +194,7 @@
 													<timestamp-component
 															:currentDate="editedItem.timestampSt"
 															:editedIndex="editedIndex"
+															type="date_st"
 															@onSetTimestamp="setTimestamp('timestampSt',$event)"
 															v-if="dialog"
 													></timestamp-component>
@@ -202,6 +203,7 @@
 															v-show="showDateEn"
 															:currentDate="editedItem.timestampEn"
 															:editedIndex="editedIndex"
+															type="date_en"
 															@onSetTimestamp="setTimestamp('timestampEn',$event)"
 															v-if="dialog"
 													></timestamp-component>

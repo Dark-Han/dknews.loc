@@ -500,10 +500,6 @@
 					<div class="fot-text">
 						<p>@lang('list.Подписывайтесь на наши новости и оставайтесь в курсе последних событий')</p>
 					</div>
-					<div class="fot-form">
-						<input type="text" id="v_email" placeholder="@lang('list.Ваша почта')">
-						<button onclick="podpiska(v_email.value)"></button>
-					</div>
 					<span id="_zero_52144">
                             <noscript>
                                 <a href="http://zero.kz/?s=52144" target="_blank">

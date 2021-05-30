@@ -9,8 +9,8 @@
 	<meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
 	<link rel="stylesheet" href="{{asset('css/bootstrap.css')}}">
 	<link rel="stylesheet" href="{{asset('css/animate.css')}}">
-	<link rel="stylesheet" href="{{asset('css/style.css?v=13')}}">
-	<link rel="stylesheet" href="{{asset('css/main.css?v=13')}}">
+	<link rel="stylesheet" href="{{asset('css/style.css?v=15')}}">
+	<link rel="stylesheet" href="{{asset('css/main.css?v=15')}}">
 	<link rel="stylesheet" href="{{asset('css/smoothbox.css')}}">
 	<link rel="stylesheet" href="{{asset('css/hc-offcanvas-nav.css')}}">
 	<link rel="stylesheet" href="https://use.fontawesome.com/releases/v5.7.1/css/all.css">
@@ -485,10 +485,10 @@
 				<div class="col-sm-3">
 					<div class="fot-menu">
 						<ul>
-							<li><a href="about-us.php">@lang('list.О нас')</a></li>
-							<li><a href="ads.php">@lang('list.Реклама')</a></li>
-							<li><a href="rights-info.php">@lang('list.Правовая информация')</a></li>
-							<li><a href="contacts.php">@lang('list.Контакты')</a></li>
+							<li><a href="/about-us">@lang('list.О нас')</a></li>
+							<li><a href="/advertising">@lang('list.Реклама')</a></li>
+							<li><a href="/legal-information">@lang('list.Правовая информация')</a></li>
+							<li><a href="/contacts">@lang('list.Контакты')</a></li>
 							<li><a href="site-map.php">@lang('list.Карта сайта')</a></li>
 						</ul>
 					</div>

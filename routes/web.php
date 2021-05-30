@@ -38,6 +38,13 @@ Route::get('/transfer','RealDataTransferController@transfer');
 
 //
 Route::get('/scrolledNextNews','NewsController@getScrolledNextNews');
+
+//
+Route::get('/about-us','SiteInfoController@aboutAs');
+Route::get('/contacts','SiteInfoController@contacts');
+Route::get('/legal-information','SiteInfoController@legalInformation');
+Route::get('/advertising','SiteInfoController@advertising');
+
 //Фронт
 Route::middleware([Localization::class])->group(function () {
     Route::get('/last-newspaper','NewspapersController@showLastNewspaper');

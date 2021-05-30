@@ -321,9 +321,9 @@ max-height: 340px;
   position: absolute;
   top: 10px;
 }
-/* .category-img img{
-	height: 140px;
-} */
+.category-img img{
+  object-fit: cover !important;
+}
 .small-news-caption .views p {
   bottom: 40%;
   position: absolute;
@@ -1923,4 +1923,10 @@ content.mob-view {
   height: 18px !important;
   width: 30px !important;
   margin-top: 4px !important;
+}
+
+.about_us img{
+  object-fit: fill;
+  max-width: 100%;
+  height: auto;
 }

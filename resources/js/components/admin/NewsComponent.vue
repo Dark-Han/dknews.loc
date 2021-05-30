@@ -333,7 +333,7 @@
                 must_seen: 0,
                 limit_id: 1,
                 limit: 0,
-                forever: false,
+                forever: true,
                 cover: null,
                 uploadedImages: []
             },
@@ -349,7 +349,7 @@
                 must_seen: 0,
                 limit_id: 1,
                 limit: 0,
-                forever: false,
+                forever: true,
                 cover: null,
                 uploadedImages: []
             },

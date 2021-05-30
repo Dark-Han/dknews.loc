@@ -116,6 +116,14 @@
 												></v-autocomplete>
 												
 												<v-file-input
+														v-show="false"
+														accept="image/*"
+														ref="simpleImage"
+														label="Картинки"
+														@change="uploadSimpleImage"
+												></v-file-input>
+												
+												<v-file-input
 														v-if="editedIndex===-1"
 														accept="image/*"
 														ref="newsCover"
@@ -350,7 +358,7 @@
             this.getDispositions();
             this.getLimits();
             this.getLanguages();
-            this.setTinymceImageUploaderConfig();
+            this.setSimpleImageUploadInput();
         },
         mounted() {
             this.activateEditor();
@@ -598,35 +606,62 @@
                         console.log(error);
                     });
             },
-            addToUploadedImages(allSizePath) {
-                for (let i in allSizePath) {
-                    let path = allSizePath[i];
-                    this.editedItem.uploadedImages.push({'path': path});
+            uploadSimpleImage(image) {
+                //Если был нажат крестик в форме загрузки картинки
+                if(image===undefined){
+                    return;
                 }
-            },
-            setTinymceImageUploaderConfig() {
-                this.tinymceInit.images_upload_handler = this.imageUploadhandler;
-            },
-            imageUploadhandler(blobInfo, success, failure, progress) {
-                let file = blobInfo.blob();
-                if (isFileSizeMoreThanLimit(file)) {
-                    let fileSize = getFileSizeInKilobyte(file);
-                    failure('Превышен лимит размера загружаемого файла, размер файла: ' + fileSize + ' КБ');
+
+                if (isFileSizeMoreThanLimit(image)) {
+                    let fileSize = getFileSizeInKilobyte(image);
+                    this.showSnack('error'
+                        , 'Превышен лимит размера загружаемого файла, размер файла: ' + fileSize + ' КБ'
+                        , 4000);
+                    if(this.editedItem.cover===null){
+                        this.$refs.simpleImage.reset();
+                    }
+                    return;
                 }
+
+                this.overlay = true;
                 let formData = new FormData();
-                formData.append('file', file, blobInfo.filename());
+                formData.append('file', image);
                 axios.post('/api/v1/news/image?_method=PUT', formData, {
                     headers: {
                         'Content-Type': 'multipart/form-data'
                     }
                 }).then((response) => {
                     let allSizePath = response.data.allSizePath;
+                    let image=allSizePath.large;
                     this.addToUploadedImages(allSizePath);
-                    success(allSizePath.large);
-                })
+                    //Ищем обложку в теле новости
+                    this.editor.execCommand('mceInsertContent', false, `</br>` +
+                        `<img
+                                src="` + image + `"
+                                data-mce-src="` + image + `"
+                        </img>`);
+                    this.editedItem.text = this.editor.getContent();
+                    this.overlay = false;
+                 })
                     .catch(function (error) {
                         console.log(error);
                     });
+            },
+            addToUploadedImages(allSizePath) {
+                for (let i in allSizePath) {
+                    let path = allSizePath[i];
+                    this.editedItem.uploadedImages.push({'path': path});
+                }
+            },
+            setSimpleImageUploadInput() {
+                this.tinymceInit.setup= (editor)=>{
+                    editor.ui.registry.addButton('customInsertButton', {
+                        text: 'Загрузить картинку',
+                        onAction:()=>{
+                            this.$refs.simpleImage.$refs.input.click()
+                        }
+                    });
+                }
             },
             closeDialog() {
                 if (this.editedItem.uploadedImages.length !== 0) {

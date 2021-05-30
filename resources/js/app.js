@@ -56,6 +56,10 @@ const router = new VueRouter({
                   path: "medias",
                   component: require("./components/admin/MediaComponent.vue").default,
               },
+              {
+                  path:"site-info",
+                  component:require("./components/admin/SiteInfoComponent.vue").default,
+              }
           ]
       }
   ]

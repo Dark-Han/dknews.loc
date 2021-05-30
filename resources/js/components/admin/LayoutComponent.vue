@@ -34,6 +34,9 @@
             <v-list-item to="/admin/medias">
                 <v-list-item-content>Медиа</v-list-item-content>
             </v-list-item>
+          <v-list-item to="/admin/site-info">
+            <v-list-item-content>О сайте</v-list-item-content>
+          </v-list-item>
         </v-list>
       </v-navigation-drawer>
 

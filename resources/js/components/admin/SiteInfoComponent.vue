@@ -367,3 +367,16 @@
         }
     };
 </script>
+
+<style>
+	[data-alloy-vertical-dir="toptobottom"]{
+		position: relative !important;
+		left: 0px !important;
+		top: 0px !important;
+		width: 100% !important;
+	}
+	
+	.tox-editor-container{
+		padding-top:0px !important;
+	}
+</style>

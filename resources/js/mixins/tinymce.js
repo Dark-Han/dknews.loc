@@ -7,6 +7,7 @@ export default {
             language:'ru',
             toolbar_mode:'Wrap',
             file_picker_types: 'image',
+            toolbar_location : "auto",
             plugins: [
                 "advlist autolink lists link image charmap print preview anchor",
                 "searchreplace visualblocks code fullscreen",
@@ -14,7 +15,7 @@ export default {
             ],
             toolbar:
                 `
-                customInsertButton|
+                simpleImageButton | previewButton |
                 media|undo redo |code| fontsizeselect | blockquote | bold italic strikethrough | 
                 alignleft aligncenter alignright alignjustify | 
                 bullist numlist outdent indent | removeformat |fullscreen|preview|

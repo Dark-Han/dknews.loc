@@ -403,6 +403,7 @@
                 if (!val) {
                     this.$refs.newsCover.reset();
                     this.overlay = false;
+                    this.previewId=0;
                 }
             }
         },
@@ -518,7 +519,6 @@
                         .catch((error) => {
                             this.showSnack("error", "Ошибка сервера,обратитесь администратору!");
                             this.overlay = false;
-                            console.log(error);
                         });
                 }
             },
@@ -676,7 +676,10 @@
                             axios
                                 .post('/preview/store',
                                     {
-                                        text: this.editedItem.text
+                                        id:this.previewId,
+                                        text: this.editedItem.text,
+	                                    title:this.editedItem.title,
+	                                    timestampSt:this.editedItem.timestampSt
                                     })
                                 .then((response) => {
 									this.previewId=response.data.id;

@@ -45,6 +45,10 @@ Route::get('/contacts','SiteInfoController@contacts');
 Route::get('/legal-information','SiteInfoController@legalInformation');
 Route::get('/advertising','SiteInfoController@advertising');
 
+//предпросмотр
+Route::post('/preview/store','PreviewController@store');
+Route::get('/preview/{id}','PreviewController@index');
+
 //Фронт
 Route::middleware([Localization::class])->group(function () {
     Route::get('/last-newspaper','NewspapersController@showLastNewspaper');

@@ -117,6 +117,7 @@
 												
 												<v-file-input
 														v-show="false"
+														id="simpleImage"
 														accept="image/*"
 														ref="simpleImage"
 														label="Картинки"
@@ -625,9 +626,6 @@
                     this.showSnack('error'
                         , 'Превышен лимит размера загружаемого файла, размер файла: ' + fileSize + ' КБ'
                         , 4000);
-                    if(this.editedItem.cover===null){
-                        this.$refs.simpleImage.reset();
-                    }
                     return;
                 }
 
@@ -650,8 +648,12 @@
                         </img>`);
                     this.editedItem.text = this.editor.getContent();
                     this.overlay = false;
+                    document.getElementById('simpleImage').value=null;
+                    this.$refs.simpleImage.reset();
                  })
                     .catch(function (error) {
+                        document.getElementById('simpleImage').value=null;
+                        this.$refs.simpleImage.reset();
                         console.log(error);
                     });
             },

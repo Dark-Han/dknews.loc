@@ -285,6 +285,7 @@
     import tinymce from "../../mixins/tinymce.js";
     import Timestamp from "../formInputs/TimestampComponent";
     import {isFileSizeMoreThanLimit, getFileSizeInKilobyte} from '../../services/fileService';
+    import {getLngFromCategoryId} from '../../services/languageFromCategory';
     
     export default {
         mixins: [main, tinymce],
@@ -303,6 +304,7 @@
             dispositions: [],
             limits: [],
             languages: [],
+	        previewId:0,
             headers: [
                 {text: "Действия", value: "actions", sortable: false, width: 20},
                 {text: "Заголовок", value: "title", sortable: false},
@@ -360,7 +362,7 @@
             this.getDispositions();
             this.getLimits();
             this.getLanguages();
-            this.setSimpleImageUploadInput();
+            this.setTinymceCustomButtons();
         },
         mounted() {
             this.activateEditor();
@@ -393,6 +395,10 @@
                     this.showLimit = true;
                 }
             },
+	        'editedItem.category_id':function(val){
+                let lng=getLngFromCategoryId(val);
+                this.editedItem.language_id=lng;
+	        },
             dialog(val) {
                 if (!val) {
                     this.$refs.newsCover.reset();
@@ -655,12 +661,29 @@
                     this.editedItem.uploadedImages.push({'path': path});
                 }
             },
-            setSimpleImageUploadInput() {
+            setTinymceCustomButtons() {
                 this.tinymceInit.setup= (editor)=>{
-                    editor.ui.registry.addButton('customInsertButton', {
+                    editor.ui.registry.addButton('simpleImageButton', {
                         text: 'Загрузить картинку',
                         onAction:()=>{
                             this.$refs.simpleImage.$refs.input.click()
+                        }
+                    });
+
+                    editor.ui.registry.addButton('previewButton', {
+                        text: 'Предпросмотр',
+                        onAction: () => {
+                            axios
+                                .post('/preview/store',
+                                    {
+                                        text: this.editedItem.text
+                                    })
+                                .then((response) => {
+									this.previewId=response.data.id;
+									window.open('/preview/'+this.previewId);
+                                })
+                                .catch(function (error) {
+                                });
                         }
                     });
                 }
@@ -708,3 +731,16 @@
         }
     };
 </script>
+
+<style>
+	[data-alloy-vertical-dir="toptobottom"]{
+		position: relative !important;
+		left: 0px !important;
+		top: 0px !important;
+		width: 100% !important;
+	}
+	
+	.tox-editor-container{
+		padding-top:0px !important;
+	}
+</style>

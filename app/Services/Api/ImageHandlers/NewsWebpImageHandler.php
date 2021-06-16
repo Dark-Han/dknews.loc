@@ -29,7 +29,8 @@ class NewsWebpImageHandler implements iImageHandler
     {
         $allPathes = [];
         $hash = md5(uniqid() . time());
-        $basePath = $folder . '/' . $hash . '-';
+        $todayDate=date('d-m-Y');
+        $basePath = "$folder/$todayDate/$hash-";
         foreach (self::SIZES as $type => $size) {
             $webpImage = Image::make($image)
                 ->resize($size['width'], $size['height'])

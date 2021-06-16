@@ -15,9 +15,13 @@ class NewsController extends Controller
 
     public function index(Request $request, CategoryService $categoryService, NewsPageRepository $newsPageRepository, NewsSlugParser $newsSlugParser)
     {
-        if (Session::has('newsWithCurrentSlug') AND Session::get('newsWithCurrentSlug') instanceof News) {
+        if(Session::has('newsWithCurrentSlug') AND Session::get('newsWithCurrentSlug') instanceof News){
             $news = Session::get('newsWithCurrentSlug');
-        } else {
+        }
+        else if(Session::has('newsFromOldSiteLink')){
+            $news = Session::get('newsFromOldSiteLink');
+        }
+        else {
             $newsId = $newsSlugParser->getIdFromSlug($request->newsSlug);
             $news = $newsPageRepository->getById($newsId);
             if ($news->category->slug !== $request->categorySlug OR $news->slug !== $request->newsSlug) {

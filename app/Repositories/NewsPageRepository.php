@@ -20,9 +20,9 @@ class NewsPageRepository
      */
     public function getById(int $id)
     {
-        $news = cache()->remember("news-$id-".App::getLocale(),
-                now()->addMinutes(5),
-                function () use ($id){
+//        $news = cache()->remember("news-$id-".App::getLocale(),
+//                now()->addMinutes(5),
+//                function () use ($id){
                 $categorySlug = CategoryColumnGenerater::getSlugColumn();
                 $news = News::where('id', $id)
                     ->with([
@@ -31,8 +31,8 @@ class NewsPageRepository
                         }
                     ])
                     ->firstOrFail();
-                return $news;
-            });
+//                return $news;
+//            });
         $this->increaseNumberOfViews($news);
         return $news;
     }

@@ -62,6 +62,11 @@ class CategoryService
         return $category;
     }
 
+    public function getById($slug){
+        $category=$this->categoryRepository->getById($slug);
+        return $category;
+    }
+
     /**
      * @param $slug
      * @return \Illuminate\Contracts\Pagination\LengthAwarePaginator

@@ -112,6 +112,17 @@ class CategoryRepository
         return $category;
     }
 
+    public function getById($categoryId){
+        $category = cache()->remember("category-$categoryId-" . App::getLocale(), now()->addMinutes(24 * 60), function () use ($categoryId) {
+            $nameColumn = CategoryColumnGenerater::getNameColumn();
+            $slugColumn = CategoryColumnGenerater::getSlugColumn();
+            $category = Category::select("id","$nameColumn as name", "$slugColumn as slug")
+                ->where('id', $categoryId)
+                ->first();
+            return $category;
+        });
+        return $category;
+    }
     /**
      * @param $slug
      * @return \Illuminate\Support\Collection

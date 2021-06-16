@@ -4,12 +4,22 @@ namespace App\Http\Controllers;
 
 use App\Models\Journal;
 use App\Repositories\IndexPageRepository;
+use App\Repositories\NewsPageRepository;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\App;
 
 class IndexController extends Controller
 {
-    public function index(Request $request, IndexPageRepository $indexPageRepository)
+    public function index(Request $request, IndexPageRepository $indexPageRepository,NewsPageRepository $newsPageRepository)
     {
+        //если был переход по старой ссылке сайта
+        //например
+        //https://dknews.kz/inner-news.php?id_cat=10%20&&%20id=188734
+        if($request->has('id')){
+            $news = $newsPageRepository->getById($request->id);
+            $route = '/' . App::getLocale() . '/' . $news->category->slug . '/' . $news->slug;
+            return redirect($route,301)->with('newsWithCurrentSlug', $news);
+        }
         $topNews = $indexPageRepository->getTopNews();
         $newsFeedSectionNews = $indexPageRepository->getNewsFeedSectionNews();
         $categories = $indexPageRepository->getAllCategories();

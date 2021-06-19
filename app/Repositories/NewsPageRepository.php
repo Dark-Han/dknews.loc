@@ -67,12 +67,14 @@ class NewsPageRepository
     /**
      * @return \Illuminate\Support\Collection
      */
-    public function getMostPopularNews()
+    public function getMostPopularNewsOfCategory($categoryId)
     {
-        $news = cache()->remember("newsPageMostPopularNews-".App::getLocale(), now()->addMinutes(24 * 60), function () {
+        $news = cache()->remember("newsPageMostPopularNews-" . App::getLocale(), now()->addMinutes(24 * 60),
+            function () use ($categoryId) {
             $news = $this->getGeneratedMainQuery()
                 ->orderBy('seen', 'DESC')
                 ->limit(10)
+                ->where('category_id', $categoryId)
                 ->get();
             return $news;
         });

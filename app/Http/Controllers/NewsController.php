@@ -32,7 +32,7 @@ class NewsController extends Controller
 
         $currentNewsLink='/' . App::getLocale() . '/' . $news->category->slug . '/' . $news->slug;
 
-        $mostPopularNews = $newsPageRepository->getMostPopularNews();
+        $mostPopularNews = $newsPageRepository->getMostPopularNewsOfCategory($news->category->id);
 
         $category = $categoryService->getCategoryBySlug($request->categorySlug);
 

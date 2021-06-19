@@ -15,6 +15,7 @@ class IndexController extends Controller
     {
         //если был переход по старой ссылке сайта
         //например
+
         //https://dknews.kz/inner-news.php?id_cat=10%20&&%20id=188734
         if($request->has('id')){
             $newsPageRepository=new NewsPageRepository();
@@ -29,6 +30,17 @@ class IndexController extends Controller
             $category = $categoryPageRepository->getById($request->id_cat);
             $route = '/' . App::getLocale() . '/' . $category->slug;
             return redirect($route,301)->with('categoryFromOldSiteLink', $category);
+        }
+
+        //https://dknews.kz/journals.php?type=belt-and-road
+        if (stripos($request->url(),'journals.php')!==false AND $request->has('type')){
+            if ($request->type==='silk-road'){
+                $route = '/' . App::getLocale() . '/journals/silk-and-road';
+            }
+            if ($request->type==='belt-and-road'){
+                $route = '/' . App::getLocale() . '/journals/belt-and-road';
+            }
+            return redirect($route,301);
         }
 
         $topNews = $indexPageRepository->getTopNews();

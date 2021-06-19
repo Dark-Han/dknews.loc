@@ -4,6 +4,9 @@ namespace App\Http\Controllers;
 
 use App\Models\SiteInfo;
 
+// Блок с самыми популярными новостями
+// отправляется в представление через App\Http\View\Composers\SiteInfoComposer
+
 class SiteInfoController extends Controller
 {
     public function aboutAs()

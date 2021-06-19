@@ -3,6 +3,7 @@
 namespace App\Providers;
 
 use App\Http\View\Composers\LayoutComposer;
+use App\Http\View\Composers\SiteInfoComposer;
 use Illuminate\Support\Facades\App;
 use Illuminate\Support\ServiceProvider;
 use Jenssegers\Date\Date;
@@ -29,6 +30,7 @@ class AppServiceProvider extends ServiceProvider
     {
         Date::setlocale(config('app.locale'));
         View::composer('layout', LayoutComposer::class);
+        View::composer('siteInfo', SiteInfoComposer::class);
         View::composer('*', function ($view) {
             $view->with('locale',App::getLocale());
         });

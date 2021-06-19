@@ -12,7 +12,7 @@ return [
     'СКАЧАТЬ PDF'=>'DOWNLOAD PDF',
     'ЕЖЕМЕСЯЧНЫЙ ЖУРНАЛ'=>'MONTHLY JOURNAL',
     'АРХИВ ЖУРНАЛА'=>'JOURNAL ARCHIVE',
-    'Пояс и путь'=>'Belt and Road',
+    'Пояс и путь'=>'Archive of the magazine «Belt and Road on the Silk Road»',
     'Ещё'=>'Still',
     'Газета'=>'Newspaper',
     'ПОДПИСКА НА НОВОСТИ'=>'SUBSCRIBE TO NEWS',

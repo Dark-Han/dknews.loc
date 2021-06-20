@@ -323,7 +323,11 @@
 							WTI
 							{{ $parsedData['oil']['wti']['value'] }}
 						</p>
-						<p id="gold"></p>
+						<p id="gold">
+						<img src="{{ $parsedData['gold']['index'] }}" />
+                        	Золото
+                        {{ $parsedData['gold']['value'] }}
+						</p>
 						<p id="ptc">
 							<img src="{{ $parsedData['stockIndices']['ptc']['index'] }}" />
 							PTC

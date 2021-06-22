@@ -231,6 +231,7 @@ a {
   background-color: #fff;
   position: relative;
   margin-bottom: 40px;
+  width:100% !important;
 }
 .dropdown-item:hover {
   color: #336ae4 !important;
@@ -322,6 +323,15 @@ max-height: 340px;
   top: 10px;
 }
 .category-img img{
+  object-fit: cover !important;
+}
+.big-img-news img{
+  object-fit: cover !important;
+}
+.small-img-news img{
+  object-fit: cover !important;
+}
+.inner-cat-img img {
   object-fit: cover !important;
 }
 .small-news-caption .views p {
@@ -1929,4 +1939,9 @@ content.mob-view {
   object-fit: fill;
   max-width: 100%;
   height: auto;
+}
+
+.currency-mob img{
+  width: 13px;
+  height: 16px;
 }

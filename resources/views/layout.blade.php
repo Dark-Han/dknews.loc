@@ -4,21 +4,21 @@
 <head>
 	<meta charset="UTF-8">
 	@isset($pageTitle)
-	    <title>{{$pageTitle}}</title>
+	<title>{{$pageTitle}}</title>
 	@endisset
 	<meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
 	<link rel="stylesheet" href="{{asset('css/bootstrap.css')}}">
 	<link rel="stylesheet" href="{{asset('css/animate.css')}}">
-	<link rel="stylesheet" href="{{asset('css/style.css?v=15')}}">
-	<link rel="stylesheet" href="{{asset('css/main.css?v=15')}}">
+	<link rel="stylesheet" href="{{asset('css/style.css?v=16')}}">
+	<link rel="stylesheet" href="{{asset('css/main.css?v=17')}}">
 	<link rel="stylesheet" href="{{asset('css/smoothbox.css')}}">
 	<link rel="stylesheet" href="{{asset('css/hc-offcanvas-nav.css')}}">
 	<link rel="stylesheet" href="https://use.fontawesome.com/releases/v5.7.1/css/all.css">
 	<link rel="shortcut icon" href="images/dk_icon.png" type="image/png">
 
-    @isset($currentNewsLink)
-        <link rel="canonical" href="{{asset($currentNewsLink)}}">
-    @endisset
+	@isset($currentNewsLink)
+	<link rel="canonical" href="{{asset($currentNewsLink)}}">
+	@endisset
 
 	<meta name="google" content="notranslate">
 
@@ -173,10 +173,10 @@
 	@if(!empty(bannerBySerialNumber(1)))
 	<div class="pre-header">
 		<div class="container bannerBlock"
-		data-id='{{bannerBySerialNumber(1)->id}}'
+		     data-id='{{bannerBySerialNumber(1)->id}}'
 		>
 			<a href="{{bannerBySerialNumber(1)->link}}"><img src="{{bannerBySerialNumber(1)->cover}}"
-			                                      style="height: 49px;width: 100%" class="img-fluid" alt=""></a>
+			                                                 style="height: 49px;width: 100%" class="img-fluid" alt=""></a>
 		</div>
 	</div>
 	@endif
@@ -191,14 +191,14 @@
 					</div>
 					<div class="col-6">
 						<select name="" id="localizationListOnMobile">
-						    @foreach($languages as $lng)
-						        @if($locale===strtolower($lng->name))
-                                    <option selected value="{{strtolower($lng->name)}}">{{$lng->name}}</option>
-						        @else
-                                    <option value="{{strtolower($lng->name)}}">{{$lng->name}}</option>
-						        @endif
-                            @endforeach
-                         </select>
+							@foreach($languages as $lng)
+							@if($locale===strtolower($lng->name))
+							<option selected value="{{strtolower($lng->name)}}">{{$lng->name}}</option>
+							@else
+							<option value="{{strtolower($lng->name)}}">{{$lng->name}}</option>
+							@endif
+							@endforeach
+						</select>
 					</div>
 				</div>
 			</div>
@@ -324,9 +324,9 @@
 							{{ $parsedData['oil']['wti']['value'] }}
 						</p>
 						<p id="gold">
-						<img src="{{ $parsedData['gold']['index'] }}" />
-                        	Золото
-                        {{ $parsedData['gold']['value'] }}
+							<img src="{{ $parsedData['gold']['index'] }}" />
+							Золото
+							{{ $parsedData['gold']['value'] }}
 						</p>
 						<p id="ptc">
 							<img src="{{ $parsedData['stockIndices']['ptc']['index'] }}" />
@@ -422,9 +422,11 @@
 									<div class="weather">
 										<p>@lang('list.Нур-Султан')</p>
 										<div class="weather-icon weat_icon_nur-mob">
-
+											{!! $parsedData['weather']['nurSultan']['svg'] !!}
 										</div>
-										<p class="weat_nur_mob"></p>
+										<p class="weat_nur_mob">
+											{{$parsedData['weather']['nurSultan']['degree']}}
+										</p>
 									</div>
 								</div>
 
@@ -432,9 +434,11 @@
 									<div class="weather">
 										<p>@lang('list.Алматы')</p>
 										<div class="weather-icon weat_icon_ala-mob">
-
+											{!! $parsedData['weather']['almaty']['svg'] !!}
 										</div>
-										<p class="weat_ala_mob"></p>
+										<p class="weat_ala_mob">
+											{{$parsedData['weather']['almaty']['degree']}}
+										</p>
 									</div>
 								</div>
 
@@ -442,29 +446,80 @@
 							<div class="row d-flex currency-mob-bg">
 								<div class="col-6">
 									<div class="currency currency-mob kurs-2">
-										<p class="usa-mob"></p>
-										<p class="rub-mob"></p>
-										<p class="eur-mob"></p>
-										<p class="cny-mob"></p>
+										<p class="usa-mob">
+											<img src="{{ $parsedData['currency']['USD']['index'] }}" />
+											USD
+											{{ $parsedData['currency']['USD']['description'] }}
+										</p>
+										<p class="rub-mob">
+											<img src="{{ $parsedData['currency']['RUB']['index'] }}" />
+											RUB
+											{{ $parsedData['currency']['RUB']['description'] }}
+										</p>
+										<p class="eur-mob">
+											<img src="{{ $parsedData['currency']['EUR']['index'] }}" />
+											EUR
+											{{ $parsedData['currency']['EUR']['description'] }}
+										</p>
+										<p class="cny-mob">
+											<img src="{{ $parsedData['currency']['CNY']['index'] }}" />
+											CNY
+											{{ $parsedData['currency']['CNY']['description'] }}
+										</p>
 									</div>
 									<br>
 									<div class="currency currency-mob kurs-2">
-										<p class="brent-mob"></p>
-										<p class="wti-mob"></p>
-										<p class="gold-mob"></p>
+										<p class="brent-mob">
+											<img src="{{ $parsedData['oil']['brent']['index'] }}" />
+											Brent
+											{{ $parsedData['oil']['brent']['value'] }}
+										</p>
+										<p class="wti-mob">
+											<img src="{{ $parsedData['oil']['wti']['index'] }}" />
+											WTI
+											{{ $parsedData['oil']['wti']['value'] }}
+										</p>
+										<p class="gold-mob">
+											<img src="{{ $parsedData['gold']['index'] }}" />
+											Золото
+											{{ $parsedData['gold']['value'] }}
+										</p>
 									</div>
 								</div>
 								<div class="col-6">
 									<div class="currency currency-mob kurs">
-										<p class="kase-mob"></p>
-										<p class="dow-mob"></p>
-										<p class="ptc-mob"></p>
-										<p class="ftse-mob"></p>
-										<p class="hang-mob"></p>
+										<p class="kase-mob">
+											<img src="{{ $parsedData['stockIndices']['kase']['index'] }}" />
+											KASE
+											{{ $parsedData['stockIndices']['kase']['value'] }}
+										</p>
+										<p class="dow-mob">
+											<img src="{{ $parsedData['stockIndices']['dow']['index'] }}" />
+											Dow Jones
+											{{ $parsedData['stockIndices']['dow']['value'] }}
+										</p>
+										<p class="ptc-mob">
+											<img src="{{ $parsedData['stockIndices']['ptc']['index'] }}" />
+											PTC
+											{{ $parsedData['stockIndices']['ptc']['value'] }}
+										</p>
+										<p class="ftse-mob">
+											<img src="{{ $parsedData['stockIndices']['ftse']['index'] }}" />
+											FTSE 100
+											{{ $parsedData['stockIndices']['ftse']['value'] }}
+										</p>
+										<p class="hang-mob">
+											<img src="{{ $parsedData['stockIndices']['sse']['index'] }}" />
+											SSE
+											{{ $parsedData['stockIndices']['sse']['value'] }}
+										</p>
 									</div>
 								</div>
 							</div>
 						</li>
+						@foreach($headerCategories as $category)
+                        					<li><a href="/{{"$locale/$category->slug"}}">{{$category->name}}</a></li>
+                        					@endforeach
 					</ul>
 				</nav>
 
@@ -552,10 +607,13 @@
 
 <script>
     function changeLngTo(lng){
-            Cookies.set('localization', lng, {expires: 100});
-            window.location.href = '/'+lng;
-            }
+        Cookies.set('localization', lng, {expires: 100});
+        window.location.href = '/'+lng;
+    }
     $(document).ready(function () {
+        $('#main-nav').hcOffcanvasNav({
+            maxWidth: 980
+        });
         $('.localizationList a').on('click', function (e) {
             e.preventDefault();
             let lng = $(this).attr('data-id');

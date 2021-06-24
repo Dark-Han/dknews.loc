@@ -165,6 +165,41 @@
 			font-style: italic;
 		}
 	</style>
+
+<script type="text/javascript" src="https://vk.com/js/api/share.js?93" charset="windows-1251"></script>
+
+<!--LiveInternet counter-->
+<script type="text/javascript">
+	new Image().src = "//counter.yadro.ru/hit?r" +
+		escape(document.referrer) + ((typeof(screen) == "undefined") ? "" :
+			";s" + screen.width + "*" + screen.height + "*" + (screen.colorDepth ?
+				screen.colorDepth : screen.pixelDepth)) + ";u" + escape(document.URL) +
+		";h" + escape(document.title.substring(0, 150)) +
+		";" + Math.random();
+</script>
+<!--/LiveInternet-->
+
+<script type="text/javascript">
+	<!--
+	var _zero_kz_ = _zero_kz_ || [];
+	_zero_kz_.push(["id", 52144]);
+	// Цвет кнопки
+	_zero_kz_.push(["type", 1]);
+	// Проверять url каждые 200 мс, при изменении перегружать код счётчика
+	// _zero_kz_.push(["url_watcher", 200]);
+
+	(function() {
+		var a = document.getElementsByTagName("script")[0],
+			s = document.createElement("script");
+		s.type = "text/javascript";
+		s.async = true;
+		s.src = (document.location.protocol == "https:" ? "https:" : "http:") +
+			"//c.zero.kz/z.js";
+		a.parentNode.insertBefore(s, a);
+	})(); //
+	-->
+</script>
+<!-- End ZERO.kz -->
 </head>
 <body>
 <div class="content">

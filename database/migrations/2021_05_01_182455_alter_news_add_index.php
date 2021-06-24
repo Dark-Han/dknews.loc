@@ -9,7 +9,7 @@ class AlterNewsAddIndex extends Migration
     public function up()
     {
         Schema::table('news', function (Blueprint $table) {
-            $table->index(['date_st', 'category_id','language_id']);
+            $table->index(['category_id','language_id','date_st']);
         });
     }
 

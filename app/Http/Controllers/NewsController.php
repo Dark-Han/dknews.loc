@@ -38,8 +38,10 @@ class NewsController extends Controller
 
         $pageTitle=$news->title.' | DKNews';
 
+        $innerNews=$news;
+
         return view('news', compact(
-            'news'
+            'innerNews'
             , 'category'
             , 'mostPopularNews'
             ,'currentNewsLink'

@@ -18,6 +18,21 @@
 
 	@isset($currentNewsLink)
 	<link rel="canonical" href="{{asset($currentNewsLink)}}">
+
+	<meta property="og:url" content="{{asset($currentNewsLink)}}" />
+    <meta property="og:type" content="article" />
+    <meta property="og:title" content="{{$innerNews->title}}" />
+
+    <meta property="og:image" content="{{$innerNews->cover2}}" />
+
+    @if($innerNews->id>190272)
+    <meta property="og:image:type" content="image/webp" />
+    <meta property="og:image:width" content="1280" />
+    <meta property="og:image:height" content="720" />
+    @else
+    <meta property="og:image:type" content="image/jpg" />
+    @endif
+
 	@endisset
 
 	<meta name="google" content="notranslate">

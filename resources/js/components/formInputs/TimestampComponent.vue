@@ -108,11 +108,14 @@
             setDefaultDate(){
                 if(this.type==='date_en'){
                     var date=new Date();
+                    date.setDate(date.getDate() + 1);
                     date.setMonth(date.getMonth() + 2);
                     date=date.toISOString().substr(0, 10);
                     this.formattedDate=this.formatDate(date);
                 }else{
-                    var date=new Date().toISOString().substr(0, 10);
+                    var date=new Date();
+                    date.setDate(date.getDate() + 1);
+                    date=date.toISOString().substr(0, 10);
                     this.formattedDate=this.formatDate(date);
                 }
                 
@@ -120,7 +123,8 @@
             },
             setDefaultTime(){
                 var date=new Date();
-                this.timestamp.time=(date.getHours()<10?'00':date.getHours())
+                
+                this.timestamp.time=(date.getHours()<10?'0'+date.getHours():date.getHours())
                     +':'
                     +(date.getMinutes()<10?'0':'')
                     +date.getMinutes();

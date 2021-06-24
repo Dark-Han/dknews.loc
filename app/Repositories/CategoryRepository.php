@@ -15,6 +15,24 @@ use App\Models\News;
 class CategoryRepository
 {
 
+    public function getAmpliferNews(){
+        $categorySlugColumn = CategoryColumnGenerater::getSlugColumn();
+        $news = $this->getGeneratedMainQueryWithDateStTillNow()
+            ->select(
+                'news.cover1'
+                , 'news.title'
+                , 'news.seen'
+                , 'news.slug'
+                , 'news.date_st'
+                ,'language_id',
+                'text'
+                , "categories.$categorySlugColumn as categorySlug"
+            )
+            ->orderBy('date_st', 'DESC')
+            ->limit(10)
+            ->get();
+        return $news;
+    }
     /**
      * @param $slug
      * @return \Illuminate\Contracts\Pagination\LengthAwarePaginator

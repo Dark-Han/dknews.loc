@@ -22,7 +22,7 @@
 						@foreach($journals as $journal)
 						<div class="col-sm-2">
 							<div class="archive-item">
-								<a href="" onclick="window.open('/storage/{{$journal->newspaper}}','ddd');">
+								<a href="{{asset('storage/'.$journal->journal)}}" target='_blank'>
 									<img src="/storage/{{$journal->cover}}" class="img-fluid" alt="">
 									<p>
 										<span style="font-weight: bold;">{{$journal->name}}</span>
@@ -35,7 +35,7 @@
 					</div>
 					<div class="col-sm-12">
 						<div class="pagination">
-								{{ $journals->links() }}
+								{{ $journals->links('pagination::bootstrap-4') }}
 						</div>
 					</div>
 				</div>

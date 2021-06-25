@@ -8,7 +8,7 @@ class NewspapersController extends Controller
 {
     public function index()
     {
-        $newspapers=Newspaper::paginate(18);
+        $newspapers=Newspaper::orderBy('id','DESC')->paginate(18);
         return view('newspapers',compact('newspapers'));
     }
 

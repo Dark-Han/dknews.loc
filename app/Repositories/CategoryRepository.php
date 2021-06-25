@@ -14,8 +14,8 @@ use App\Models\News;
  */
 class CategoryRepository
 {
-
-    public function getAmpliferNews(){
+    public function getAmpliferNewsBy($lng){
+        App::setLocale($lng);
         $categorySlugColumn = CategoryColumnGenerater::getSlugColumn();
         $news = $this->getGeneratedMainQueryWithDateStTillNow()
             ->select(

@@ -4,12 +4,16 @@ namespace App\Http\Controllers;
 
 use App\Repositories\CategoryRepository;
 use App\Services\AmpliferRssGenerator;
+use Illuminate\Http\Request;
 
 class AmpliferController extends Controller
 {
-    public function index(CategoryRepository $categoryRepository)
+    public function index(Request $request,CategoryRepository $categoryRepository)
     {
-        $news=$categoryRepository->getAmpliferNews();
+        if (!in_array($request->lng,['ru','kz','en','cn'])){
+            return response()->json(['error'=>'По заданному языку новости не найдены!'],404);
+        }
+        $news=$categoryRepository->getAmpliferNewsBy($request->lng);
         $rssGenerator=new AmpliferRssGenerator($news);
         $rss=$rssGenerator->getRss();
 

@@ -49,7 +49,7 @@ Route::get('/advertising','SiteInfoController@advertising');
 Route::post('/preview/store','PreviewController@store');
 Route::get('/preview/{id}','PreviewController@index');
 
-Route::get('/amplifer','AmpliferController@index');
+Route::get('/amplifer/{lng}','AmpliferController@index');
 
 //Фронт
 Route::middleware([Localization::class])->group(function () {

@@ -20,7 +20,7 @@ class NewspaperController extends Controller
      */
     public function index()
     {
-        $newspapers=Newspaper::all();
+        $newspapers=Newspaper::orderBy('release_date','DESC')->get();
         return NewspaperResource::collection($newspapers);
     }
 
@@ -55,7 +55,7 @@ class NewspaperController extends Controller
      */
     public function destroy($id, NewspaperService $newspaperService)
     {
-            $newspaperService->delete($id);
-            return response()->json();
+        $newspaperService->delete($id);
+        return response()->json();
     }
 }

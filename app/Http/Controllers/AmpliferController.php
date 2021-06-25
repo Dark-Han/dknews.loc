@@ -8,12 +8,9 @@ use Illuminate\Http\Request;
 
 class AmpliferController extends Controller
 {
-    public function index(Request $request,CategoryRepository $categoryRepository)
+    public function index(CategoryRepository $categoryRepository)
     {
-        if (!in_array($request->lng,['ru','kz','en','cn'])){
-            return response()->json(['error'=>'По заданному языку новости не найдены!'],404);
-        }
-        $news=$categoryRepository->getAmpliferNewsBy($request->lng);
+        $news=$categoryRepository->getAmpliferNews();
         $rssGenerator=new AmpliferRssGenerator($news);
         $rss=$rssGenerator->getRss();
 

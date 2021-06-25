@@ -14,10 +14,10 @@ use App\Models\News;
  */
 class CategoryRepository
 {
-    public function getAmpliferNewsBy($lng){
-        App::setLocale($lng);
+    public function getAmpliferNews(){
         $categorySlugColumn = CategoryColumnGenerater::getSlugColumn();
-        $news = $this->getGeneratedMainQueryWithDateStTillNow()
+        $news = DB::table('news')
+            ->join('categories', 'news.category_id', '=', 'categories.id')
             ->select(
                 'news.cover1'
                 , 'news.title'
@@ -28,6 +28,7 @@ class CategoryRepository
                 'text'
                 , "categories.$categorySlugColumn as categorySlug"
             )
+            ->where('news.date_st', '<=', now())
             ->orderBy('date_st', 'DESC')
             ->limit(10)
             ->get();

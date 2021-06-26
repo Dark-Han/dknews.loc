@@ -640,12 +640,13 @@
                     let allSizePath = response.data.allSizePath;
                     let image=allSizePath.large;
                     this.addToUploadedImages(allSizePath);
-                    //Ищем обложку в теле новости
-                    this.editor.execCommand('mceInsertContent', false, `</br>` +
+                    
+                    this.editor.execCommand('mceInsertContent', false,
                         `<img
                                 src="` + image + `"
                                 data-mce-src="` + image + `"
                         </img>`);
+                    
                     this.editedItem.text = this.editor.getContent();
                     this.overlay = false;
                     document.getElementById('simpleImage').value=null;
@@ -747,5 +748,10 @@
 	
 	.tox-editor-container{
 		padding-top:0px !important;
+	}
+	
+	.tox .tox-dialog--width-lg{
+		height: 100% !important;
+		max-width: 100% !important;
 	}
 </style>

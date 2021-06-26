@@ -3,57 +3,57 @@
         <v-row>
             <v-col>
                 <v-menu
-                    v-model="dateMenu"
-                    :close-on-content-click="false"
-                    :nudge-right="40"
-                    transition="scale-transition"
-                    offset-y
-                    min-width="290px"
+                        v-model="dateMenu"
+                        :close-on-content-click="false"
+                        :nudge-right="40"
+                        transition="scale-transition"
+                        offset-y
+                        min-width="290px"
                 >
                     <template v-slot:activator="{ on, attrs }">
                         <v-text-field
-                            v-model="formattedDate"
-                            label="Дата"
-                            prepend-icon="mdi-calendar"
-                            readonly
-                            v-bind="attrs"
-                            v-on="on"
+                                v-model="formattedDate"
+                                label="Дата"
+                                prepend-icon="mdi-calendar"
+                                readonly
+                                v-bind="attrs"
+                                v-on="on"
                         ></v-text-field>
                     </template>
                     <v-date-picker
-                        v-model="timestamp.date"
-                        locale="ru"
-                        @input="dateMenu = false"
+                            v-model="timestamp.date"
+                            locale="ru"
+                            @input="dateMenu = false"
                     ></v-date-picker>
                 </v-menu>
             </v-col>
             <v-col>
                 <v-menu
-                    ref="timeMenu"
-                    v-model="timeMenu"
-                    :close-on-content-click="false"
-                    :nudge-right="40"
-                    transition="scale-transition"
-                    offset-y
-                    max-width="290px"
-                    min-width="290px"
+                        ref="timeMenu"
+                        v-model="timeMenu"
+                        :close-on-content-click="false"
+                        :nudge-right="40"
+                        transition="scale-transition"
+                        offset-y
+                        max-width="290px"
+                        min-width="290px"
                 >
                     <template v-slot:activator="{ on, attrs }">
                         <v-text-field
-                            v-model="timestamp.time"
-                            label="Время"
-                            prepend-icon="mdi-clock-time-four-outline"
-                            readonly
-                            v-bind="attrs"
-                            v-on="on"
+                                v-model="timestamp.time"
+                                label="Время"
+                                prepend-icon="mdi-clock-time-four-outline"
+                                readonly
+                                v-bind="attrs"
+                                v-on="on"
                         ></v-text-field>
                     </template>
                     <v-time-picker
-                        v-if="timeMenu"
-                        format="24hr"
-                        v-model="timestamp.time"
-                        full-width
-                        @click:minute="$refs.timeMenu.save(timestamp.time)"
+                            v-if="timeMenu"
+                            format="24hr"
+                            v-model="timestamp.time"
+                            full-width
+                            @click:minute="$refs.timeMenu.save(timestamp.time)"
                     ></v-time-picker>
                 </v-menu>
             </v-col>
@@ -78,7 +78,7 @@
         },
         watch:{
             'timestamp.date':function (val) {
-                this.formattedDate=this.formatDate(val);
+                this.formattedDate=this.getDateStrToCalendarViewFromStrDevidedByDash(val);
                 this.setTimestamp();
             },
             'timestamp.time':function (val) {
@@ -100,46 +100,64 @@
                     this.setTimestamp();
                 }
             },
-            formatDate(date){
+            getDateStrToCalendarViewFromDateType(date){
                 if (!date) return null
-                const [year, month, day] = date.split('-')
+                let day = date.getDate()<10?'0'+date.getDate():date.getDate();
+                
+                let month=date.getMonth()+1;
+                month = month<10?'0'+month:month;
+                
+                let year = date.getFullYear();
+                
                 return `${day}.${month}.${year}`;
+            },
+            getDateStrToCalendarValueFromDateType(date){
+                if (!date) return null
+                let day = date.getDate()<10?'0'+date.getDate():date.getDate();
+    
+                let month=date.getMonth()+1;
+                month = month<10?'0'+month:month;
+    
+                let year = date.getFullYear();
+                
+                return `${year}-${month}-${day}`;
+            },
+            getDateStrToCalendarViewFromStrDevidedByDash(dateStr){
+                let date=dateStr.split('-');
+                return `${date[2]}.${date[1]}.${date[0]}`;
             },
             setDefaultDate(){
                 if(this.type==='date_en'){
                     var date=new Date();
-                    date.setDate(date.getDate() + 1);
                     date.setMonth(date.getMonth() + 2);
-                    date=date.toISOString().substr(0, 10);
-                    this.formattedDate=this.formatDate(date);
+                    this.formattedDate=this.getDateStrToCalendarViewFromDateType(date);
                 }else{
                     var date=new Date();
-                    date.setDate(date.getDate() + 1);
-                    date=date.toISOString().substr(0, 10);
-                    this.formattedDate=this.formatDate(date);
+                    this.formattedDate=this.getDateStrToCalendarViewFromDateType(date);
                 }
                 
-                this.timestamp.date=date;
+                this.timestamp.date=this.getDateStrToCalendarValueFromDateType(date);
             },
             setDefaultTime(){
                 var date=new Date();
                 
                 this.timestamp.time=(date.getHours()<10?'0'+date.getHours():date.getHours())
-                    +':'
-                    +(date.getMinutes()<10?'0':'')
-                    +date.getMinutes();
+                        + ':'
+                        + (date.getMinutes() < 10 ? '0' : '')
+                        + date.getMinutes();
             },
             setCurrentDate(){
                 let date=new Date(this.currentDate.date);
-                this.formattedDate=this.formatDate(date.toISOString().substr(0, 10));
-                this.timestamp.date=date.toISOString().substr(0, 10);
+                this.formattedDate=this.getDateStrToCalendarViewFromDateType(date);
+                this.timestamp.date=this.getDateStrToCalendarValueFromDateType(date);
             },
             setCurrentTime(){
                 let date=new Date(this.currentDate.date);
-                this.timestamp.time=(date.getHours()<10?'00':date.getHours())
-                    +':'
-                    +(date.getMinutes()<10?'0':'')
-                    +date.getMinutes();
+    
+                this.timestamp.time=(date.getHours()<10?'0'+date.getHours():date.getHours())
+                        + ':'
+                        + (date.getMinutes() < 10 ? '0' : '')
+                        + date.getMinutes();
             }
         }
     }

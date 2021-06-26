@@ -641,6 +641,7 @@
 		</div>
 	</div>
 </div>
+
 </footer>
 
 </body>
@@ -656,6 +657,7 @@
 <script src="{{asset('js/hc-offcanvas-nav.js')}}"></script>
 
 <script>
+    Cookies.set('localization', "{{$locale}}", {expires: 100});
     function changeLngTo(lng){
         Cookies.set('localization', lng, {expires: 100});
         window.location.href = '/'+lng;

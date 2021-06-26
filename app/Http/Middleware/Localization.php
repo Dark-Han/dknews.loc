@@ -18,15 +18,25 @@ class Localization
     public function handle($request, Closure $next)
     {
         $existingLocalizations=['ru','kz','en','cn'];
-        if(isset($_COOKIE['localization'])){
-            $localization=$_COOKIE['localization'];
-            if(in_array($localization,$existingLocalizations)){
-                App::setLocale($localization);
-                $this->setDateLocalization($localization);
+
+        if(is_null($request->localization)){
+            if(isset($_COOKIE['localization'])){
+                $localization=$_COOKIE['localization'];
+                if(in_array($localization,$existingLocalizations)){
+                    App::setLocale($localization);
+                    $this->setDateLocalization($localization);
+                    return $next($request);
+                }
             }
+            App::setLocale('ru');
             return $next($request);
         }
-        App::setLocale('ru');
+
+        $localization=$request->localization;
+        if(in_array($localization,$existingLocalizations)){
+            App::setLocale($localization);
+            $this->setDateLocalization($localization);
+        }
         return $next($request);
     }
 

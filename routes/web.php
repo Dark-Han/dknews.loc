@@ -53,7 +53,7 @@ Route::get('/amplifer','AmpliferController@index');
 
 //Фронт
 Route::middleware([Localization::class])->group(function () {
-    Route::get('/last-newspaper','NewspapersController@showLastNewspaper');
+    Route::get('/last-newspaper/{id}','NewspapersController@showLastNewspaper');
 
     Route::get('/{localization?}', 'IndexController@index');
     Route::get('/{localization}/newspapers-archive', 'NewspapersController@index');

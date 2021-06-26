@@ -420,7 +420,7 @@
 									<span class="caret"></span></button>
 								<ul class="dropdown-menu">
 									<li><a href="/{{$locale}}/{{$readInIssueLink}}">@lang('list.Читайте в номере')</a></li>
-									<li><a onclick="window.open('/last-newspaper')"
+									<li><a onclick="window.open('/last-newspaper/25-772')"
 									       style="color: white;cursor: pointer;">@lang('list.Свежий выпуск ДК')</a></li>
 									<li><a href="/{{$locale}}/newspapers-archive">@lang('list.Архив газеты')</a></li>
 								</ul>

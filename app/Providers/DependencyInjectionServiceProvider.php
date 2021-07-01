@@ -3,7 +3,7 @@
 namespace App\Providers;
 
 use App\Repositories\IndexPageRepository;
-use App\Services\Api\ImageHandlers\NewsWebpImageHandler;
+use App\Services\Api\ImageHandlers\NewsCoverImageHandler;
 use App\Services\Api\MediaService;
 use App\Services\Api\NewspaperService;
 use App\Services\IndexService;
@@ -54,7 +54,8 @@ class DependencyInjectionServiceProvider extends ServiceProvider
     private function registerNewsService(){
         $this->app->singleton(NewsService::class, function ($app) {
             return new NewsService(
-                new NewsWebpImageHandler()
+                new NewsCoverImageHandler()
+                ,new SimpleImageHandlerService()
             );
         });
     }

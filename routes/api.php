@@ -25,7 +25,9 @@ Route::middleware('auth:api')->group(function () {
     Route::post('v1/logout', 'Api\V1\AuthController@logout');
     Route::apiResource('v1/categories', 'Api\V1\CategoryController');
 
-    Route::put('v1/news/image', 'Api\V1\NewsController@uploadImage');
+    Route::put('v1/news/cover', 'Api\V1\NewsController@uploadCover');
+    Route::put('v1/news/simple-image', 'Api\V1\NewsController@uploadSimpleImage');
+
     Route::delete('v1/news/image', 'Api\V1\NewsController@deleteImage');
     Route::apiResource('v1/news', 'Api\V1\NewsController');
 

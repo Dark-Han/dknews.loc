@@ -6,7 +6,7 @@ use App\Contracts\iImageHandler;
 use Illuminate\Support\Facades\Storage;
 use Intervention\Image\Facades\Image;
 
-class NewsWebpImageHandler implements iImageHandler
+class NewsCoverImageHandler implements iImageHandler
 {
     const SIZES = [
         'small' => [
@@ -29,11 +29,11 @@ class NewsWebpImageHandler implements iImageHandler
     {
         $allPathes = [];
         $hash = md5(uniqid() . time());
-        $todayDate=date('d-m-Y');
+        $todayDate=date('Y-m');
         $basePath = "$folder/$todayDate/$hash-";
         foreach (self::SIZES as $type => $size) {
             $webpImage = Image::make($image)
-                ->resize($size['width'], $size['height'])
+                ->fit($size['width'], $size['height'])
                 ->encode('webp', 80);
 
             $path = $basePath . $size['width'] . 'px.webp';

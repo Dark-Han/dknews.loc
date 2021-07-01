@@ -590,7 +590,7 @@
                 this.overlay = true;
                 let formData = new FormData();
                 formData.append('file', image);
-                axios.post('/api/v1/news/image?_method=PUT', formData, {
+                axios.post('/api/v1/news/cover?_method=PUT', formData, {
                     headers: {
                         'Content-Type': 'multipart/form-data'
                     }
@@ -632,19 +632,18 @@
                 this.overlay = true;
                 let formData = new FormData();
                 formData.append('file', image);
-                axios.post('/api/v1/news/image?_method=PUT', formData, {
+                axios.post('/api/v1/news/simple-image?_method=PUT', formData, {
                     headers: {
                         'Content-Type': 'multipart/form-data'
                     }
                 }).then((response) => {
-                    let allSizePath = response.data.allSizePath;
-                    let image=allSizePath.large;
-                    this.addToUploadedImages(allSizePath);
+                    let path = response.data.path;
+                    this.addToUploadedImages(path);
                     
                     this.editor.execCommand('mceInsertContent', false,
                         `<img
-                                src="` + image + `"
-                                data-mce-src="` + image + `"
+                                src="` + path + `"
+                                data-mce-src="` + path + `"
                         </img>`);
                     
                     this.editedItem.text = this.editor.getContent();
@@ -659,9 +658,13 @@
                     });
             },
             addToUploadedImages(allSizePath) {
-                for (let i in allSizePath) {
-                    let path = allSizePath[i];
-                    this.editedItem.uploadedImages.push({'path': path});
+                if(allSizePath instanceof Object){
+                    for (let i in allSizePath) {
+                        let path = allSizePath[i];
+                        this.editedItem.uploadedImages.push({'path': path});
+                    }
+                }else{
+                    this.editedItem.uploadedImages.push({'path': allSizePath});
                 }
             },
             setTinymceCustomButtons() {

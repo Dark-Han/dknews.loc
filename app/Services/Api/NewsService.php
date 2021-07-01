@@ -13,15 +13,17 @@ class NewsService
     /**
      * @var iImageHandler
      */
-    private $imageHandler;
+    private $coverImageHandler;
 
+    private $simpleImageHandler;
     /**
      * NewsService constructor.
      * @param iImageHandler $imageHandler
      */
-    public function __construct(iImageHandler $imageHandler)
+    public function __construct(iImageHandler $coverImageHandler,iImageHandler $simpleImageHandler)
     {
-        $this->imageHandler = $imageHandler;
+        $this->coverImageHandler = $coverImageHandler;
+        $this->simpleImageHandler=$simpleImageHandler;
     }
 
     /**
@@ -150,11 +152,15 @@ class NewsService
      * @param $image
      * @return string
      */
-    public function uploadImage($image): array
+    public function uploadCover($image): array
     {
-        return $this->imageHandler->put('news', $image);
+        return $this->coverImageHandler->put('news', $image);
     }
 
+
+    public function uploadSimpleImage($image):string {
+        return $this->simpleImageHandler->put('news',$image);
+    }
     /**
      * @param $images
      */
@@ -163,7 +169,7 @@ class NewsService
         if (!empty($images->uploadedImages)) {
             $images = $images->uploadedImages;
             foreach ($images as $image) {
-                $this->imageHandler->delete($image->path);
+                $this->coverImageHandler->delete($image->path);
             }
         }
     }

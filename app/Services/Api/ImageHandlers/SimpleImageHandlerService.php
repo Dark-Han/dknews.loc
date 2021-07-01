@@ -10,7 +10,8 @@ class SimpleImageHandlerService implements iImageHandler
 
     public function put($folder, $image): string
     {
-        $path = Storage::putFile($folder, $image);
+        $todayDate=date('Y-m');
+        $path = Storage::putFile("$folder/$todayDate", $image);
         return $path;
     }
 

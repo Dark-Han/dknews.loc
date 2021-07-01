@@ -126,6 +126,7 @@
 												
 												<v-file-input
 														v-if="editedIndex===-1"
+														id="newsCover"
 														accept="image/*"
 														ref="newsCover"
 														label="Обложка"
@@ -134,6 +135,7 @@
 												></v-file-input>
 												<v-file-input
 														v-else
+														id="newsCover"
 														accept="image/*"
 														ref="newsCover"
 														label="Обложка"
@@ -610,9 +612,11 @@
                         this.setCoverForEditor();
                     }
                     this.overlay = false;
+                    document.getElementById('newsCover').value=null;
                 })
                     .catch(function (error) {
                         console.log(error);
+                        document.getElementById('newsCover').value=null;
                     });
             },
             uploadSimpleImage(image) {
@@ -654,7 +658,6 @@
                     .catch(function (error) {
                         document.getElementById('simpleImage').value=null;
                         this.$refs.simpleImage.reset();
-                        console.log(error);
                     });
             },
             addToUploadedImages(allSizePath) {

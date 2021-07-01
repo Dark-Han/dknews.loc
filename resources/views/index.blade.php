@@ -20,7 +20,7 @@
 						<div class="col-sm-3">
 							<div class="news-lent-title">
 								<h6>
-									<a href="https://dknews.kz/topics.php?id_cat=all" style="color:#172f47"
+									<a href="/" style="color:#172f47"
 									   target="_blank">
 										@lang('list.Лента новостей')
 									</a>

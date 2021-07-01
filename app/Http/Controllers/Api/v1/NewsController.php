@@ -68,10 +68,16 @@ class NewsController extends Controller
      * @param NewsService $newsService
      * @return \Illuminate\Http\JsonResponse
      */
-    public function uploadImage(ImageUploadRequest $request, NewsService $newsService)
+    public function uploadCover(ImageUploadRequest $request, NewsService $newsService)
     {
-        $allSizePath=$newsService->uploadImage($request->file);
+        $allSizePath=$newsService->uploadCover($request->file);
         return response()->json(['allSizePath'=>$allSizePath]);
+    }
+
+
+    public function uploadSimpleImage(ImageUploadRequest $request, NewsService $newsService){
+        $path=$newsService->uploadSimpleImage($request->file);
+        return response()->json(['path'=>asset("storage/$path")]);
     }
 
     /**

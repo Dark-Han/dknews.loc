@@ -11,7 +11,7 @@
 			    @if(!$silkAndRoadNews->news->isEmpty())
 				<div class="thematic-news-lg">
 					<a href="{{ "/$locale/$silkAndRoadNews->slug/".$silkAndRoadNews->news[0]->slug }}">
-						<img src="{{showCover($silkAndRoadNews->news[0]->cover1)}}" class="img-fluid" alt="">
+						<img src="{{showCover($silkAndRoadNews->news[0]->cover2)}}" class="img-fluid" alt="">
 						<div class="date">
 							<p>{{formatDate($silkAndRoadNews->news[0]->date_st)}}<span><img src="{{asset('images/view-icon.png')}}" alt="">{{$silkAndRoadNews->news[0]->seen}}</span></p>
 						</div>
@@ -25,7 +25,7 @@
 				<div class="thematic-news-sm">
 					<a href="{{"/$locale/$silkAndRoadNews->slug/$news->slug"}}">
 						<div class="thematic-news-sm-img">
-							<img src="{{showCover($news->cover1)}}" style="width: 125px;height: 84px;">
+							<img src="{{showCover($news->cover2)}}" style="width: 125px;height: 84px;">
 						</div>
 						<div class="text-block">
 							<div class="date">

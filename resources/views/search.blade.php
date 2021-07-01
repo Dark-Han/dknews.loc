@@ -42,7 +42,7 @@
 								<div class="inner-lang-news">
 									<a href='{{"/$locale/$news->categorySlug/$news->slug"}}'>
 										<div class="category-img">
-											<img src='{{showCover($news->cover1)}}' class="img-fluid" alt="">
+											<img src='{{showCover($news->cover2)}}' class="img-fluid" alt="">
 										</div>
 										<div class="date">
 											<p>{{formatDate($news->date_st)}}<span><img src="{{asset('images/view-icon.png')}}"
@@ -61,7 +61,7 @@
 						<div class="inner-lang-news">
 							<a href="{{"/$locale/".$news->categorySlug."/".$news->slug}}">
 							<div class="category-img">
-								<img src='{{showCover($news->cover1)}}' class="img-fluid" alt="">
+								<img src='{{showCover($news->cover2)}}' class="img-fluid" alt="">
 							</div>
 							<div class="date">
 								<p>{{formatDate($news->date_st)}}<span><img src="{{asset('images/view-icon.png')}}"

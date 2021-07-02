@@ -27,6 +27,8 @@ class LayoutComposer
         $categories=$this->layoutRepository->getCategories();
         $readInIssueLink=$this->layoutRepository->getReadInIssueCategory()->slug;
         $parsedData=cache('indicesAndCurrencyAndWeatherParsedData');
+        $lastNewspaperLink=$this->layoutRepository->getLastNewspaperLink();
+
 
         $view->with('locale',App::getLocale());
         $view->with('languages', $languages);
@@ -34,5 +36,6 @@ class LayoutComposer
         $view->with('headerCategories', $categories);
         $view->with('parsedData', $parsedData);
         $view->with('readInIssueLink',$readInIssueLink);
+        $view->with('lastNewspaperLink',$lastNewspaperLink);
     }
 }

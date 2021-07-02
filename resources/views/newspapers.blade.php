@@ -22,7 +22,7 @@
 						@foreach($newspapers as $newspaper)
 						<div class="col-sm-2">
 							<div class="archive-item">
-								<a href="" onclick="window.open('{{showCover($newspaper->newspaper)}}','ddd');">
+								<a href="/{{$locale}}/newspapers-archive/{{$newspaper->for_all_time_serial_number}}/{{$newspaper->for_year_serial_number}}">
 									<img src="{{showCover($newspaper->cover)}}" class="img-fluid" alt="">
 									<p>
 										<span style="font-weight: bold;">{{$newspaper->name}}</span>

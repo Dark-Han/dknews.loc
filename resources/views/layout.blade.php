@@ -183,38 +183,6 @@
 
 <script type="text/javascript" src="https://vk.com/js/api/share.js?93" charset="windows-1251"></script>
 
-<!--LiveInternet counter-->
-<script type="text/javascript">
-	new Image().src = "//counter.yadro.ru/hit?r" +
-		escape(document.referrer) + ((typeof(screen) == "undefined") ? "" :
-			";s" + screen.width + "*" + screen.height + "*" + (screen.colorDepth ?
-				screen.colorDepth : screen.pixelDepth)) + ";u" + escape(document.URL) +
-		";h" + escape(document.title.substring(0, 150)) +
-		";" + Math.random();
-</script>
-<!--/LiveInternet-->
-
-<script type="text/javascript">
-	<!--
-	var _zero_kz_ = _zero_kz_ || [];
-	_zero_kz_.push(["id", 52144]);
-	// Цвет кнопки
-	_zero_kz_.push(["type", 1]);
-	// Проверять url каждые 200 мс, при изменении перегружать код счётчика
-	// _zero_kz_.push(["url_watcher", 200]);
-
-	(function() {
-		var a = document.getElementsByTagName("script")[0],
-			s = document.createElement("script");
-		s.type = "text/javascript";
-		s.async = true;
-		s.src = (document.location.protocol == "https:" ? "https:" : "http:") +
-			"//c.zero.kz/z.js";
-		a.parentNode.insertBefore(s, a);
-	})(); //
-	-->
-</script>
-<!-- End ZERO.kz -->
 </head>
 <body>
 <div class="content">
@@ -420,7 +388,8 @@
 									<span class="caret"></span></button>
 								<ul class="dropdown-menu">
 									<li><a href="/{{$locale}}/{{$readInIssueLink}}">@lang('list.Читайте в номере')</a></li>
-									<li><a onclick="window.open('/last-newspaper/25-772')"
+									<li><a  target='_blank'
+									        href="/{{$locale}}/{{$lastNewspaperLink}}"
 									       style="color: white;cursor: pointer;">@lang('list.Свежий выпуск ДК')</a></li>
 									<li><a href="/{{$locale}}/newspapers-archive">@lang('list.Архив газеты')</a></li>
 								</ul>
@@ -658,6 +627,7 @@
 
 <script>
     Cookies.set('localization', "{{$locale}}", {expires: 100});
+    console.log('locale');
     function changeLngTo(lng){
         Cookies.set('localization', lng, {expires: 100});
         window.location.href = '/'+lng;

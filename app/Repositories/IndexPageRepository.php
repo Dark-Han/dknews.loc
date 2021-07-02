@@ -86,7 +86,7 @@ class IndexPageRepository
             $categorySlug = CategoryColumnGenerater::getSlugColumn();
             $news = DB::table('news')
                 ->join('categories', 'news.category_id', '=', 'categories.id')
-                ->select('news.cover1', 'news.title', 'news.seen', 'news.slug', 'news.date_st', "categories.$categorySlug as categorySlug")
+                ->select('news.cover2', 'news.title', 'news.seen', 'news.slug', 'news.date_st', "categories.$categorySlug as categorySlug")
                 ->where('news.language_id', App::getLocale())
                 ->orderBy('date_st', 'DESC')
                 ->where('date_st', '<=', now())
@@ -206,7 +206,7 @@ class IndexPageRepository
                                 , 'title'
                                 , 'date_st'
                                 , 'seen'
-                                , 'cover1'
+                                , 'cover2'
                                 , 'slug'
                                 , 'category_id'
                             )

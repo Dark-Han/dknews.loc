@@ -6,6 +6,7 @@ use App\Models\BannerWeb;
 use App\Models\Category;
 use App\Models\Language;
 use App\Models\Link;
+use App\Models\Newspaper;
 use App\Services\CategoryColumnGenerater;
 use App\Services\CategoryService;
 use Illuminate\Support\Facades\App;
@@ -65,6 +66,12 @@ class LayoutRepository
             return $category;
         });
         return $category;
+    }
+
+    public  function  getLastNewspaperLink():string {
+        $newspaper=Newspaper::orderBy('id','DESC')->first();
+        $link="newspapers-archive/".$newspaper->for_all_time_serial_number."/".$newspaper->for_year_serial_number;
+        return $link;
     }
 }
 

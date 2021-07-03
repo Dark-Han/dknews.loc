@@ -59,6 +59,7 @@ Route::middleware([Localization::class])->group(function () {
     Route::get('/{localization}/newspapers-archive', 'NewspapersController@index');
     Route::get('/{localization}/newspapers-archive/{forAllTimeSerialNumber}/{forYearSerialNumber}', 'NewspapersController@showSelectedNewspaper');
     Route::get('/{localization}/journals/{type}','JournalsController@index');
+    Route::get('/{localization}/journals/{type}/{forAllTimeSerialNumber}/{forYearSerialNumber}','JournalsController@showSelectedJournal');
     Route::get('/{localization}/{categorySlug}','CategoryController@index');
     Route::get('/{localization}/{categorySlug}/{newsSlug}', 'NewsController@index');
 });

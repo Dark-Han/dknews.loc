@@ -160,7 +160,7 @@ class IndexPageRepository
     public function getSilkAndRoadJournal()
     {
         $journal = cache()->remember("silkAndRoadLastJournal-" . App::getLocale(), now()->addMinutes(60), function () {
-            $journal = Journal::where('journal_type_id', 1)
+            $journal = Journal::where('journal_type_id', 2)
                 ->orderBy('id', 'DESC')
                 ->first();
             return $journal;
@@ -176,7 +176,7 @@ class IndexPageRepository
     public function getBeltAndRoadJournal()
     {
         $journal = cache()->remember("beltAndRoadLastJournal-" . App::getLocale(), now()->addMinutes(60), function () {
-            $journal = Journal::where('journal_type_id', 2)
+            $journal = Journal::where('journal_type_id', 1)
                 ->orderBy('id', 'DESC')
                 ->first();
             return $journal;

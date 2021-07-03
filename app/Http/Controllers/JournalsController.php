@@ -29,4 +29,28 @@ class JournalsController extends Controller
             )
         );
     }
+
+    public function showSelectedJournal(Request $request)
+    {
+        if ($request->type === 'silk-and-road') {
+            $type = 2;
+        } else if ($request->type === 'belt-and-road') {
+            $type = 1;
+        } else {
+            abort(404);
+        }
+
+        $journal = Journal::where('journal_type_id', $type)
+            ->where('for_year_serial_number', $request->forYearSerialNumber)
+            ->where('for_all_time_serial_number', $request->forAllTimeSerialNumber)
+            ->firstOrFail();
+
+        return response()->file(
+            storage_path("app/public/$journal->journal")
+            , [
+                'Content-Type' => 'application/pdf',
+                'Content-Disposition' => 'filename="' . $journal->name . '.pdf"'
+            ]
+        );
+    }
 }

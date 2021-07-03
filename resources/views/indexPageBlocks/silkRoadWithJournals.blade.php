@@ -46,7 +46,7 @@
 					<div class="thematic-card">
 						<div class="thematic-news-sm-img">
 							<img src="{{showCover($silkAndRoadJournal->cover)}}" style="width: 125px;">
-							<a href="/storage/{{$silkAndRoadJournal->journal}}" target="_blank">@lang('list.СКАЧАТЬ PDF')</a>
+							<a href="/{{$locale}}/journals/silk-and-road/{{$silkAndRoadJournal->for_all_time_serial_number}}/{{$silkAndRoadJournal->for_year_serial_number}}" target="_blank">@lang('list.СКАЧАТЬ PDF')</a>
 						</div>
 
 						<div class="link-right-thematic">
@@ -67,7 +67,7 @@
 					<div class="thematic-card">
 						<div class="thematic-news-sm-img">
 							<img src="{{showCover($beltAndRoadJournal->cover)}}" style="width: 125px;">
-                            <a href="/storage/{{$beltAndRoadJournal->journal}}" target="_blank">@lang('list.СКАЧАТЬ PDF')</a>
+                            <a href="/{{$locale}}/journals/belt-and-road/{{$beltAndRoadJournal->for_all_time_serial_number}}/{{$beltAndRoadJournal->for_year_serial_number}}" target="_blank">@lang('list.СКАЧАТЬ PDF')</a>
 						</div>
 
 						<div class="link-right-thematic">

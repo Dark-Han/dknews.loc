@@ -22,7 +22,15 @@
 						@foreach($journals as $journal)
 						<div class="col-sm-2">
 							<div class="archive-item">
-								<a href="{{asset('storage/'.$journal->journal)}}" target='_blank'>
+							    @php
+							        if($journal->journal_type_id===1){
+                                        $type='belt-and-road';
+							        }else{
+                                        $type='silk-and-road';
+							        }
+							    @endphp
+								<a href="/{{$locale}}/journals/{{$type}}/{{$journal->for_all_time_serial_number}}/{{$journal->for_year_serial_number}}"
+								 target='_blank'>
 									<img src="/storage/{{$journal->cover}}" class="img-fluid" alt="">
 									<p>
 										<span style="font-weight: bold;">{{$journal->name}}</span>

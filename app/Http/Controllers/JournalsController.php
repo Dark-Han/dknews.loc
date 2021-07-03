@@ -11,14 +11,14 @@ class JournalsController extends Controller
     {
         if ($request->type == 'silk-and-road') {
             $journalTitle = 'Шёлковый путь';
-            $journals = Journal::where('journal_type_id', 1)
+            $journals = Journal::where('journal_type_id', 2)
                 ->orderBy('id', 'DESC')
                 ->paginate(18);
         }
 
         if ($request->type == 'belt-and-road') {
             $journalTitle = 'Пояс и путь';
-            $journals = Journal::where('journal_type_id', 2)
+            $journals = Journal::where('journal_type_id', 1)
                 ->orderBy('id', 'DESC')
                 ->paginate(18);
         }

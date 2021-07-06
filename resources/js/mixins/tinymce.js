@@ -14,7 +14,7 @@ export default {
                 "insertdatetime media table paste code help wordcount"
             ],
             toolbar:
-                `
+                `pastetext |
                 simpleImageButton | previewButton |
                 media|undo redo |code| fontsizeselect | blockquote | bold italic strikethrough | 
                 alignleft aligncenter alignright alignjustify | 

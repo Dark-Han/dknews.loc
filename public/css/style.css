@@ -282,7 +282,7 @@ a {
 }
 
 .big-img-news img {
-max-height: 340px;
+  max-height: 340px;
 }
 
 .big-news-caption {
@@ -728,7 +728,7 @@ thematic-news-sm-img img {
   pointer-events: none;
   padding-top: 95px;
   transition: width 475ms ease-out, transform 450ms ease,
-    border-radius 0.8s 0.1s ease;
+  border-radius 0.8s 0.1s ease;
   border-bottom-right-radius: 100vw;
   background-color: #172f47;
   background-color: rgba(23, 47, 71, 0.8);
@@ -1151,6 +1151,12 @@ content.mob-view {
   font: 17px "RCR", sans-serif;
   margin-bottom: 20px;
 }
+
+.inner-text div{
+  color: #000000;
+  font: 17px "RCR", sans-serif
+}
+
 .inner-text p img {
   width: 100% !important;
   height: auto !important;

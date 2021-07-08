@@ -18,7 +18,7 @@
 	<meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
 	<link rel="stylesheet" href="{{asset('css/bootstrap.css')}}">
 	<link rel="stylesheet" href="{{asset('css/animate.css')}}">
-	<link rel="stylesheet" href="{{asset('css/style.css?v=16')}}">
+	<link rel="stylesheet" href="{{asset('css/style.css?v=17')}}">
 	<link rel="stylesheet" href="{{asset('css/main.css?v=17')}}">
 	<link rel="stylesheet" href="{{asset('css/smoothbox.css')}}">
 	<link rel="stylesheet" href="{{asset('css/hc-offcanvas-nav.css')}}">

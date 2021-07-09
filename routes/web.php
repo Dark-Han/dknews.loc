@@ -21,6 +21,8 @@ Route::get('/banner/click', 'BannerController@click');
 
 Route::get('/china_dayli/parse','ChinaDayliController@parse');
 Route::get('/china_dayli/get_parsed_news','ChinaDayliController@getParsedNews');
+Route::get('/china-daily/rss-news','ChinaDayliController@getRss');
+
 //парсеры
 Route::get('/parse','ParserController@parse');
 

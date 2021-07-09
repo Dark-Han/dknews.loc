@@ -2,7 +2,9 @@
 
 namespace App\Http\Controllers;
 
+use App\Repositories\ChinaDayliRssRepository;
 use App\Services\ChinaDayliParser;
+use App\Services\ChinaDayliRssGenerator;
 
 class ChinaDayliController extends Controller
 {
@@ -21,5 +23,13 @@ class ChinaDayliController extends Controller
         }
 
         return response()->json(['view' => $view]);
+    }
+
+    public function getRss(ChinaDayliRssRepository $chinaDayliRssRepository){
+        $news=$chinaDayliRssRepository->getNews();
+        $rssGenerator=new ChinaDayliRssGenerator($news);
+        $rss=$rssGenerator->getRss();
+
+        return response($rss)->header('Content-Type', 'text/xml');
     }
 }

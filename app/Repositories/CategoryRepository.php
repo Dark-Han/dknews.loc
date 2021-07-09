@@ -214,7 +214,7 @@ class CategoryRepository
                 [
                     'news' => function ($query) {
                         return $query
-                            ->select('id', 'title', 'cover1', 'date_st', 'seen', 'category_id', 'slug')
+                            ->select('id', 'title', 'cover2', 'date_st', 'seen', 'category_id', 'slug')
                             ->where('language_id', App::getLocale())
                             ->orderBy('seen', 'DESC')
                             ->limit(1);

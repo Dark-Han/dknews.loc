@@ -41,7 +41,7 @@ class NewsService
             ->orderBy('id', 'DESC');
         if (!empty($searched)) {
             $news = $news->where('title', 'like', "%$searched%")->paginate(100);
-            return $this->highlightSearchedText($news, $searched);
+            return $news;
         }
         return $news->paginate(100);
     }

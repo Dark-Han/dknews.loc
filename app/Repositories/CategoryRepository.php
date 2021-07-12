@@ -4,6 +4,7 @@ namespace App\Repositories;
 
 use App\Models\Category;
 use App\Services\CategoryColumnGenerater;
+use Carbon\Carbon;
 use Illuminate\Support\Facades\App;
 use Illuminate\Support\Facades\DB;
 use App\Models\News;
@@ -148,18 +149,20 @@ class CategoryRepository
      */
     public function getTopNewsBySlug($slug)
     {
-        $news = cache()->remember("topNewsOfCategory-$slug", now()->addMinutes(90), function () use ($slug) {
-            if ($slug !== 'all') {
+//        $news = cache()->remember("topNewsOfCategory-$slug", now()->addMinutes(90), function () use ($slug) {
+//            if ($slug !== 'all') {
                 $news = $this->getGenerateMainQueryBySlug($slug)
                     ->orderBy('seen', 'DESC')
+                    ->where('news.date_st','>=',Carbon::now()->subMonth())
                     ->limit(10)
                     ->get();
-            } else {
-                $news = $this->getTopNewsFromAllCategories();
-            }
-            return $news;
-        });
-        return $news;
+                dd($news);
+//            } else {
+//                $news = $this->getTopNewsFromAllCategories();
+//            }
+//            return $news;
+//        });
+//        return $news;
     }
 
     /**
@@ -169,6 +172,7 @@ class CategoryRepository
     {
         $news = $this->getGeneratedMainQuery()
             ->orderBy('seen', 'DESC')
+            ->where('date_st','>=',Carbon::now()->subMonth())
             ->limit(10)
             ->get();
         return $news;

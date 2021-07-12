@@ -4,6 +4,7 @@ namespace App\Repositories;
 
 use App\Models\News;
 use App\Services\CategoryColumnGenerater;
+use Carbon\Carbon;
 use Illuminate\Support\Facades\App;
 use Illuminate\Support\Facades\DB;
 
@@ -75,6 +76,7 @@ class NewsPageRepository
                 ->orderBy('seen', 'DESC')
                 ->limit(10)
                 ->where('category_id', $categoryId)
+                ->where('news.date_st','>=',Carbon::now()->subMonth())
                 ->get();
             return $news;
         });
@@ -90,7 +92,7 @@ class NewsPageRepository
         $mainQuery = DB::table('news')
             ->join('categories', 'news.category_id', '=', 'categories.id')
             ->select(
-                'news.cover1'
+                'news.cover2'
                 , 'news.title'
                 , 'news.seen'
                 , 'news.slug'

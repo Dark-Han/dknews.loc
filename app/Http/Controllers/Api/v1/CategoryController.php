@@ -22,7 +22,7 @@ class CategoryController extends Controller
      */
     public function index()
     {
-        $categories = Category::orderBy('id', 'desc')->get();
+        $categories = Category::orderBy('serial_number_web', 'ASC')->get();
         return CategoryResource::collection($categories);
     }
 

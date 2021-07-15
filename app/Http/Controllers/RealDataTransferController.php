@@ -1,5 +1,4 @@
-
-
+<?php
 namespace App\Http\Controllers;
 
 use App\Models\BannerDisposition;
@@ -23,7 +22,7 @@ class RealDataTransferController extends Controller
 
     public function transfer()
     {
-        // $this->transferNews();
+//        $this->transferNews();
 //        $this->transferCategories();
 //        $this->transferDispositions();
 //        $this->transferJournals();
@@ -32,7 +31,7 @@ class RealDataTransferController extends Controller
 //        $this->transferBannerDispositions();
         //    $this->transferLinkTypes();
         //    $this->transferLinks();
-<!--        $this->transferNewsPapers();-->
+       // $this->transferNewsPapers();
     }
 
     private function transferNews()
@@ -40,8 +39,8 @@ class RealDataTransferController extends Controller
         $oldNews = DB::connection('old_db')
             ->table('news')
             ->orderBy('id', 'DESC')
-            ->offset(9993)
-            ->limit(1000)
+//            ->offset(20000)
+            ->limit(10000)
             ->get();
         //Переносим старые новости в новую базу
         // DB::beginTransaction();
@@ -227,3 +226,5 @@ class RealDataTransferController extends Controller
     }
 
 }
+
+?>

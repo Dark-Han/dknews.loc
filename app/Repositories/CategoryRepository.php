@@ -65,7 +65,7 @@ class CategoryRepository
     {
         $news = $this->getGeneratedMainQueryWithDateStTillNow()
             ->orderBy('date_st', 'DESC')
-            ->paginate(100);
+            ->paginate(102);
         return $news;
     }
 
@@ -82,6 +82,7 @@ class CategoryRepository
                 function () use ($slug, $perPage, $page) {
                     $news = $this->getGeneratedMainQueryBySlugWithDateStTillNow($slug)
                         ->orderBy('date_st', 'DESC')
+                        ->offset(102)
                         ->paginate($perPage);
                     return $news;
                 });
@@ -149,20 +150,19 @@ class CategoryRepository
      */
     public function getTopNewsBySlug($slug)
     {
-//        $news = cache()->remember("topNewsOfCategory-$slug", now()->addMinutes(90), function () use ($slug) {
-//            if ($slug !== 'all') {
+        $news = cache()->remember("topNewsOfCategory-$slug", now()->addMinutes(90), function () use ($slug) {
+            if ($slug !== 'all') {
                 $news = $this->getGenerateMainQueryBySlug($slug)
                     ->orderBy('seen', 'DESC')
                     ->where('news.date_st','>=',Carbon::now()->subMonth())
                     ->limit(10)
                     ->get();
-                dd($news);
-//            } else {
-//                $news = $this->getTopNewsFromAllCategories();
-//            }
-//            return $news;
-//        });
-//        return $news;
+            } else {
+                $news = $this->getTopNewsFromAllCategories();
+            }
+            return $news;
+        });
+        return $news;
     }
 
     /**

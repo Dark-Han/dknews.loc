@@ -3663,6 +3663,9 @@ __webpack_require__.r(__webpack_exports__);
 //
 //
 //
+//
+//
+//
 /* harmony default export */ __webpack_exports__["default"] = ({
   mounted: function mounted() {},
   data: function data() {
@@ -4451,6 +4454,8 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony import */ var _tinymce_tinymce_vue__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! @tinymce/tinymce-vue */ "./node_modules/@tinymce/tinymce-vue/lib/es2015/main/ts/index.js");
 /* harmony import */ var _mixins_tinymce_js__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ../../mixins/tinymce.js */ "./resources/js/mixins/tinymce.js");
 /* harmony import */ var _formInputs_TimestampComponent__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! ../formInputs/TimestampComponent */ "./resources/js/components/formInputs/TimestampComponent.vue");
+/* harmony import */ var _services_fileService__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! ../../services/fileService */ "./resources/js/services/fileService.js");
+/* harmony import */ var _services_languageFromCategory__WEBPACK_IMPORTED_MODULE_5__ = __webpack_require__(/*! ../../services/languageFromCategory */ "./resources/js/services/languageFromCategory.js");
 //
 //
 //
@@ -4722,6 +4727,21 @@ __webpack_require__.r(__webpack_exports__);
 //
 //
 //
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+
+
 
 
 
@@ -4744,6 +4764,7 @@ __webpack_require__.r(__webpack_exports__);
       dispositions: [],
       limits: [],
       languages: [],
+      previewId: 0,
       headers: [{
         text: "Действия",
         value: "actions",
@@ -4795,7 +4816,7 @@ __webpack_require__.r(__webpack_exports__);
       editedItem: {
         title: '',
         category_id: '',
-        language_id: 1,
+        language_id: 'ru',
         text: '',
         disposition_id: 1,
         timestampSt: null,
@@ -4804,14 +4825,14 @@ __webpack_require__.r(__webpack_exports__);
         must_seen: 0,
         limit_id: 1,
         limit: 0,
-        forever: false,
+        forever: true,
         cover: null,
         uploadedImages: []
       },
       defaultItem: {
         title: '',
         category_id: '',
-        language_id: 1,
+        language_id: 'ru',
         text: '',
         disposition_id: 1,
         timestampSt: null,
@@ -4820,7 +4841,7 @@ __webpack_require__.r(__webpack_exports__);
         must_seen: 0,
         limit_id: 1,
         limit: 0,
-        forever: false,
+        forever: true,
         cover: null,
         uploadedImages: []
       }
@@ -4832,7 +4853,7 @@ __webpack_require__.r(__webpack_exports__);
     this.getDispositions();
     this.getLimits();
     this.getLanguages();
-    this.setTinymceImageUploaderConfig();
+    this.setTinymceCustomButtons();
   },
   mounted: function mounted() {
     this.activateEditor();
@@ -4866,10 +4887,15 @@ __webpack_require__.r(__webpack_exports__);
         this.showLimit = true;
       }
     },
+    'editedItem.category_id': function editedItemCategory_id(val) {
+      var lng = Object(_services_languageFromCategory__WEBPACK_IMPORTED_MODULE_5__["getLngFromCategoryId"])(val);
+      this.editedItem.language_id = lng;
+    },
     dialog: function dialog(val) {
       if (!val) {
         this.$refs.newsCover.reset();
         this.overlay = false;
+        this.previewId = 0;
       }
     }
   },
@@ -4960,6 +4986,9 @@ __webpack_require__.r(__webpack_exports__);
 
           _this6.close();
         })["catch"](function (error) {
+          _this6.showSnack("error", "Ошибка сервера,обратитесь администратору!");
+
+          _this6.overlay = false;
           console.log(error);
         });
       }
@@ -4987,7 +5016,9 @@ __webpack_require__.r(__webpack_exports__);
 
           _this7.close();
         })["catch"](function (error) {
-          _this7.showSnack("error", "Ошибка при изменении данных!");
+          _this7.showSnack("error", "Ошибка сервера,обратитесь администратору!");
+
+          _this7.overlay = false;
         });
       }
     },
@@ -5047,10 +5078,21 @@ __webpack_require__.r(__webpack_exports__);
         return;
       }
 
+      if (Object(_services_fileService__WEBPACK_IMPORTED_MODULE_4__["isFileSizeMoreThanLimit"])(image)) {
+        var fileSize = Object(_services_fileService__WEBPACK_IMPORTED_MODULE_4__["getFileSizeInKilobyte"])(image);
+        this.showSnack('error', 'Превышен лимит размера загружаемого файла, размер файла: ' + fileSize + ' КБ', 4000);
+
+        if (this.editedItem.cover === null) {
+          this.$refs.newsCover.reset();
+        }
+
+        return;
+      }
+
       this.overlay = true;
       var formData = new FormData();
       formData.append('file', image);
-      axios.post('/api/v1/news/image?_method=PUT', formData, {
+      axios.post('/api/v1/news/cover?_method=PUT', formData, {
         headers: {
           'Content-Type': 'multipart/form-data'
         }
@@ -5072,39 +5114,89 @@ __webpack_require__.r(__webpack_exports__);
           }
 
         _this9.overlay = false;
+        document.getElementById('newsCover').value = null;
       })["catch"](function (error) {
         console.log(error);
+        document.getElementById('newsCover').value = null;
       });
     },
-    addToUploadedImages: function addToUploadedImages(allSizePath) {
-      for (var i in allSizePath) {
-        var path = allSizePath[i];
-        this.editedItem.uploadedImages.push({
-          'path': path
-        });
-      }
-    },
-    setTinymceImageUploaderConfig: function setTinymceImageUploaderConfig() {
-      this.tinymceInit.images_upload_handler = this.imageUploadhandler;
-    },
-    imageUploadhandler: function imageUploadhandler(blobInfo, success, failure, progress) {
+    uploadSimpleImage: function uploadSimpleImage(image) {
       var _this10 = this;
 
+      //Если был нажат крестик в форме загрузки картинки
+      if (image === undefined) {
+        return;
+      }
+
+      if (Object(_services_fileService__WEBPACK_IMPORTED_MODULE_4__["isFileSizeMoreThanLimit"])(image)) {
+        var fileSize = Object(_services_fileService__WEBPACK_IMPORTED_MODULE_4__["getFileSizeInKilobyte"])(image);
+        this.showSnack('error', 'Превышен лимит размера загружаемого файла, размер файла: ' + fileSize + ' КБ', 4000);
+        return;
+      }
+
+      this.overlay = true;
       var formData = new FormData();
-      formData.append('file', blobInfo.blob(), blobInfo.filename());
-      axios.post('/api/v1/news/image?_method=PUT', formData, {
+      formData.append('file', image);
+      axios.post('/api/v1/news/simple-image?_method=PUT', formData, {
         headers: {
           'Content-Type': 'multipart/form-data'
         }
       }).then(function (response) {
-        var allSizePath = response.data.allSizePath;
+        var path = response.data.path;
 
-        _this10.addToUploadedImages(allSizePath);
+        _this10.addToUploadedImages(path);
 
-        success('/storage/' + allSizePath.large);
+        _this10.editor.execCommand('mceInsertContent', false, "<img\n                                src=\"" + path + "\"\n                                data-mce-src=\"" + path + "\"\n                        </img>");
+
+        _this10.editedItem.text = _this10.editor.getContent();
+        _this10.overlay = false;
+        document.getElementById('simpleImage').value = null;
+
+        _this10.$refs.simpleImage.reset();
       })["catch"](function (error) {
-        console.log(error);
+        document.getElementById('simpleImage').value = null;
+        this.$refs.simpleImage.reset();
       });
+    },
+    addToUploadedImages: function addToUploadedImages(allSizePath) {
+      if (allSizePath instanceof Object) {
+        for (var i in allSizePath) {
+          var path = allSizePath[i];
+          this.editedItem.uploadedImages.push({
+            'path': path
+          });
+        }
+      } else {
+        this.editedItem.uploadedImages.push({
+          'path': allSizePath
+        });
+      }
+    },
+    setTinymceCustomButtons: function setTinymceCustomButtons() {
+      var _this11 = this;
+
+      this.tinymceInit.setup = function (editor) {
+        editor.ui.registry.addButton('simpleImageButton', {
+          text: 'Загрузить картинку',
+          onAction: function onAction() {
+            _this11.$refs.simpleImage.$refs.input.click();
+          }
+        });
+        editor.ui.registry.addButton('previewButton', {
+          text: 'Предпросмотр',
+          onAction: function onAction() {
+            axios.post('/preview/store', {
+              id: _this11.previewId,
+              text: _this11.editedItem.text,
+              title: _this11.editedItem.title,
+              timestampSt: _this11.editedItem.timestampSt
+            }).then(function (response) {
+              _this11.previewId = response.data.id;
+              window.open('/preview/' + _this11.previewId);
+            })["catch"](function (error) {});
+          }
+        });
+      };
     },
     closeDialog: function closeDialog() {
       if (this.editedItem.uploadedImages.length !== 0) {
@@ -5123,12 +5215,12 @@ __webpack_require__.r(__webpack_exports__);
       });
     },
     setCoverForEditor: function setCoverForEditor() {
-      var newCoverPath = '/storage/' + this.editedItem.cover.large;
-      this.editor.execCommand('mceInsertContent', false, "</br>" + "<img\n                                src=\"" + newCoverPath + "\"\n                                data-mce-src=\"" + newCoverPath + "\"\n                                id=\"cover\"\n                                height=\"250px\"\n                                width=\"350px\">\n                        </img>");
+      var newCoverPath = this.editedItem.cover.large;
+      this.editor.execCommand('mceInsertContent', false, "</br>" + "<img\n                                src=\"" + newCoverPath + "\"\n                                data-mce-src=\"" + newCoverPath + "\"\n                                id=\"cover\"\n                        </img>");
       this.editedItem.text = this.editor.getContent();
     },
     updateCoverForEditor: function updateCoverForEditor() {
-      var updatedCoverPath = '/storage/' + this.editedItem.cover.large;
+      var updatedCoverPath = this.editedItem.cover.large;
       this.editor.dom.setAttrib(this.editor.dom.select('#cover'), {
         'src': updatedCoverPath
       });
@@ -5619,6 +5711,405 @@ __webpack_require__.r(__webpack_exports__);
 
 /***/ }),
 
+/***/ "./node_modules/babel-loader/lib/index.js?!./node_modules/vue-loader/lib/index.js?!./resources/js/components/admin/SiteInfoComponent.vue?vue&type=script&lang=js&":
+/*!**********************************************************************************************************************************************************************************!*\
+  !*** ./node_modules/babel-loader/lib??ref--4-0!./node_modules/vue-loader/lib??vue-loader-options!./resources/js/components/admin/SiteInfoComponent.vue?vue&type=script&lang=js& ***!
+  \**********************************************************************************************************************************************************************************/
+/*! exports provided: default */
+/***/ (function(module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony import */ var _mixins_main_js__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ../../mixins/main.js */ "./resources/js/mixins/main.js");
+/* harmony import */ var _tinymce_tinymce_vue__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! @tinymce/tinymce-vue */ "./node_modules/@tinymce/tinymce-vue/lib/es2015/main/ts/index.js");
+/* harmony import */ var _mixins_tinymce_js__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ../../mixins/tinymce.js */ "./resources/js/mixins/tinymce.js");
+/* harmony import */ var _services_fileService__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! ../../services/fileService */ "./resources/js/services/fileService.js");
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+
+
+
+
+/* harmony default export */ __webpack_exports__["default"] = ({
+  mixins: [_mixins_main_js__WEBPACK_IMPORTED_MODULE_0__["default"], _mixins_tinymce_js__WEBPACK_IMPORTED_MODULE_2__["default"]],
+  components: {
+    'editor-component': _tinymce_tinymce_vue__WEBPACK_IMPORTED_MODULE_1__["default"]
+  },
+  data: function data() {
+    return {
+      editor: null,
+      overlay: false,
+      editorActivated: false,
+      types: [],
+      headers: [{
+        text: "Действия",
+        value: "actions",
+        sortable: false,
+        width: 20
+      }, {
+        text: "Раздел сайта",
+        value: "site_info_type.name",
+        sortable: false
+      }],
+      editedItem: {
+        text: '',
+        site_info_type_id: '',
+        uploadedImages: []
+      },
+      defaultItem: {
+        text: '',
+        site_info_type_id: '',
+        uploadedImages: []
+      }
+    };
+  },
+  created: function created() {
+    this.index();
+    this.loadTypes();
+    this.setSimpleImageUploadInput();
+  },
+  mounted: function mounted() {
+    this.activateEditor();
+  },
+  watch: {
+    dialog: function dialog(val) {
+      if (!val) {
+        this.overlay = false;
+      }
+    }
+  },
+  methods: {
+    index: function index() {
+      this.getData();
+    },
+    getData: function getData() {
+      var _this = this;
+
+      this.showOverlay();
+      axios.get('/api/v1/site-info').then(function (response) {
+        _this.data = response.data.siteInfo;
+
+        _this.showTable();
+      })["catch"](function (error) {});
+    },
+    loadTypes: function loadTypes() {
+      var _this2 = this;
+
+      axios.get('/api/v1/site-info/types').then(function (response) {
+        _this2.types = response.data.types;
+
+        _this2.showTable();
+      })["catch"](function (error) {});
+    },
+    showOverlay: function showOverlay() {
+      if (!this.skeleton) {
+        this.overlay = true;
+      }
+    },
+    showTable: function showTable() {
+      this.overlay = false;
+      this.skeleton = false;
+    },
+    editorLoad: function editorLoad($event, editor) {
+      this.editor = editor;
+    },
+    store: function store() {
+      var _this3 = this;
+
+      var validate = this.$refs.form.validate();
+
+      if (validate) {
+        this.overlay = true;
+        axios.post('/api/v1/site-info', this.editedItem).then(function (response) {
+          _this3.showSnack("success", "Данные успешно добавлены!");
+
+          _this3.data.unshift(response.data.siteInfo);
+
+          _this3.close();
+        })["catch"](function (error) {
+          _this3.showSnack("error", error.response.data.msg);
+
+          _this3.overlay = false;
+        });
+      }
+    },
+    update: function update() {
+      var _this4 = this;
+
+      var validate = this.$refs.form.validate();
+
+      if (validate) {
+        this.overlay = true;
+        axios.put('/api/v1/site-info/' + this.editedItem.id, this.editedItem).then(function (response) {
+          _this4.showSnack("success", "Данные успешно изменены!");
+
+          Object.assign(_this4.data[_this4.editedIndex], response.data.siteInfo);
+
+          _this4.close();
+        })["catch"](function (error) {
+          _this4.showSnack("error", error.response.data.msg);
+
+          _this4.overlay = false;
+        });
+      }
+    },
+    deleteItem: function deleteItem() {
+      var _this5 = this;
+
+      axios["delete"]('/api/v1/site-info/' + this.editedItem.id).then(function (response) {
+        _this5.data.splice(_this5.editedIndex, 1);
+
+        _this5.showSnack("success", "Данные успешно удалены !");
+
+        _this5.close();
+      })["catch"](function (error) {
+        console.log(error);
+      });
+    },
+    uploadSimpleImage: function uploadSimpleImage(image) {
+      var _this6 = this;
+
+      //Если был нажат крестик в форме загрузки картинки
+      if (image === undefined) {
+        return;
+      }
+
+      if (Object(_services_fileService__WEBPACK_IMPORTED_MODULE_3__["isFileSizeMoreThanLimit"])(image)) {
+        var fileSize = Object(_services_fileService__WEBPACK_IMPORTED_MODULE_3__["getFileSizeInKilobyte"])(image);
+        this.showSnack('error', 'Превышен лимит размера загружаемого файла, размер файла: ' + fileSize + ' КБ', 4000);
+
+        if (this.editedItem.cover === null) {
+          this.$refs.simpleImage.reset();
+        }
+
+        return;
+      }
+
+      this.overlay = true;
+      var formData = new FormData();
+      formData.append('file', image);
+      axios.post('/api/v1/news/image?_method=PUT', formData, {
+        headers: {
+          'Content-Type': 'multipart/form-data'
+        }
+      }).then(function (response) {
+        var allSizePath = response.data.allSizePath;
+        var image = allSizePath.large;
+
+        _this6.addToUploadedImages(allSizePath); //Ищем обложку в теле новости
+
+
+        _this6.editor.execCommand('mceInsertContent', false, "</br>" + "<img\n                                src=\"" + image + "\"\n                                data-mce-src=\"" + image + "\"\n                        </img>");
+
+        _this6.editedItem.text = _this6.editor.getContent();
+        _this6.overlay = false;
+      })["catch"](function (error) {
+        console.log(error);
+      });
+    },
+    addToUploadedImages: function addToUploadedImages(allSizePath) {
+      for (var i in allSizePath) {
+        var path = allSizePath[i];
+        this.editedItem.uploadedImages.push({
+          'path': path
+        });
+      }
+    },
+    setSimpleImageUploadInput: function setSimpleImageUploadInput() {
+      var _this7 = this;
+
+      this.tinymceInit.setup = function (editor) {
+        editor.ui.registry.addButton('customInsertButton', {
+          text: 'Загрузить картинку',
+          onAction: function onAction() {
+            _this7.$refs.simpleImage.$refs.input.click();
+          }
+        });
+      };
+    },
+    closeDialog: function closeDialog() {
+      if (this.editedItem.uploadedImages.length !== 0) {
+        this.deleteUploadedImagesOfNotCreatedNews();
+      }
+
+      this.dialog = false;
+    },
+    deleteUploadedImagesOfNotCreatedNews: function deleteUploadedImagesOfNotCreatedNews() {
+      axios.post('/api/v1/news/image?_method=DELETE', {
+        uploadedImages: this.editedItem.uploadedImages
+      }).then(function (response) {
+        var path = response.data.path;
+      })["catch"](function (error) {
+        console.log(error);
+      });
+    },
+    activateEditor: function activateEditor() {
+      this.editorActivated = true;
+    }
+  }
+});
+
+/***/ }),
+
 /***/ "./node_modules/babel-loader/lib/index.js?!./node_modules/vue-loader/lib/index.js?!./resources/js/components/formInputs/TimestampComponent.vue?vue&type=script&lang=js&":
 /*!****************************************************************************************************************************************************************************************!*\
   !*** ./node_modules/babel-loader/lib??ref--4-0!./node_modules/vue-loader/lib??vue-loader-options!./resources/js/components/formInputs/TimestampComponent.vue?vue&type=script&lang=js& ***!
@@ -5628,18 +6119,6 @@ __webpack_require__.r(__webpack_exports__);
 
 "use strict";
 __webpack_require__.r(__webpack_exports__);
-function _slicedToArray(arr, i) { return _arrayWithHoles(arr) || _iterableToArrayLimit(arr, i) || _unsupportedIterableToArray(arr, i) || _nonIterableRest(); }
-
-function _nonIterableRest() { throw new TypeError("Invalid attempt to destructure non-iterable instance.\nIn order to be iterable, non-array objects must have a [Symbol.iterator]() method."); }
-
-function _unsupportedIterableToArray(o, minLen) { if (!o) return; if (typeof o === "string") return _arrayLikeToArray(o, minLen); var n = Object.prototype.toString.call(o).slice(8, -1); if (n === "Object" && o.constructor) n = o.constructor.name; if (n === "Map" || n === "Set") return Array.from(o); if (n === "Arguments" || /^(?:Ui|I)nt(?:8|16|32)(?:Clamped)?Array$/.test(n)) return _arrayLikeToArray(o, minLen); }
-
-function _arrayLikeToArray(arr, len) { if (len == null || len > arr.length) len = arr.length; for (var i = 0, arr2 = new Array(len); i < len; i++) { arr2[i] = arr[i]; } return arr2; }
-
-function _iterableToArrayLimit(arr, i) { if (typeof Symbol === "undefined" || !(Symbol.iterator in Object(arr))) return; var _arr = []; var _n = true; var _d = false; var _e = undefined; try { for (var _i = arr[Symbol.iterator](), _s; !(_n = (_s = _i.next()).done); _n = true) { _arr.push(_s.value); if (i && _arr.length === i) break; } } catch (err) { _d = true; _e = err; } finally { try { if (!_n && _i["return"] != null) _i["return"](); } finally { if (_d) throw _e; } } return _arr; }
-
-function _arrayWithHoles(arr) { if (Array.isArray(arr)) return arr; }
-
 //
 //
 //
@@ -5704,7 +6183,7 @@ function _arrayWithHoles(arr) { if (Array.isArray(arr)) return arr; }
 //
 //
 /* harmony default export */ __webpack_exports__["default"] = ({
-  props: ['currentDate', 'editedIndex'],
+  props: ['currentDate', 'editedIndex', 'type'],
   data: function data() {
     return {
       timeMenu: false,
@@ -5721,7 +6200,7 @@ function _arrayWithHoles(arr) { if (Array.isArray(arr)) return arr; }
   },
   watch: {
     'timestamp.date': function timestampDate(val) {
-      this.formattedDate = this.formatDate(val);
+      this.formattedDate = this.getDateStrToCalendarViewFromStrDevidedByDash(val);
       this.setTimestamp();
     },
     'timestamp.time': function timestampTime(val) {
@@ -5743,33 +6222,50 @@ function _arrayWithHoles(arr) { if (Array.isArray(arr)) return arr; }
         this.setTimestamp();
       }
     },
-    formatDate: function formatDate(date) {
+    getDateStrToCalendarViewFromDateType: function getDateStrToCalendarViewFromDateType(date) {
       if (!date) return null;
-
-      var _date$split = date.split('-'),
-          _date$split2 = _slicedToArray(_date$split, 3),
-          year = _date$split2[0],
-          month = _date$split2[1],
-          day = _date$split2[2];
-
+      var day = date.getDate() < 10 ? '0' + date.getDate() : date.getDate();
+      var month = date.getMonth() + 1;
+      month = month < 10 ? '0' + month : month;
+      var year = date.getFullYear();
       return "".concat(day, ".").concat(month, ".").concat(year);
     },
+    getDateStrToCalendarValueFromDateType: function getDateStrToCalendarValueFromDateType(date) {
+      if (!date) return null;
+      var day = date.getDate() < 10 ? '0' + date.getDate() : date.getDate();
+      var month = date.getMonth() + 1;
+      month = month < 10 ? '0' + month : month;
+      var year = date.getFullYear();
+      return "".concat(year, "-").concat(month, "-").concat(day);
+    },
+    getDateStrToCalendarViewFromStrDevidedByDash: function getDateStrToCalendarViewFromStrDevidedByDash(dateStr) {
+      var date = dateStr.split('-');
+      return "".concat(date[2], ".").concat(date[1], ".").concat(date[0]);
+    },
     setDefaultDate: function setDefaultDate() {
-      this.formattedDate = this.formatDate(new Date().toISOString().substr(0, 10));
-      this.timestamp.date = new Date().toISOString().substr(0, 10);
+      if (this.type === 'date_en') {
+        var date = new Date();
+        date.setMonth(date.getMonth() + 2);
+        this.formattedDate = this.getDateStrToCalendarViewFromDateType(date);
+      } else {
+        var date = new Date();
+        this.formattedDate = this.getDateStrToCalendarViewFromDateType(date);
+      }
+
+      this.timestamp.date = this.getDateStrToCalendarValueFromDateType(date);
     },
     setDefaultTime: function setDefaultTime() {
       var date = new Date();
-      this.timestamp.time = (date.getHours() === 0 ? '00' : date.getHours()) + ':' + (date.getMinutes() < 10 ? '0' : '') + date.getMinutes();
+      this.timestamp.time = (date.getHours() < 10 ? '0' + date.getHours() : date.getHours()) + ':' + (date.getMinutes() < 10 ? '0' : '') + date.getMinutes();
     },
     setCurrentDate: function setCurrentDate() {
       var date = new Date(this.currentDate.date);
-      this.formattedDate = this.formatDate(date.toISOString().substr(0, 10));
-      this.timestamp.date = date.toISOString().substr(0, 10);
+      this.formattedDate = this.getDateStrToCalendarViewFromDateType(date);
+      this.timestamp.date = this.getDateStrToCalendarValueFromDateType(date);
     },
     setCurrentTime: function setCurrentTime() {
       var date = new Date(this.currentDate.date);
-      this.timestamp.time = (date.getHours() === 0 ? '00' : date.getHours()) + ':' + (date.getMinutes() < 10 ? '0' : '') + date.getMinutes();
+      this.timestamp.time = (date.getHours() < 10 ? '0' + date.getHours() : date.getHours()) + ':' + (date.getMinutes() < 10 ? '0' : '') + date.getMinutes();
     }
   }
 });
@@ -10262,6 +10758,25 @@ exports.push([module.i, "\n.flexCenter {\n\twidth: 100%;\n\theight: 100%;\n\tdis
 
 /***/ }),
 
+/***/ "./node_modules/css-loader/index.js?!./node_modules/vue-loader/lib/loaders/stylePostLoader.js!./node_modules/postcss-loader/src/index.js?!./node_modules/vue-loader/lib/index.js?!./resources/js/components/admin/NewsComponent.vue?vue&type=style&index=0&lang=css&":
+/*!*************************************************************************************************************************************************************************************************************************************************************************************!*\
+  !*** ./node_modules/css-loader??ref--6-1!./node_modules/vue-loader/lib/loaders/stylePostLoader.js!./node_modules/postcss-loader/src??ref--6-2!./node_modules/vue-loader/lib??vue-loader-options!./resources/js/components/admin/NewsComponent.vue?vue&type=style&index=0&lang=css& ***!
+  \*************************************************************************************************************************************************************************************************************************************************************************************/
+/*! no static exports found */
+/***/ (function(module, exports, __webpack_require__) {
+
+exports = module.exports = __webpack_require__(/*! ../../../../node_modules/css-loader/lib/css-base.js */ "./node_modules/css-loader/lib/css-base.js")(false);
+// imports
+
+
+// module
+exports.push([module.i, "\n[data-alloy-vertical-dir=\"toptobottom\"]{\n\tposition: relative !important;\n\tleft: 0px !important;\n\ttop: 0px !important;\n\twidth: 100% !important;\n}\n.tox-editor-container{\n\tpadding-top:0px !important;\n}\n.tox .tox-dialog--width-lg{\n\theight: 100% !important;\n\tmax-width: 100% !important;\n}\n", ""]);
+
+// exports
+
+
+/***/ }),
+
 /***/ "./node_modules/css-loader/index.js?!./node_modules/vue-loader/lib/loaders/stylePostLoader.js!./node_modules/postcss-loader/src/index.js?!./node_modules/vue-loader/lib/index.js?!./resources/js/components/admin/RegisterComponent.vue?vue&type=style&index=0&lang=css&":
 /*!*****************************************************************************************************************************************************************************************************************************************************************************************!*\
   !*** ./node_modules/css-loader??ref--6-1!./node_modules/vue-loader/lib/loaders/stylePostLoader.js!./node_modules/postcss-loader/src??ref--6-2!./node_modules/vue-loader/lib??vue-loader-options!./resources/js/components/admin/RegisterComponent.vue?vue&type=style&index=0&lang=css& ***!
@@ -10275,6 +10790,25 @@ exports = module.exports = __webpack_require__(/*! ../../../../node_modules/css-
 
 // module
 exports.push([module.i, "\n.flexCenter {\n\twidth: 100%;\n\theight: 100%;\n\tdisplay: flex;\n\talign-items: center;\n\tjustify-content: center;\n}\n.loginForm {\n\tborder: 1px solid #5f5f5f;\n\tpadding-left: 20px;\n\tpadding-right: 20px;\n\tborder-radius: 10px;\n\twidth: 30%;\n}\n", ""]);
+
+// exports
+
+
+/***/ }),
+
+/***/ "./node_modules/css-loader/index.js?!./node_modules/vue-loader/lib/loaders/stylePostLoader.js!./node_modules/postcss-loader/src/index.js?!./node_modules/vue-loader/lib/index.js?!./resources/js/components/admin/SiteInfoComponent.vue?vue&type=style&index=0&lang=css&":
+/*!*****************************************************************************************************************************************************************************************************************************************************************************************!*\
+  !*** ./node_modules/css-loader??ref--6-1!./node_modules/vue-loader/lib/loaders/stylePostLoader.js!./node_modules/postcss-loader/src??ref--6-2!./node_modules/vue-loader/lib??vue-loader-options!./resources/js/components/admin/SiteInfoComponent.vue?vue&type=style&index=0&lang=css& ***!
+  \*****************************************************************************************************************************************************************************************************************************************************************************************/
+/*! no static exports found */
+/***/ (function(module, exports, __webpack_require__) {
+
+exports = module.exports = __webpack_require__(/*! ../../../../node_modules/css-loader/lib/css-base.js */ "./node_modules/css-loader/lib/css-base.js")(false);
+// imports
+
+
+// module
+exports.push([module.i, "\n[data-alloy-vertical-dir=\"toptobottom\"]{\n\tposition: relative !important;\n\tleft: 0px !important;\n\ttop: 0px !important;\n\twidth: 100% !important;\n}\n.tox-editor-container{\n\tpadding-top:0px !important;\n}\n", ""]);
 
 // exports
 
@@ -42256,6 +42790,36 @@ if(false) {}
 
 /***/ }),
 
+/***/ "./node_modules/style-loader/index.js!./node_modules/css-loader/index.js?!./node_modules/vue-loader/lib/loaders/stylePostLoader.js!./node_modules/postcss-loader/src/index.js?!./node_modules/vue-loader/lib/index.js?!./resources/js/components/admin/NewsComponent.vue?vue&type=style&index=0&lang=css&":
+/*!*****************************************************************************************************************************************************************************************************************************************************************************************************************!*\
+  !*** ./node_modules/style-loader!./node_modules/css-loader??ref--6-1!./node_modules/vue-loader/lib/loaders/stylePostLoader.js!./node_modules/postcss-loader/src??ref--6-2!./node_modules/vue-loader/lib??vue-loader-options!./resources/js/components/admin/NewsComponent.vue?vue&type=style&index=0&lang=css& ***!
+  \*****************************************************************************************************************************************************************************************************************************************************************************************************************/
+/*! no static exports found */
+/***/ (function(module, exports, __webpack_require__) {
+
+
+var content = __webpack_require__(/*! !../../../../node_modules/css-loader??ref--6-1!../../../../node_modules/vue-loader/lib/loaders/stylePostLoader.js!../../../../node_modules/postcss-loader/src??ref--6-2!../../../../node_modules/vue-loader/lib??vue-loader-options!./NewsComponent.vue?vue&type=style&index=0&lang=css& */ "./node_modules/css-loader/index.js?!./node_modules/vue-loader/lib/loaders/stylePostLoader.js!./node_modules/postcss-loader/src/index.js?!./node_modules/vue-loader/lib/index.js?!./resources/js/components/admin/NewsComponent.vue?vue&type=style&index=0&lang=css&");
+
+if(typeof content === 'string') content = [[module.i, content, '']];
+
+var transform;
+var insertInto;
+
+
+
+var options = {"hmr":true}
+
+options.transform = transform
+options.insertInto = undefined;
+
+var update = __webpack_require__(/*! ../../../../node_modules/style-loader/lib/addStyles.js */ "./node_modules/style-loader/lib/addStyles.js")(content, options);
+
+if(content.locals) module.exports = content.locals;
+
+if(false) {}
+
+/***/ }),
+
 /***/ "./node_modules/style-loader/index.js!./node_modules/css-loader/index.js?!./node_modules/vue-loader/lib/loaders/stylePostLoader.js!./node_modules/postcss-loader/src/index.js?!./node_modules/vue-loader/lib/index.js?!./resources/js/components/admin/RegisterComponent.vue?vue&type=style&index=0&lang=css&":
 /*!*********************************************************************************************************************************************************************************************************************************************************************************************************************!*\
   !*** ./node_modules/style-loader!./node_modules/css-loader??ref--6-1!./node_modules/vue-loader/lib/loaders/stylePostLoader.js!./node_modules/postcss-loader/src??ref--6-2!./node_modules/vue-loader/lib??vue-loader-options!./resources/js/components/admin/RegisterComponent.vue?vue&type=style&index=0&lang=css& ***!
@@ -42265,6 +42829,36 @@ if(false) {}
 
 
 var content = __webpack_require__(/*! !../../../../node_modules/css-loader??ref--6-1!../../../../node_modules/vue-loader/lib/loaders/stylePostLoader.js!../../../../node_modules/postcss-loader/src??ref--6-2!../../../../node_modules/vue-loader/lib??vue-loader-options!./RegisterComponent.vue?vue&type=style&index=0&lang=css& */ "./node_modules/css-loader/index.js?!./node_modules/vue-loader/lib/loaders/stylePostLoader.js!./node_modules/postcss-loader/src/index.js?!./node_modules/vue-loader/lib/index.js?!./resources/js/components/admin/RegisterComponent.vue?vue&type=style&index=0&lang=css&");
+
+if(typeof content === 'string') content = [[module.i, content, '']];
+
+var transform;
+var insertInto;
+
+
+
+var options = {"hmr":true}
+
+options.transform = transform
+options.insertInto = undefined;
+
+var update = __webpack_require__(/*! ../../../../node_modules/style-loader/lib/addStyles.js */ "./node_modules/style-loader/lib/addStyles.js")(content, options);
+
+if(content.locals) module.exports = content.locals;
+
+if(false) {}
+
+/***/ }),
+
+/***/ "./node_modules/style-loader/index.js!./node_modules/css-loader/index.js?!./node_modules/vue-loader/lib/loaders/stylePostLoader.js!./node_modules/postcss-loader/src/index.js?!./node_modules/vue-loader/lib/index.js?!./resources/js/components/admin/SiteInfoComponent.vue?vue&type=style&index=0&lang=css&":
+/*!*********************************************************************************************************************************************************************************************************************************************************************************************************************!*\
+  !*** ./node_modules/style-loader!./node_modules/css-loader??ref--6-1!./node_modules/vue-loader/lib/loaders/stylePostLoader.js!./node_modules/postcss-loader/src??ref--6-2!./node_modules/vue-loader/lib??vue-loader-options!./resources/js/components/admin/SiteInfoComponent.vue?vue&type=style&index=0&lang=css& ***!
+  \*********************************************************************************************************************************************************************************************************************************************************************************************************************/
+/*! no static exports found */
+/***/ (function(module, exports, __webpack_require__) {
+
+
+var content = __webpack_require__(/*! !../../../../node_modules/css-loader??ref--6-1!../../../../node_modules/vue-loader/lib/loaders/stylePostLoader.js!../../../../node_modules/postcss-loader/src??ref--6-2!../../../../node_modules/vue-loader/lib??vue-loader-options!./SiteInfoComponent.vue?vue&type=style&index=0&lang=css& */ "./node_modules/css-loader/index.js?!./node_modules/vue-loader/lib/loaders/stylePostLoader.js!./node_modules/postcss-loader/src/index.js?!./node_modules/vue-loader/lib/index.js?!./resources/js/components/admin/SiteInfoComponent.vue?vue&type=style&index=0&lang=css&");
 
 if(typeof content === 'string') content = [[module.i, content, '']];
 
@@ -45317,6 +45911,13 @@ var render = function() {
                 { attrs: { to: "/admin/medias" } },
                 [_c("v-list-item-content", [_vm._v("Медиа")])],
                 1
+              ),
+              _vm._v(" "),
+              _c(
+                "v-list-item",
+                { attrs: { to: "/admin/site-info" } },
+                [_c("v-list-item-content", [_vm._v("О сайте")])],
+                1
               )
             ],
             1
@@ -47087,7 +47688,7 @@ var render = function() {
                                           [
                                             _c(
                                               "v-col",
-                                              { attrs: { cols: "4" } },
+                                              { attrs: { cols: "12" } },
                                               [
                                                 _c("v-text-field", {
                                                   attrs: {
@@ -47162,10 +47763,32 @@ var render = function() {
                                                   }
                                                 }),
                                                 _vm._v(" "),
+                                                _c("v-file-input", {
+                                                  directives: [
+                                                    {
+                                                      name: "show",
+                                                      rawName: "v-show",
+                                                      value: false,
+                                                      expression: "false"
+                                                    }
+                                                  ],
+                                                  ref: "simpleImage",
+                                                  attrs: {
+                                                    id: "simpleImage",
+                                                    accept: "image/*",
+                                                    label: "Картинки"
+                                                  },
+                                                  on: {
+                                                    change:
+                                                      _vm.uploadSimpleImage
+                                                  }
+                                                }),
+                                                _vm._v(" "),
                                                 _vm.editedIndex === -1
                                                   ? _c("v-file-input", {
                                                       ref: "newsCover",
                                                       attrs: {
+                                                        id: "newsCover",
                                                         accept: "image/*",
                                                         label: "Обложка",
                                                         rules: _vm.requiredImage(
@@ -47180,6 +47803,7 @@ var render = function() {
                                                   : _c("v-file-input", {
                                                       ref: "newsCover",
                                                       attrs: {
+                                                        id: "newsCover",
                                                         accept: "image/*",
                                                         label: "Обложка",
                                                         placeholder:
@@ -47435,7 +48059,8 @@ var render = function() {
                                                                 _vm.editedItem
                                                                   .timestampSt,
                                                               editedIndex:
-                                                                _vm.editedIndex
+                                                                _vm.editedIndex,
+                                                              type: "date_st"
                                                             },
                                                             on: {
                                                               onSetTimestamp: function(
@@ -47471,7 +48096,8 @@ var render = function() {
                                                                 _vm.editedItem
                                                                   .timestampEn,
                                                               editedIndex:
-                                                                _vm.editedIndex
+                                                                _vm.editedIndex,
+                                                              type: "date_en"
                                                             },
                                                             on: {
                                                               onSetTimestamp: function(
@@ -47497,7 +48123,7 @@ var render = function() {
                                               "v-col",
                                               {
                                                 attrs: {
-                                                  cols: "8",
+                                                  cols: "12",
                                                   id: "editor"
                                                 }
                                               },
@@ -48708,6 +49334,500 @@ var render = function() {
           )
         ],
         1
+      )
+    ],
+    1
+  )
+}
+var staticRenderFns = []
+render._withStripped = true
+
+
+
+/***/ }),
+
+/***/ "./node_modules/vue-loader/lib/loaders/templateLoader.js?!./node_modules/vue-loader/lib/index.js?!./resources/js/components/admin/SiteInfoComponent.vue?vue&type=template&id=6f2766e6&":
+/*!**************************************************************************************************************************************************************************************************************************!*\
+  !*** ./node_modules/vue-loader/lib/loaders/templateLoader.js??vue-loader-options!./node_modules/vue-loader/lib??vue-loader-options!./resources/js/components/admin/SiteInfoComponent.vue?vue&type=template&id=6f2766e6& ***!
+  \**************************************************************************************************************************************************************************************************************************/
+/*! exports provided: render, staticRenderFns */
+/***/ (function(module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export (binding) */ __webpack_require__.d(__webpack_exports__, "render", function() { return render; });
+/* harmony export (binding) */ __webpack_require__.d(__webpack_exports__, "staticRenderFns", function() { return staticRenderFns; });
+var render = function() {
+  var _vm = this
+  var _h = _vm.$createElement
+  var _c = _vm._self._c || _h
+  return _c(
+    "div",
+    [
+      _c("v-skeleton-loader", {
+        directives: [
+          {
+            name: "show",
+            rawName: "v-show",
+            value: _vm.skeleton,
+            expression: "skeleton"
+          }
+        ],
+        staticClass: "mx-auto",
+        attrs: {
+          type: "table-heading,table-thead,table-tbody",
+          "z-index": "1000"
+        }
+      }),
+      _vm._v(" "),
+      _c(
+        "v-overlay",
+        { attrs: { value: _vm.overlay, "z-index": "1000" } },
+        [
+          _c("v-progress-circular", {
+            attrs: { indeterminate: "", width: 7, size: "100" }
+          })
+        ],
+        1
+      ),
+      _vm._v(" "),
+      _c("v-data-table", {
+        directives: [
+          {
+            name: "show",
+            rawName: "v-show",
+            value: !_vm.skeleton,
+            expression: "!skeleton"
+          }
+        ],
+        staticClass: "elevation-1",
+        attrs: {
+          headers: _vm.headers,
+          items: _vm.data,
+          "hide-default-footer": ""
+        },
+        scopedSlots: _vm._u([
+          {
+            key: "item.title",
+            fn: function(ref) {
+              var item = ref.item
+              return [
+                _c("span", { domProps: { innerHTML: _vm._s(item.title) } })
+              ]
+            }
+          },
+          {
+            key: "top",
+            fn: function() {
+              return [
+                _c(
+                  "v-toolbar",
+                  { attrs: { flat: "", color: "white" } },
+                  [
+                    _c("v-toolbar-title", [_vm._v("О сайте")]),
+                    _vm._v(" "),
+                    _c("v-divider", {
+                      staticClass: "mx-4",
+                      attrs: { inset: "", vertical: "" }
+                    }),
+                    _vm._v(" "),
+                    _c(
+                      "v-dialog",
+                      {
+                        attrs: { fullscreen: "", eager: "" },
+                        scopedSlots: _vm._u([
+                          {
+                            key: "activator",
+                            fn: function(ref) {
+                              var on = ref.on
+                              return [
+                                _c(
+                                  "v-row",
+                                  [
+                                    _c(
+                                      "v-col",
+                                      { attrs: { cols: "2" } },
+                                      [
+                                        _c(
+                                          "v-btn",
+                                          _vm._g(
+                                            {
+                                              staticClass: "mb-2",
+                                              attrs: {
+                                                color: "success",
+                                                dark: ""
+                                              }
+                                            },
+                                            on
+                                          ),
+                                          [_vm._v("Добавить\n\t\t\t\t\t\t\t\t")]
+                                        )
+                                      ],
+                                      1
+                                    )
+                                  ],
+                                  1
+                                )
+                              ]
+                            }
+                          }
+                        ]),
+                        model: {
+                          value: _vm.dialog,
+                          callback: function($$v) {
+                            _vm.dialog = $$v
+                          },
+                          expression: "dialog"
+                        }
+                      },
+                      [
+                        _vm._v(" "),
+                        _c(
+                          "v-card",
+                          [
+                            _c(
+                              "v-toolbar",
+                              {
+                                staticClass: "headline",
+                                class: [_vm.isSuccess ? "success" : "warning"]
+                              },
+                              [
+                                _c(
+                                  "v-btn",
+                                  {
+                                    attrs: { icon: "", dark: "" },
+                                    on: { click: _vm.closeDialog }
+                                  },
+                                  [_c("v-icon", [_vm._v("mdi-close")])],
+                                  1
+                                ),
+                                _vm._v(" "),
+                                _c(
+                                  "v-toolbar-title",
+                                  { staticStyle: { color: "white" } },
+                                  [_vm._v(_vm._s(_vm.formTitle))]
+                                ),
+                                _vm._v(" "),
+                                _c("v-spacer"),
+                                _vm._v(" "),
+                                _c(
+                                  "v-toolbar-items",
+                                  [
+                                    _c(
+                                      "v-btn",
+                                      {
+                                        attrs: { dark: "", text: "" },
+                                        on: { click: _vm.save }
+                                      },
+                                      [
+                                        _vm._v(
+                                          "\n\t\t\t\t\t\t\t\t\tСохранить\n\t\t\t\t\t\t\t\t"
+                                        )
+                                      ]
+                                    )
+                                  ],
+                                  1
+                                )
+                              ],
+                              1
+                            ),
+                            _vm._v(" "),
+                            _c(
+                              "v-card-text",
+                              [
+                                _c(
+                                  "v-container",
+                                  { attrs: { fluid: "" } },
+                                  [
+                                    _c(
+                                      "v-form",
+                                      {
+                                        ref: "form",
+                                        class: [
+                                          _vm.isSuccess ? "addForm" : "editForm"
+                                        ],
+                                        attrs: { "lazy-validation": "" },
+                                        model: {
+                                          value: _vm.valid,
+                                          callback: function($$v) {
+                                            _vm.valid = $$v
+                                          },
+                                          expression: "valid"
+                                        }
+                                      },
+                                      [
+                                        _c(
+                                          "v-row",
+                                          [
+                                            _c(
+                                              "v-col",
+                                              { attrs: { cols: "12" } },
+                                              [
+                                                _c("v-file-input", {
+                                                  directives: [
+                                                    {
+                                                      name: "show",
+                                                      rawName: "v-show",
+                                                      value: false,
+                                                      expression: "false"
+                                                    }
+                                                  ],
+                                                  ref: "simpleImage",
+                                                  attrs: {
+                                                    accept: "image/*",
+                                                    label: "Картинки"
+                                                  },
+                                                  on: {
+                                                    change:
+                                                      _vm.uploadSimpleImage
+                                                  }
+                                                })
+                                              ],
+                                              1
+                                            ),
+                                            _vm._v(" "),
+                                            _c(
+                                              "v-col",
+                                              {
+                                                attrs: {
+                                                  cols: "12",
+                                                  id: "editor"
+                                                }
+                                              },
+                                              [
+                                                _c("v-autocomplete", {
+                                                  attrs: {
+                                                    "item-value": "id",
+                                                    "item-text": "name",
+                                                    items: _vm.types,
+                                                    label: "Тип раздела",
+                                                    rules: _vm.requiredList(
+                                                      "Тип раздела"
+                                                    )
+                                                  },
+                                                  model: {
+                                                    value:
+                                                      _vm.editedItem
+                                                        .site_info_type_id,
+                                                    callback: function($$v) {
+                                                      _vm.$set(
+                                                        _vm.editedItem,
+                                                        "site_info_type_id",
+                                                        $$v
+                                                      )
+                                                    },
+                                                    expression:
+                                                      "editedItem.site_info_type_id"
+                                                  }
+                                                }),
+                                                _vm._v(" "),
+                                                _vm.editorActivated
+                                                  ? _c("editor-component", {
+                                                      attrs: {
+                                                        "api-key":
+                                                          _vm.tinymceApiKey,
+                                                        init: _vm.tinymceInit
+                                                      },
+                                                      on: {
+                                                        onInit: _vm.editorLoad
+                                                      },
+                                                      model: {
+                                                        value:
+                                                          _vm.editedItem.text,
+                                                        callback: function(
+                                                          $$v
+                                                        ) {
+                                                          _vm.$set(
+                                                            _vm.editedItem,
+                                                            "text",
+                                                            $$v
+                                                          )
+                                                        },
+                                                        expression:
+                                                          "editedItem.text"
+                                                      }
+                                                    })
+                                                  : _vm._e()
+                                              ],
+                                              1
+                                            )
+                                          ],
+                                          1
+                                        )
+                                      ],
+                                      1
+                                    )
+                                  ],
+                                  1
+                                )
+                              ],
+                              1
+                            )
+                          ],
+                          1
+                        )
+                      ],
+                      1
+                    )
+                  ],
+                  1
+                )
+              ]
+            },
+            proxy: true
+          },
+          {
+            key: "item.actions",
+            fn: function(ref) {
+              var item = ref.item
+              return [
+                _c(
+                  "v-icon",
+                  {
+                    staticClass: "mr-2",
+                    attrs: { color: "warning", small: "" },
+                    on: {
+                      click: function($event) {
+                        return _vm.editItem(item)
+                      }
+                    }
+                  },
+                  [_vm._v("mdi-pencil\n\t\t\t")]
+                ),
+                _vm._v(" "),
+                _c(
+                  "v-icon",
+                  {
+                    attrs: { color: "error", small: "" },
+                    on: {
+                      click: function($event) {
+                        return _vm.showDeleteDialog(item)
+                      }
+                    }
+                  },
+                  [_vm._v("mdi-delete\n\t\t\t")]
+                )
+              ]
+            }
+          },
+          {
+            key: "no-data",
+            fn: function() {
+              return [_vm._v("Нет данных !")]
+            },
+            proxy: true
+          }
+        ])
+      }),
+      _vm._v(" "),
+      _c(
+        "v-row",
+        [
+          _c(
+            "v-dialog",
+            {
+              attrs: { justify: "center", persistent: "", "max-width": "350" },
+              model: {
+                value: _vm.deleteDialog,
+                callback: function($$v) {
+                  _vm.deleteDialog = $$v
+                },
+                expression: "deleteDialog"
+              }
+            },
+            [
+              _c(
+                "v-card",
+                [
+                  _c(
+                    "v-card-title",
+                    { staticClass: "headline deleteDialogHead" },
+                    [
+                      _vm._v(
+                        "Вы действительно хотите удалить выбранную строку ?\n\t\t\t\t"
+                      )
+                    ]
+                  ),
+                  _vm._v(" "),
+                  _c(
+                    "v-card-actions",
+                    [
+                      _c("v-spacer"),
+                      _vm._v(" "),
+                      _c(
+                        "v-btn",
+                        {
+                          attrs: { color: "error darken-1", text: "" },
+                          on: {
+                            click: function($event) {
+                              _vm.deleteDialog = false
+                            }
+                          }
+                        },
+                        [_vm._v("Нет\n\t\t\t\t\t")]
+                      ),
+                      _vm._v(" "),
+                      _c(
+                        "v-btn",
+                        {
+                          attrs: { color: "success darken-1", text: "" },
+                          on: { click: _vm.deleteItem }
+                        },
+                        [_vm._v("Да")]
+                      )
+                    ],
+                    1
+                  )
+                ],
+                1
+              )
+            ],
+            1
+          )
+        ],
+        1
+      ),
+      _vm._v(" "),
+      _c(
+        "v-snackbar",
+        {
+          attrs: {
+            right: "",
+            top: "",
+            color: _vm.snackbar.color,
+            timeout: _vm.snackbar.time
+          },
+          scopedSlots: _vm._u([
+            {
+              key: "action",
+              fn: function(ref) {
+                var attrs = ref.attrs
+                return [
+                  _c(
+                    "v-icon",
+                    {
+                      attrs: { color: "white" },
+                      on: {
+                        click: function($event) {
+                          _vm.snackbar.show = false
+                        }
+                      }
+                    },
+                    [_vm._v("mdi-close-cir-outline\n\t\t\t")]
+                  )
+                ]
+              }
+            }
+          ]),
+          model: {
+            value: _vm.snackbar.show,
+            callback: function($$v) {
+              _vm.$set(_vm.snackbar, "show", $$v)
+            },
+            expression: "snackbar.show"
+          }
+        },
+        [_vm._v("\n\t\t" + _vm._s(_vm.snackbar.text) + "\n\t\t")]
       )
     ],
     1
@@ -108258,6 +109378,9 @@ var router = new vue_router__WEBPACK_IMPORTED_MODULE_3__["default"]({
     }, {
       path: "medias",
       component: __webpack_require__(/*! ./components/admin/MediaComponent.vue */ "./resources/js/components/admin/MediaComponent.vue")["default"]
+    }, {
+      path: "site-info",
+      component: __webpack_require__(/*! ./components/admin/SiteInfoComponent.vue */ "./resources/js/components/admin/SiteInfoComponent.vue")["default"]
     }]
   }]
 });
@@ -108831,7 +109954,9 @@ __webpack_require__.r(__webpack_exports__);
 __webpack_require__.r(__webpack_exports__);
 /* harmony import */ var _NewsComponent_vue_vue_type_template_id_7d67218f___WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./NewsComponent.vue?vue&type=template&id=7d67218f& */ "./resources/js/components/admin/NewsComponent.vue?vue&type=template&id=7d67218f&");
 /* harmony import */ var _NewsComponent_vue_vue_type_script_lang_js___WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ./NewsComponent.vue?vue&type=script&lang=js& */ "./resources/js/components/admin/NewsComponent.vue?vue&type=script&lang=js&");
-/* empty/unused harmony star reexport *//* harmony import */ var _node_modules_vue_loader_lib_runtime_componentNormalizer_js__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ../../../../node_modules/vue-loader/lib/runtime/componentNormalizer.js */ "./node_modules/vue-loader/lib/runtime/componentNormalizer.js");
+/* empty/unused harmony star reexport *//* harmony import */ var _NewsComponent_vue_vue_type_style_index_0_lang_css___WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ./NewsComponent.vue?vue&type=style&index=0&lang=css& */ "./resources/js/components/admin/NewsComponent.vue?vue&type=style&index=0&lang=css&");
+/* harmony import */ var _node_modules_vue_loader_lib_runtime_componentNormalizer_js__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! ../../../../node_modules/vue-loader/lib/runtime/componentNormalizer.js */ "./node_modules/vue-loader/lib/runtime/componentNormalizer.js");
+
 
 
 
@@ -108839,7 +109964,7 @@ __webpack_require__.r(__webpack_exports__);
 
 /* normalize component */
 
-var component = Object(_node_modules_vue_loader_lib_runtime_componentNormalizer_js__WEBPACK_IMPORTED_MODULE_2__["default"])(
+var component = Object(_node_modules_vue_loader_lib_runtime_componentNormalizer_js__WEBPACK_IMPORTED_MODULE_3__["default"])(
   _NewsComponent_vue_vue_type_script_lang_js___WEBPACK_IMPORTED_MODULE_1__["default"],
   _NewsComponent_vue_vue_type_template_id_7d67218f___WEBPACK_IMPORTED_MODULE_0__["render"],
   _NewsComponent_vue_vue_type_template_id_7d67218f___WEBPACK_IMPORTED_MODULE_0__["staticRenderFns"],
@@ -108868,6 +109993,22 @@ component.options.__file = "resources/js/components/admin/NewsComponent.vue"
 __webpack_require__.r(__webpack_exports__);
 /* harmony import */ var _node_modules_babel_loader_lib_index_js_ref_4_0_node_modules_vue_loader_lib_index_js_vue_loader_options_NewsComponent_vue_vue_type_script_lang_js___WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! -!../../../../node_modules/babel-loader/lib??ref--4-0!../../../../node_modules/vue-loader/lib??vue-loader-options!./NewsComponent.vue?vue&type=script&lang=js& */ "./node_modules/babel-loader/lib/index.js?!./node_modules/vue-loader/lib/index.js?!./resources/js/components/admin/NewsComponent.vue?vue&type=script&lang=js&");
 /* empty/unused harmony star reexport */ /* harmony default export */ __webpack_exports__["default"] = (_node_modules_babel_loader_lib_index_js_ref_4_0_node_modules_vue_loader_lib_index_js_vue_loader_options_NewsComponent_vue_vue_type_script_lang_js___WEBPACK_IMPORTED_MODULE_0__["default"]); 
+
+/***/ }),
+
+/***/ "./resources/js/components/admin/NewsComponent.vue?vue&type=style&index=0&lang=css&":
+/*!******************************************************************************************!*\
+  !*** ./resources/js/components/admin/NewsComponent.vue?vue&type=style&index=0&lang=css& ***!
+  \******************************************************************************************/
+/*! no static exports found */
+/***/ (function(module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony import */ var _node_modules_style_loader_index_js_node_modules_css_loader_index_js_ref_6_1_node_modules_vue_loader_lib_loaders_stylePostLoader_js_node_modules_postcss_loader_src_index_js_ref_6_2_node_modules_vue_loader_lib_index_js_vue_loader_options_NewsComponent_vue_vue_type_style_index_0_lang_css___WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! -!../../../../node_modules/style-loader!../../../../node_modules/css-loader??ref--6-1!../../../../node_modules/vue-loader/lib/loaders/stylePostLoader.js!../../../../node_modules/postcss-loader/src??ref--6-2!../../../../node_modules/vue-loader/lib??vue-loader-options!./NewsComponent.vue?vue&type=style&index=0&lang=css& */ "./node_modules/style-loader/index.js!./node_modules/css-loader/index.js?!./node_modules/vue-loader/lib/loaders/stylePostLoader.js!./node_modules/postcss-loader/src/index.js?!./node_modules/vue-loader/lib/index.js?!./resources/js/components/admin/NewsComponent.vue?vue&type=style&index=0&lang=css&");
+/* harmony import */ var _node_modules_style_loader_index_js_node_modules_css_loader_index_js_ref_6_1_node_modules_vue_loader_lib_loaders_stylePostLoader_js_node_modules_postcss_loader_src_index_js_ref_6_2_node_modules_vue_loader_lib_index_js_vue_loader_options_NewsComponent_vue_vue_type_style_index_0_lang_css___WEBPACK_IMPORTED_MODULE_0___default = /*#__PURE__*/__webpack_require__.n(_node_modules_style_loader_index_js_node_modules_css_loader_index_js_ref_6_1_node_modules_vue_loader_lib_loaders_stylePostLoader_js_node_modules_postcss_loader_src_index_js_ref_6_2_node_modules_vue_loader_lib_index_js_vue_loader_options_NewsComponent_vue_vue_type_style_index_0_lang_css___WEBPACK_IMPORTED_MODULE_0__);
+/* harmony reexport (unknown) */ for(var __WEBPACK_IMPORT_KEY__ in _node_modules_style_loader_index_js_node_modules_css_loader_index_js_ref_6_1_node_modules_vue_loader_lib_loaders_stylePostLoader_js_node_modules_postcss_loader_src_index_js_ref_6_2_node_modules_vue_loader_lib_index_js_vue_loader_options_NewsComponent_vue_vue_type_style_index_0_lang_css___WEBPACK_IMPORTED_MODULE_0__) if(["default"].indexOf(__WEBPACK_IMPORT_KEY__) < 0) (function(key) { __webpack_require__.d(__webpack_exports__, key, function() { return _node_modules_style_loader_index_js_node_modules_css_loader_index_js_ref_6_1_node_modules_vue_loader_lib_loaders_stylePostLoader_js_node_modules_postcss_loader_src_index_js_ref_6_2_node_modules_vue_loader_lib_index_js_vue_loader_options_NewsComponent_vue_vue_type_style_index_0_lang_css___WEBPACK_IMPORTED_MODULE_0__[key]; }) }(__WEBPACK_IMPORT_KEY__));
+
 
 /***/ }),
 
@@ -109040,6 +110181,93 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony reexport (safe) */ __webpack_require__.d(__webpack_exports__, "render", function() { return _node_modules_vue_loader_lib_loaders_templateLoader_js_vue_loader_options_node_modules_vue_loader_lib_index_js_vue_loader_options_RegisterComponent_vue_vue_type_template_id_e217bd82___WEBPACK_IMPORTED_MODULE_0__["render"]; });
 
 /* harmony reexport (safe) */ __webpack_require__.d(__webpack_exports__, "staticRenderFns", function() { return _node_modules_vue_loader_lib_loaders_templateLoader_js_vue_loader_options_node_modules_vue_loader_lib_index_js_vue_loader_options_RegisterComponent_vue_vue_type_template_id_e217bd82___WEBPACK_IMPORTED_MODULE_0__["staticRenderFns"]; });
+
+
+
+/***/ }),
+
+/***/ "./resources/js/components/admin/SiteInfoComponent.vue":
+/*!*************************************************************!*\
+  !*** ./resources/js/components/admin/SiteInfoComponent.vue ***!
+  \*************************************************************/
+/*! exports provided: default */
+/***/ (function(module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony import */ var _SiteInfoComponent_vue_vue_type_template_id_6f2766e6___WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./SiteInfoComponent.vue?vue&type=template&id=6f2766e6& */ "./resources/js/components/admin/SiteInfoComponent.vue?vue&type=template&id=6f2766e6&");
+/* harmony import */ var _SiteInfoComponent_vue_vue_type_script_lang_js___WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ./SiteInfoComponent.vue?vue&type=script&lang=js& */ "./resources/js/components/admin/SiteInfoComponent.vue?vue&type=script&lang=js&");
+/* empty/unused harmony star reexport *//* harmony import */ var _SiteInfoComponent_vue_vue_type_style_index_0_lang_css___WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ./SiteInfoComponent.vue?vue&type=style&index=0&lang=css& */ "./resources/js/components/admin/SiteInfoComponent.vue?vue&type=style&index=0&lang=css&");
+/* harmony import */ var _node_modules_vue_loader_lib_runtime_componentNormalizer_js__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! ../../../../node_modules/vue-loader/lib/runtime/componentNormalizer.js */ "./node_modules/vue-loader/lib/runtime/componentNormalizer.js");
+
+
+
+
+
+
+/* normalize component */
+
+var component = Object(_node_modules_vue_loader_lib_runtime_componentNormalizer_js__WEBPACK_IMPORTED_MODULE_3__["default"])(
+  _SiteInfoComponent_vue_vue_type_script_lang_js___WEBPACK_IMPORTED_MODULE_1__["default"],
+  _SiteInfoComponent_vue_vue_type_template_id_6f2766e6___WEBPACK_IMPORTED_MODULE_0__["render"],
+  _SiteInfoComponent_vue_vue_type_template_id_6f2766e6___WEBPACK_IMPORTED_MODULE_0__["staticRenderFns"],
+  false,
+  null,
+  null,
+  null
+  
+)
+
+/* hot reload */
+if (false) { var api; }
+component.options.__file = "resources/js/components/admin/SiteInfoComponent.vue"
+/* harmony default export */ __webpack_exports__["default"] = (component.exports);
+
+/***/ }),
+
+/***/ "./resources/js/components/admin/SiteInfoComponent.vue?vue&type=script&lang=js&":
+/*!**************************************************************************************!*\
+  !*** ./resources/js/components/admin/SiteInfoComponent.vue?vue&type=script&lang=js& ***!
+  \**************************************************************************************/
+/*! exports provided: default */
+/***/ (function(module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony import */ var _node_modules_babel_loader_lib_index_js_ref_4_0_node_modules_vue_loader_lib_index_js_vue_loader_options_SiteInfoComponent_vue_vue_type_script_lang_js___WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! -!../../../../node_modules/babel-loader/lib??ref--4-0!../../../../node_modules/vue-loader/lib??vue-loader-options!./SiteInfoComponent.vue?vue&type=script&lang=js& */ "./node_modules/babel-loader/lib/index.js?!./node_modules/vue-loader/lib/index.js?!./resources/js/components/admin/SiteInfoComponent.vue?vue&type=script&lang=js&");
+/* empty/unused harmony star reexport */ /* harmony default export */ __webpack_exports__["default"] = (_node_modules_babel_loader_lib_index_js_ref_4_0_node_modules_vue_loader_lib_index_js_vue_loader_options_SiteInfoComponent_vue_vue_type_script_lang_js___WEBPACK_IMPORTED_MODULE_0__["default"]); 
+
+/***/ }),
+
+/***/ "./resources/js/components/admin/SiteInfoComponent.vue?vue&type=style&index=0&lang=css&":
+/*!**********************************************************************************************!*\
+  !*** ./resources/js/components/admin/SiteInfoComponent.vue?vue&type=style&index=0&lang=css& ***!
+  \**********************************************************************************************/
+/*! no static exports found */
+/***/ (function(module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony import */ var _node_modules_style_loader_index_js_node_modules_css_loader_index_js_ref_6_1_node_modules_vue_loader_lib_loaders_stylePostLoader_js_node_modules_postcss_loader_src_index_js_ref_6_2_node_modules_vue_loader_lib_index_js_vue_loader_options_SiteInfoComponent_vue_vue_type_style_index_0_lang_css___WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! -!../../../../node_modules/style-loader!../../../../node_modules/css-loader??ref--6-1!../../../../node_modules/vue-loader/lib/loaders/stylePostLoader.js!../../../../node_modules/postcss-loader/src??ref--6-2!../../../../node_modules/vue-loader/lib??vue-loader-options!./SiteInfoComponent.vue?vue&type=style&index=0&lang=css& */ "./node_modules/style-loader/index.js!./node_modules/css-loader/index.js?!./node_modules/vue-loader/lib/loaders/stylePostLoader.js!./node_modules/postcss-loader/src/index.js?!./node_modules/vue-loader/lib/index.js?!./resources/js/components/admin/SiteInfoComponent.vue?vue&type=style&index=0&lang=css&");
+/* harmony import */ var _node_modules_style_loader_index_js_node_modules_css_loader_index_js_ref_6_1_node_modules_vue_loader_lib_loaders_stylePostLoader_js_node_modules_postcss_loader_src_index_js_ref_6_2_node_modules_vue_loader_lib_index_js_vue_loader_options_SiteInfoComponent_vue_vue_type_style_index_0_lang_css___WEBPACK_IMPORTED_MODULE_0___default = /*#__PURE__*/__webpack_require__.n(_node_modules_style_loader_index_js_node_modules_css_loader_index_js_ref_6_1_node_modules_vue_loader_lib_loaders_stylePostLoader_js_node_modules_postcss_loader_src_index_js_ref_6_2_node_modules_vue_loader_lib_index_js_vue_loader_options_SiteInfoComponent_vue_vue_type_style_index_0_lang_css___WEBPACK_IMPORTED_MODULE_0__);
+/* harmony reexport (unknown) */ for(var __WEBPACK_IMPORT_KEY__ in _node_modules_style_loader_index_js_node_modules_css_loader_index_js_ref_6_1_node_modules_vue_loader_lib_loaders_stylePostLoader_js_node_modules_postcss_loader_src_index_js_ref_6_2_node_modules_vue_loader_lib_index_js_vue_loader_options_SiteInfoComponent_vue_vue_type_style_index_0_lang_css___WEBPACK_IMPORTED_MODULE_0__) if(["default"].indexOf(__WEBPACK_IMPORT_KEY__) < 0) (function(key) { __webpack_require__.d(__webpack_exports__, key, function() { return _node_modules_style_loader_index_js_node_modules_css_loader_index_js_ref_6_1_node_modules_vue_loader_lib_loaders_stylePostLoader_js_node_modules_postcss_loader_src_index_js_ref_6_2_node_modules_vue_loader_lib_index_js_vue_loader_options_SiteInfoComponent_vue_vue_type_style_index_0_lang_css___WEBPACK_IMPORTED_MODULE_0__[key]; }) }(__WEBPACK_IMPORT_KEY__));
+
+
+/***/ }),
+
+/***/ "./resources/js/components/admin/SiteInfoComponent.vue?vue&type=template&id=6f2766e6&":
+/*!********************************************************************************************!*\
+  !*** ./resources/js/components/admin/SiteInfoComponent.vue?vue&type=template&id=6f2766e6& ***!
+  \********************************************************************************************/
+/*! exports provided: render, staticRenderFns */
+/***/ (function(module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony import */ var _node_modules_vue_loader_lib_loaders_templateLoader_js_vue_loader_options_node_modules_vue_loader_lib_index_js_vue_loader_options_SiteInfoComponent_vue_vue_type_template_id_6f2766e6___WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! -!../../../../node_modules/vue-loader/lib/loaders/templateLoader.js??vue-loader-options!../../../../node_modules/vue-loader/lib??vue-loader-options!./SiteInfoComponent.vue?vue&type=template&id=6f2766e6& */ "./node_modules/vue-loader/lib/loaders/templateLoader.js?!./node_modules/vue-loader/lib/index.js?!./resources/js/components/admin/SiteInfoComponent.vue?vue&type=template&id=6f2766e6&");
+/* harmony reexport (safe) */ __webpack_require__.d(__webpack_exports__, "render", function() { return _node_modules_vue_loader_lib_loaders_templateLoader_js_vue_loader_options_node_modules_vue_loader_lib_index_js_vue_loader_options_SiteInfoComponent_vue_vue_type_template_id_6f2766e6___WEBPACK_IMPORTED_MODULE_0__["render"]; });
+
+/* harmony reexport (safe) */ __webpack_require__.d(__webpack_exports__, "staticRenderFns", function() { return _node_modules_vue_loader_lib_loaders_templateLoader_js_vue_loader_options_node_modules_vue_loader_lib_index_js_vue_loader_options_SiteInfoComponent_vue_vue_type_template_id_6f2766e6___WEBPACK_IMPORTED_MODULE_0__["staticRenderFns"]; });
 
 
 
@@ -109306,18 +110534,23 @@ __webpack_require__.r(__webpack_exports__);
     return {
       tinymceApiKey: 'm963ohe7ztwr5xb9eha6efojiqzzf5nx1bdvt2xs28gbaz59',
       tinymceInit: {
-        height: 500,
+        height: 1500,
         menubar: false,
         language: 'ru',
+        toolbar_mode: 'Wrap',
+        file_picker_types: 'image',
+        toolbar_location: "auto",
         plugins: ["advlist autolink lists link image charmap print preview anchor", "searchreplace visualblocks code fullscreen", "insertdatetime media table paste code help wordcount"],
-        toolbar: "undo redo |image|code| formatselect | bold italic backcolor | \
-                alignleft aligncenter alignright alignjustify | \
-                bullist numlist outdent indent | removeformat |fullscreen|preview",
+        toolbar: "pastetext |\n                simpleImageButton | previewButton |\n                media|undo redo |code| fontsizeselect | blockquote | bold italic strikethrough | \n                alignleft aligncenter alignright alignjustify | \n                bullist numlist outdent indent | removeformat |fullscreen|preview|\n                link unlink\n                ",
+        fontsize_formats: "8pt 9pt 10pt 11pt 12pt 13pt 14pt 16pt 18pt 20pt 22pt 24pt 26pt 28pt 36pt 48pt 72pt",
+        content_style: "body {font-size: 13pt;}",
         toolbar_sticky: true,
         image_uploadtab: true,
         images_upload_base_path: '/some/basepath',
         image_description: false,
-        image_dimensions: false
+        image_dimensions: false,
+        relative_urls: false,
+        remove_script_host: false
       }
     };
   }
@@ -109362,6 +110595,68 @@ function unAuthorizedApiResponseGlobalHandler(router) {
       return Promise.reject(error);
     }
   });
+}
+
+
+
+/***/ }),
+
+/***/ "./resources/js/services/fileService.js":
+/*!**********************************************!*\
+  !*** ./resources/js/services/fileService.js ***!
+  \**********************************************/
+/*! exports provided: isFileSizeMoreThanLimit, getFileSizeInKilobyte */
+/***/ (function(module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export (binding) */ __webpack_require__.d(__webpack_exports__, "isFileSizeMoreThanLimit", function() { return isFileSizeMoreThanLimit; });
+/* harmony export (binding) */ __webpack_require__.d(__webpack_exports__, "getFileSizeInKilobyte", function() { return getFileSizeInKilobyte; });
+function isFileSizeMoreThanLimit(file) {
+  var limit = 150000;
+
+  if (Number(file.size) > limit) {
+    return true;
+  }
+
+  return false;
+}
+
+function getFileSizeInKilobyte(file) {
+  var fileSize = Number(file.size) / 1000;
+  return Math.trunc(fileSize);
+}
+
+
+
+/***/ }),
+
+/***/ "./resources/js/services/languageFromCategory.js":
+/*!*******************************************************!*\
+  !*** ./resources/js/services/languageFromCategory.js ***!
+  \*******************************************************/
+/*! exports provided: getLngFromCategoryId */
+/***/ (function(module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export (binding) */ __webpack_require__.d(__webpack_exports__, "getLngFromCategoryId", function() { return getLngFromCategoryId; });
+var categoryIdsWithLng = {
+  kz: [72, 23],
+  en: [22],
+  cn: [24]
+};
+
+function getLngFromCategoryId(categoryId) {
+  for (var lng in categoryIdsWithLng) {
+    for (var i in categoryIdsWithLng[lng]) {
+      if (categoryIdsWithLng[lng][i] === categoryId) {
+        return lng;
+      }
+    }
+  }
+
+  return 'ru';
 }
 
 

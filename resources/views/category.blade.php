@@ -80,7 +80,7 @@
 							class="col-sm-12"
 							id="showMoreNewsBtn"
 							data-categorySlug="{{$category->slug}}"
-							data-page="1"
+							data-page="0"
 					>
 						<div class="show-more" data-toggle="collapse" data-target="#demo45">
 							<p id="sh_hi">@lang('list.Показать ещё')</p>

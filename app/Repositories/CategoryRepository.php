@@ -42,14 +42,14 @@ class CategoryRepository
     public function getNewsBySlug($slug)
     {
         if ($slug !== 'all') {
-            $news = cache()->remember("news-$slug-1-" . App::getLocale(), now()->addMinutes(1), function () use ($slug) {
+            $news = cache()->remember("news-$slug-" . App::getLocale(), now()->addMinutes(1), function () use ($slug) {
                 $news = $this->getGeneratedMainQueryBySlugWithDateStTillNow($slug)
                     ->orderBy('date_st', 'DESC')
                     ->paginate(102);
                 return $news;
             });
         } else {
-            $news = cache()->remember("news-$slug-1-" . App::getLocale(), now()->addMinutes(1), function () use ($slug) {
+            $news = cache()->remember("news-$slug-" . App::getLocale(), now()->addMinutes(1), function () use ($slug) {
                 $news = $this->getNewsFromAllCategory();
                 return $news;
             });
@@ -76,37 +76,32 @@ class CategoryRepository
      */
     public function getNewsBySlugAndPerPageValue($slug, $perPage, $page)
     {
+        //страница начинается с 0
+        //до показа по странично было выведено 102 новости
+        $offset=102+($page*$perPage);
         if ($slug !== 'all') {
-            $news = cache()->remember("news-$slug-$page-" . App::getLocale(),
+            $news = cache()->remember("news-$slug-per-$page-" . App::getLocale(),
                 now()->addMinutes(1),
-                function () use ($slug, $perPage, $page) {
+                function () use ($slug, $offset, $perPage) {
                     $news = $this->getGeneratedMainQueryBySlugWithDateStTillNow($slug)
                         ->orderBy('date_st', 'DESC')
-                        ->offset(102)
-                        ->paginate($perPage);
+                        ->offset($offset)
+                        ->limit($perPage)
+                        ->get();
                     return $news;
                 });
         } else {
-            $news = cache()->remember("news-$slug-$page-" . App::getLocale(),
+            $news = cache()->remember("news-$slug-per-$page-" . App::getLocale(),
                 now()->addMinutes(1),
-                function () use ($slug, $perPage, $page) {
-                    $news = $this->getNewsFromAllCategoryByPerPageValue($perPage);
+                function () use ($offset,$perPage) {
+                    $news = $this->getGeneratedMainQueryWithDateStTillNow()
+                        ->orderBy('date_st', 'DESC')
+                        ->offset($offset)
+                        ->limit($perPage)
+                        ->get();
                     return $news;
                 });
         }
-
-        return $news;
-    }
-
-    /**
-     * @param $perPage
-     * @return \Illuminate\Contracts\Pagination\LengthAwarePaginator
-     */
-    public function getNewsFromAllCategoryByPerPageValue($perPage)
-    {
-        $news = $this->getGeneratedMainQueryWithDateStTillNow()
-            ->orderBy('date_st', 'DESC')
-            ->paginate($perPage);
         return $news;
     }
 

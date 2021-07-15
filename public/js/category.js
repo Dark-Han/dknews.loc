@@ -2,7 +2,7 @@ $(document).ready(function () {
     //Кнопка показать ещё в блоке новостей текущей категории
     $('#showMoreNewsBtn').on('click', function () {
         let categorySlug = $(this).attr('data-categorySlug');
-        let nextPage = Number($(this).attr('data-page')) + 1;
+        let nextPage = Number($(this).attr('data-page'));
         $(this).attr('data-page', nextPage);
         $.ajax({
             url: '/category/getNewsByPage',
@@ -13,7 +13,9 @@ $(document).ready(function () {
                 perPage: 20
             },
             success: function (res) {
+                console.log(res);
                 $('#moreNewsBlock').append(res.view);
+                $('#showMoreNewsBtn').attr('data-page',res.nextPage);
             },
             error: function (err) {
                 console.log(err);

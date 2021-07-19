@@ -3,6 +3,7 @@
 namespace App\Providers;
 
 use App\Repositories\IndexPageRepository;
+use App\Services\Api\ImageHandlers\JpgCoverHandler;
 use App\Services\Api\ImageHandlers\NewsCoverImageHandler;
 use App\Services\Api\MediaService;
 use App\Services\Api\NewspaperService;
@@ -56,6 +57,7 @@ class DependencyInjectionServiceProvider extends ServiceProvider
             return new NewsService(
                 new NewsCoverImageHandler()
                 ,new SimpleImageHandlerService()
+                , new JpgCoverHandler()
             );
         });
     }

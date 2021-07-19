@@ -544,7 +544,8 @@
                     title: item.title,
                     cover: {
                         small:item.cover1,
-	                    large:item.cover2
+	                    large:item.cover2,
+	                    cover_jpg:item.cover_jpg
                     },
                     disposition_id: item.disposition.id,
                     language_id: item.language_id,
@@ -592,6 +593,7 @@
                 this.overlay = true;
                 let formData = new FormData();
                 formData.append('file', image);
+                formData.append('language_id',this.editedItem.language_id);
                 axios.post('/api/v1/news/cover?_method=PUT', formData, {
                     headers: {
                         'Content-Type': 'multipart/form-data'
@@ -636,6 +638,7 @@
                 this.overlay = true;
                 let formData = new FormData();
                 formData.append('file', image);
+                
                 axios.post('/api/v1/news/simple-image?_method=PUT', formData, {
                     headers: {
                         'Content-Type': 'multipart/form-data'

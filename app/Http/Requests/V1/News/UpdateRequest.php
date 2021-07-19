@@ -14,6 +14,7 @@ class UpdateRequest extends FormRequest
             'category_id'=>'required|integer',
             'cover'=>'required|array',
             'cover.*'=>'required|string',
+            'cover.cover_jpg'=>'nullable|string',
             'disposition_id'=>'required|integer',
             'language_id'=>'required|string',
             'forever'=>'required|boolean',

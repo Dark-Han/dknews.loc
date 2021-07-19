@@ -71,6 +71,9 @@ class NewsController extends Controller
     public function uploadCover(ImageUploadRequest $request, NewsService $newsService)
     {
         $allSizePath=$newsService->uploadCover($request->file);
+        if($request->has('language_id') AND $request->language_id==='en'){
+            $allSizePath['cover_jpg']=$newsService->uploadJpgCover($request->file);
+        }
         return response()->json(['allSizePath'=>$allSizePath]);
     }
 

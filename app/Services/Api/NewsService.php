@@ -16,14 +16,17 @@ class NewsService
     private $coverImageHandler;
 
     private $simpleImageHandler;
+
+    private $jpgCoverHandler;
     /**
      * NewsService constructor.
      * @param iImageHandler $imageHandler
      */
-    public function __construct(iImageHandler $coverImageHandler,iImageHandler $simpleImageHandler)
+    public function __construct(iImageHandler $coverImageHandler,iImageHandler $simpleImageHandler,iImageHandler $jpgCoverHandler)
     {
         $this->coverImageHandler = $coverImageHandler;
         $this->simpleImageHandler=$simpleImageHandler;
+        $this->jpgCoverHandler=$jpgCoverHandler;
     }
 
     /**
@@ -78,6 +81,7 @@ class NewsService
             'forever' => $data['forever'],
             'cover1' => $data['cover']['small'],
             'cover2' => $data['cover']['large'],
+            'cover_jpg'=>$data['cover']['cover_jpg'],
             'date_st' => $data['timestampSt']['date'] . ' ' . $data['timestampSt']['time'],
             'date_en' => $data['timestampEn']['date'] . ' ' . $data['timestampEn']['time']
         ]);
@@ -124,6 +128,7 @@ class NewsService
         $news->forever = $data['forever'];
         $news->cover1 = $data['cover']['small'];
         $news->cover2 = $data['cover']['large'];
+        $news->cover_jpg=$data['cover']['cover_jpg'];
         $news->date_st = $data['timestampSt']['date'] . ' ' . $data['timestampSt']['time'];
         $news->date_en = $data['timestampEn']['date'] . ' ' . $data['timestampEn']['time'];
         $news->images()->createMany($data['uploadedImages']);
@@ -157,6 +162,9 @@ class NewsService
         return $this->coverImageHandler->put('news', $image);
     }
 
+    public function uploadJpgCover($image):string {
+        return $this->jpgCoverHandler->put('news',$image);
+    }
 
     public function uploadSimpleImage($image):string {
         return $this->simpleImageHandler->put('news',$image);

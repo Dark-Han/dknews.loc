@@ -11,10 +11,10 @@ class CreateCategoryRequest extends FormRequest
     public function rules(Request $request)
     {
         return [
-            'name_ru'=>'required',
-            'name_kz'=>'required',
-            'name_en'=>'required',
-            'name_cn'=>'required',
+            'name_ru'=>'nullable|string',
+            'name_kz'=>'nullable|string',
+            'name_en'=>'nullable|string',
+            'name_cn'=>'nullable|string',
             'serial_number_web'=>'required|integer',
             'serial_number_mob'=>'required|integer',
             'cover'=>'required|file|mimes:jpg,png,jpeg,gif,svg'

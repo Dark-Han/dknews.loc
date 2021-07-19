@@ -8,9 +8,9 @@ class AlterParsedTablesPrimaryKeys extends Migration
 {
     public function up()
     {
-        Schema::table('news', function (Blueprint $table) {
-            $table->bigIncrements('id')->change();
-        });
+//        Schema::table('news', function (Blueprint $table) {
+//            $table->bigIncrements('id')->change();
+//        });
 //
 //        Schema::table('categories', function (Blueprint $table) {
 //            $table->increments('id')->change();

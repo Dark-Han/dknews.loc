@@ -55,22 +55,18 @@
                                                 <v-text-field
                                                     v-model="editedItem.name_ru"
                                                     label="Название (ru)"
-                                                    :rules="requiredText('Название (ru)')"
                                                 ></v-text-field>
                                                 <v-text-field
                                                         v-model="editedItem.name_kz"
                                                         label="Название (kz)"
-                                                        :rules="requiredText('Название (kz)')"
                                                 ></v-text-field>
                                                 <v-text-field
                                                         v-model="editedItem.name_en"
                                                         label="Название (en)"
-                                                        :rules="requiredText('Название (en)')"
                                                 ></v-text-field>
                                                 <v-text-field
                                                         v-model="editedItem.name_cn"
                                                         label="Название (cn)"
-                                                        :rules="requiredText('Название (cn)')"
                                                 ></v-text-field>
                                             </v-col>
                                             <v-col cols="6">

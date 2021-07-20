@@ -81,7 +81,7 @@ class NewsService
             'forever' => $data['forever'],
             'cover1' => $data['cover']['small'],
             'cover2' => $data['cover']['large'],
-            'cover_jpg'=>$data['cover']['cover_jpg'],
+            'cover_jpg'=>isset($data['cover']['cover_jpg'])?$data['cover']['cover_jpg']:null,
             'date_st' => $data['timestampSt']['date'] . ' ' . $data['timestampSt']['time'],
             'date_en' => $data['timestampEn']['date'] . ' ' . $data['timestampEn']['time']
         ]);
@@ -116,6 +116,7 @@ class NewsService
      */
     public function update(array $data, int $id): News
     {
+        dd($data);
         $news = News::find($id);
         $news->title = $data['title'];
         $news->text = $data['text'];
@@ -128,7 +129,7 @@ class NewsService
         $news->forever = $data['forever'];
         $news->cover1 = $data['cover']['small'];
         $news->cover2 = $data['cover']['large'];
-        $news->cover_jpg=$data['cover']['cover_jpg'];
+        $news->cover_jpg=isset($data['cover']['cover_jpg'])?$data['cover']['cover_jpg']:null;
         $news->date_st = $data['timestampSt']['date'] . ' ' . $data['timestampSt']['time'];
         $news->date_en = $data['timestampEn']['date'] . ' ' . $data['timestampEn']['time'];
         $news->images()->createMany($data['uploadedImages']);

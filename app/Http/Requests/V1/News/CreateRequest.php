@@ -14,7 +14,6 @@ class CreateRequest extends FormRequest
             'category_id'=>'required|integer',
             'cover'=>'required|array',
             'cover.*'=>'required|string',
-            'cover.cover_jpg'=>'nullable|string',
             'language_id'=>'required|string',
             'disposition_id'=>'required|integer',
             'forever'=>'required|boolean',

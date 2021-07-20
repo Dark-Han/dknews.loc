@@ -12,7 +12,7 @@ class ChinaDayliRssRepository{
         $news = DB::table('news')
             ->join('categories', 'news.category_id', '=', 'categories.id')
             ->select(
-                'news.cover2'
+                'news.cover_jpg'
                 , 'news.title'
                 , 'news.seen'
                 , 'news.slug'
@@ -22,9 +22,9 @@ class ChinaDayliRssRepository{
                 , "categories.$categorySlugColumn as categorySlug"
             )
             ->where('news.date_st', '<=', now())
-            ->whereIn('category_id',[22,27])
+            ->whereIn('category_id',[22])
             ->orderBy('date_st', 'DESC')
-            ->limit(100)
+            ->limit(5)
             ->get();
         return $news;
     }

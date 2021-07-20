@@ -116,7 +116,6 @@ class NewsService
      */
     public function update(array $data, int $id): News
     {
-        dd($data);
         $news = News::find($id);
         $news->title = $data['title'];
         $news->text = $data['text'];

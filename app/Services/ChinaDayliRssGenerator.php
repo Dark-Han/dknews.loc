@@ -51,7 +51,7 @@ class ChinaDayliRssGenerator
             $item = $this->dom->createElement('item');
             $item->appendChild($this->dom->createElement('type', 'Dow Jones news'));
             $item->appendChild($this->dom->createElement('title', $value->title));
-            $item->appendChild($this->dom->createElement('cover', $value->cover2));
+            $item->appendChild($this->dom->createElement('cover', $value->cover_jpg));
             $item->appendChild($this->dom->createElement('date', $value->date_st));
 
             $item->appendChild($this->getCDataSectionFrom($value->text));

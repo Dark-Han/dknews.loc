@@ -52,5 +52,5 @@ Route::middleware('auth:api')->group(function () {
 
 });
 
-
+Route::get('v1/layout','Api\Mobile\V1\LayoutController@getAllData');
 

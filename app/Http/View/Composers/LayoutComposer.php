@@ -2,40 +2,29 @@
 
 namespace App\Http\View\Composers;
 
-use App\Models\BannerWeb;
-use App\Models\Language;
-use App\Models\Link;
-use App\Models\Newspaper;
-use App\Repositories\LayoutRepository;
-use App\Services\CategoryService;
+use App\Services\LayoutService;
 use Illuminate\Support\Facades\App;
 use Illuminate\View\View;
 
 class LayoutComposer
 {
-    private $layoutRepository;
+    private $layoutService;
 
     public function __construct()
     {
-        $this->layoutRepository=new LayoutRepository();
+        $this->layoutService=new LayoutService();
     }
 
     public function compose(View $view)
     {
-        $languages = $this->layoutRepository->getLanguages();
-        $links = $this->layoutRepository->getLinks();
-        $categories=$this->layoutRepository->getCategories();
-        $readInIssueLink=$this->layoutRepository->getReadInIssueCategory()->slug;
-        $parsedData=cache('indicesAndCurrencyAndWeatherParsedData');
-        $lastNewspaperLink=$this->layoutRepository->getLastNewspaperLink();
-
+        $data=$this->layoutService->getAllData();
 
         $view->with('locale',App::getLocale());
-        $view->with('languages', $languages);
-        $view->with('links', $links);
-        $view->with('headerCategories', $categories);
-        $view->with('parsedData', $parsedData);
-        $view->with('readInIssueLink',$readInIssueLink);
-        $view->with('lastNewspaperLink',$lastNewspaperLink);
+        $view->with('languages', $data['languages']);
+        $view->with('links', $data['links']);
+        $view->with('headerCategories', $data['categories']);
+        $view->with('parsedData', $data['parsedData']);
+        $view->with('readInIssueLink',$data['readInIssueLink']);
+        $view->with('lastNewspaperLink',$data['lastNewspaperLink']);
     }
 }

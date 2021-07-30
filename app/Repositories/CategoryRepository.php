@@ -117,7 +117,7 @@ class CategoryRepository
                 $slugColumn = CategoryColumnGenerater::getSlugColumn();
                 $category = Category::select("id","$nameColumn as name", "$slugColumn as slug")
                     ->where($slugColumn, $slug)
-                    ->first();
+                    ->firstOrFail();
                 return $category;
             });
         } else {
@@ -125,6 +125,7 @@ class CategoryRepository
             $category->name = trans('Все новости');
             $category->slug = 'all';
         }
+
         return $category;
     }
 

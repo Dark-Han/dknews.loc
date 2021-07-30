@@ -11,29 +11,11 @@ class CategoryController extends Controller
 {
     public function index(Request $request, CategoryService $categoryService)
     {
-        if (Session::has('categoryFromOldSiteLink')){
-            $category=Session::get('categoryFromOldSiteLink');
-        }else{
-            $category = $categoryService->getCategoryBySlug($request->categorySlug);
-        }
+        $viewData=$categoryService->getAllViewDataBySlug($request->categorySlug);
 
-        if (is_null($category)){
-            abort(404);
-        }
+        $viewData['pageTitle']=$viewData['category']->name.' | DKNews';
 
-        $categoryNews = $categoryService->getNewsBySlug($request->categorySlug);
-        $categoryTopNews=$categoryService->getTopNewsBySlug($request->categorySlug);
-        $categoriesWithMostPopularNews=collect($categoryService->getCategoriesWithMostPopularNews())->take(8);
-
-        $pageTitle=$category->name.' | DKNews';
-
-        return view('category', compact(
-            'categoryNews'
-            , 'category'
-            ,'categoryTopNews'
-            ,'categoriesWithMostPopularNews'
-            ,'pageTitle'
-        ));
+        return view('category', $viewData);
     }
 
     public function getNewsByPage(Request $request){

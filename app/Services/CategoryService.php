@@ -5,7 +5,7 @@ namespace App\Services;
 use App\Models\Category;
 use App\Repositories\CategoryRepository;
 use Illuminate\Support\Facades\App;
-
+use Illuminate\Support\Facades\Session;
 /**
  * Class CategoryService
  * @package App\Services
@@ -52,6 +52,18 @@ class CategoryService
         return $categories;
     }
 
+    public function getAllViewDataBySlug(string $slug):array {
+        if (Session::has('categoryFromOldSiteLink')){
+            $data['category']=Session::get('categoryFromOldSiteLink');
+        }else{
+            $data['category']=$this->categoryRepository->getCategoryBySlug($slug);
+        }
+
+        $data['categoryNews']=$this->categoryRepository->getNewsBySlug($slug);
+        $data['categoryTopNews']=$this->categoryRepository->getTopNewsBySlug($slug);
+        $data['categoriesWithMostPopularNews']=collect($this->categoryRepository->getCategoriesWithMostPopularNews())->take(8);
+        return $data;
+    }
 
     /**
      * @param $slug

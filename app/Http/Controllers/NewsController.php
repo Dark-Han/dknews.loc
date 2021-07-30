@@ -2,9 +2,8 @@
 
 namespace App\Http\Controllers;
 
-use App\Models\News;
 use App\Repositories\NewsPageRepository;
-use App\Services\CategoryService;
+use App\Services\NewsService;
 use App\Services\NewsSlugParser;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\App;
@@ -13,12 +12,9 @@ use Illuminate\Support\Facades\Session;
 class NewsController extends Controller
 {
 
-    public function index(Request $request, CategoryService $categoryService, NewsPageRepository $newsPageRepository, NewsSlugParser $newsSlugParser)
+    public function index(Request $request, NewsService $newsService, NewsPageRepository $newsPageRepository, NewsSlugParser $newsSlugParser)
     {
-        if(Session::has('newsWithCurrentSlug') AND Session::get('newsWithCurrentSlug') instanceof News){
-            $news = Session::get('newsWithCurrentSlug');
-        }
-        else if(Session::has('newsFromOldSiteLink')){
+        if(Session::has('newsFromOldSiteLink')){
             $news = Session::get('newsFromOldSiteLink');
         }
         else {
@@ -30,23 +26,11 @@ class NewsController extends Controller
             }
         }
 
-        $currentNewsLink='/' . App::getLocale() . '/' . $news->category->slug . '/' . $news->slug;
+        $data=$newsService->getAllViewDataBySlug($request->newsSlug);
 
-        $mostPopularNews = $newsPageRepository->getMostPopularNewsOfCategory($news->category->id);
+        $data['pageTitle']=$news->title.' | DKNews';
 
-        $category = $categoryService->getCategoryBySlug($request->categorySlug);
-
-        $pageTitle=$news->title.' | DKNews';
-
-        $innerNews=$news;
-
-        return view('news', compact(
-            'innerNews'
-            , 'category'
-            , 'mostPopularNews'
-            ,'currentNewsLink'
-            ,'pageTitle'
-        ));
+        return view('news', $data);
     }
 
     public function getScrolledNextNews(Request $request,NewsPageRepository $newsPageRepository){

@@ -25,10 +25,11 @@ class NewsPageRepository
 //                now()->addMinutes(5),
 //                function () use ($id){
                 $categorySlug = CategoryColumnGenerater::getSlugColumn();
+                $categoryName=CategoryColumnGenerater::getNameColumn();
                 $news = News::where('id', $id)
                     ->with([
-                        'category' => function ($query) use ($categorySlug) {
-                            return $query->select('id', "$categorySlug as slug");
+                        'category' => function ($query) use ($categorySlug,$categoryName) {
+                            return $query->select('id', "$categorySlug as slug","$categoryName as name");
                         }
                     ])
                     ->firstOrFail();

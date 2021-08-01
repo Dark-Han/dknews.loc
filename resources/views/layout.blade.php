@@ -576,7 +576,7 @@
 							<li><a href="/advertising">@lang('list.Реклама')</a></li>
 							<li><a href="/legal-information">@lang('list.Правовая информация')</a></li>
 							<li><a href="/contacts">@lang('list.Контакты')</a></li>
-							<li><a href="site-map.php">@lang('list.Карта сайта')</a></li>
+							<li><a href="#">@lang('list.Карта сайта')</a></li>
 						</ul>
 					</div>
 				</div>

@@ -6,12 +6,13 @@ use App\Models\Journal;
 use App\Repositories\CategoryRepository;
 use App\Repositories\IndexPageRepository;
 use App\Repositories\NewsPageRepository;
+use App\Services\IndexPageService;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\App;
 
 class IndexController extends Controller
 {
-    public function index(Request $request, IndexPageRepository $indexPageRepository)
+    public function index(Request $request, IndexPageService $indexPageService)
     {
         //если был переход по старой ссылке сайта
         //например
@@ -43,32 +44,8 @@ class IndexController extends Controller
             return redirect($route,301);
         }
 
-        $topNews = $indexPageRepository->getTopNews();
-        $newsFeedSectionNews = $indexPageRepository->getNewsFeedSectionNews();
-        $categories = $indexPageRepository->getAllCategories();
-        $specificCategories = $indexPageRepository->getSpecificCategories();
-        $mediaCategories = $indexPageRepository->getMediaCategoriesWithNews();
-        $infographicsNews = $indexPageRepository->getInfographicsNews();
-        $mediaPartners = $indexPageRepository->getMediaPartners();
-        $silkAndRoadNews = $indexPageRepository->getSilkRoadNews();
-        $silkAndRoadJournal = $indexPageRepository->getSilkAndRoadJournal();
-        $beltAndRoadJournal = $indexPageRepository->getBeltAndRoadJournal();
+        $viewData=$indexPageService->getAllViewData();
 
-        $pageTitle = trans('list.Новости Казахстана и мира, экономики и политики, бизнеса и финансов | DKNews');
-
-        return view('index', compact(
-                'topNews'
-                , 'newsFeedSectionNews'
-                , 'categories'
-                , 'specificCategories'
-                , 'mediaCategories'
-                , 'infographicsNews'
-                , 'mediaPartners'
-                , 'silkAndRoadNews'
-                , 'silkAndRoadJournal'
-                , 'beltAndRoadJournal'
-                ,'pageTitle'
-            )
-        );
+        return view('index',$viewData);
     }
 }

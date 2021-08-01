@@ -7,7 +7,7 @@ use App\Services\Api\ImageHandlers\JpgCoverHandler;
 use App\Services\Api\ImageHandlers\NewsCoverImageHandler;
 use App\Services\Api\MediaService;
 use App\Services\Api\NewspaperService;
-use App\Services\IndexService;
+use App\Services\IndexPageService;
 use App\Services\NewsSlugParser;
 use Illuminate\Support\ServiceProvider;
 
@@ -22,7 +22,7 @@ class DependencyInjectionServiceProvider extends ServiceProvider
 {
 
     public $singletons = [
-        'IndexService'=>IndexService::class,
+        'IndexService'=>IndexPageService::class,
         'IndexPageRepository'=>IndexPageRepository::class
     ];
 

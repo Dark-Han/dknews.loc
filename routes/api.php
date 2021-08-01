@@ -55,4 +55,5 @@ Route::middleware('auth:api')->group(function () {
 Route::get('v1/layout','Api\Mobile\V1\LayoutController@getAllData');
 Route::get('v1/category-page','Api\Mobile\V1\CategoryPageController@getAllData');
 Route::get('v1/news-page','Api\Mobile\V1\NewsPageController@getAllData');
+Route::get('v1/index-page','Api\Mobile\V1\IndexPageController@getAllData');
 

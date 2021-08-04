@@ -396,7 +396,7 @@
 								<button class="dropdown-toggle" data-toggle="dropdown">@lang('list.Газета')
 									<span class="caret"></span></button>
 								<ul class="dropdown-menu">
-									<li><a href="/{{$locale}}/{{$readInIssueLink}}">@lang('list.Читайте в номере')</a></li>
+									<li><a href="{{$readInIssueLink}}">@lang('list.Читайте в номере')</a></li>
 									<li><a  target='_blank'
 									        href="/{{$locale}}/{{$lastNewspaperLink}}"
 									       style="color: white;cursor: pointer;">@lang('list.Свежий выпуск ДК')</a></li>

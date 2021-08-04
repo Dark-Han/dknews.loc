@@ -18,7 +18,6 @@ class LayoutComposer
     public function compose(View $view)
     {
         $data=$this->layoutService->getAllData();
-
         $view->with('locale',App::getLocale());
         $view->with('languages', $data['languages']);
         $view->with('links', $data['links']);

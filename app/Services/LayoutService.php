@@ -36,7 +36,7 @@ class LayoutService {
             $category = Category::select("id", "$nameColumn as name", "$slugColumn as slug")
                 ->where('id', 27)
                 ->firstOrFail();
-            return $category;
+            return asset(App::getLocale().'/'.$category->slug);
         });
 
         $newspaper=Newspaper::orderBy('id','DESC')->first();

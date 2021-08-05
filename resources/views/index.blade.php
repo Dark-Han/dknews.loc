@@ -93,11 +93,11 @@
 
 			@foreach($specificCategories as $i=>$category)
 			@include('indexPageBlocks.specificCategory',['category'=>$category])
-			@if($i===0)
+			@if($specificCategories->first()->id===$category->id)
 			@if(!empty(bannerBySerialNumber(6)))
 			<div class="col-sm-12">
 				<div class="banner-img wow slideInUp bannerBlock"
-				     data-id='{{bannerBySerialNumber(2)->id}}'
+				     data-id='{{bannerBySerialNumber(6)->id}}'
 				     style="visibility: visible;">
 					<a href="{{bannerBySerialNumber(6)->link}}"
 					   target="_blank">

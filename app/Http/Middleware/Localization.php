@@ -26,6 +26,8 @@ class Localization
                     App::setLocale($localization);
                     $this->setDateLocalization($localization);
                     return $next($request);
+                }else{
+                    abort(404);
                 }
             }
             App::setLocale('ru');
@@ -36,7 +38,10 @@ class Localization
         if(in_array($localization,$existingLocalizations)){
             App::setLocale($localization);
             $this->setDateLocalization($localization);
+        }else{
+            abort(404);
         }
+
         return $next($request);
     }
 

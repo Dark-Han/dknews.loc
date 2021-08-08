@@ -9,7 +9,7 @@
 					<ul>
 						<li><a href="/{{$locale}}">Главная</a></li>
 						<li>/</li>
-						<li><a href="/{{"$locale/$innerNews->category->slug"}}">{{$innerNews->category->name}}</a></li>
+						<li><a href="{{asset("$locale/".$innerNews->category->slug)}}">{{$innerNews->category->name}}</a></li>
 						<li>/</li>
 						<li>{{$innerNews->title}}</li>
 					</ul>

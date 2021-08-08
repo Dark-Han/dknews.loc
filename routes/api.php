@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Middleware\Localization;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
 
@@ -52,8 +53,12 @@ Route::middleware('auth:api')->group(function () {
 
 });
 
-Route::get('v1/layout','Api\Mobile\V1\LayoutController@getAllData');
-Route::get('v1/category-page','Api\Mobile\V1\CategoryPageController@getAllData');
-Route::get('v1/news-page','Api\Mobile\V1\NewsPageController@getAllData');
-Route::get('v1/index-page','Api\Mobile\V1\IndexPageController@getAllData');
+Route::middleware([Localization::class])->group(function () {
+    Route::get('v1/{localization?}','Api\Mobile\V1\IndexPageController@getAllData');
+    Route::get('v1/{localization}/layout','Api\Mobile\V1\LayoutController@getAllData');
+    Route::get('v1/{localization}/{categorySlug}','Api\Mobile\V1\CategoryPageController@getAllData');
+    Route::get('v1/{localization}/{categorySlug}/{newsSlug}','Api\Mobile\V1\NewsPageController@getAllData');
+});
+
+
 

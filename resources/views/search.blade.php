@@ -12,7 +12,7 @@
 				</ul>
 			</div>
 			<div class="main-title">
-				<h4>@lang('list.Результаты поиска по запросу:') {{$searched}}</h4>
+				<h4>@lang('list.Результаты поиска по запросу'): {{$searched}}</h4>
 			</div>
 		</div>
 		<div class="col-sm-12">

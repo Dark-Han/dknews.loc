@@ -123,7 +123,7 @@ class IndexPageRepository
     public function getSpecificCategories()
     {
         return $this->categoriesWithNews
-            ->whereIn('id', [78,19, 27, 73]);
+            ->whereIn('id', [78,19, 27, 73,75]);
     }
 
     /**

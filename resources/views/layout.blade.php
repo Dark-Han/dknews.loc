@@ -626,7 +626,7 @@
 
 <script src="{{asset('js/jquery-3.2.1.min.js')}}"></script>
 <script src="{{asset('js/category.js')}}?v=1"></script>
-<script src="{{asset('js/layout.js')}}"></script>
+<script src="{{asset('js/layout.js')}}?v=1"></script>
 <script src="{{asset('js/index.js')}}"></script>
 <script src="{{asset('js/news.js')}}"></script>
 

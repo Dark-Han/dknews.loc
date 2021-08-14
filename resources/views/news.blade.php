@@ -7,7 +7,7 @@
 			<div class="col-sm-12">
 				<div class="breadcrumbs wow fadeInLeft">
 					<ul>
-						<li><a href="/{{$locale}}">Главная</a></li>
+						<li><a href="/{{$locale}}">@lang('list.Главная')</a></li>
 						<li>/</li>
 						<li><a href="{{asset("$locale/".$innerNews->category->slug)}}">{{$innerNews->category->name}}</a></li>
 						<li>/</li>
@@ -38,7 +38,7 @@
 			<div class="col-sm-4 wow fadeIn col-lg-3" style="visibility: visible;">
 				<div class="main-white-section fixed-block">
 					<div class="sidebar-title">
-						<h6>Выбор читателей</h6>
+						<h6>@lang('list.Выбор читателей')</h6>
 					</div>
 					<div class="side-bar-scroll">
 						@foreach($mostPopularNews as $news)

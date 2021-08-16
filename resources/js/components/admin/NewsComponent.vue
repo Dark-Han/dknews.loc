@@ -328,7 +328,7 @@
 	        searched:'',
             editedItem: {
                 title: '',
-                category_id: '',
+                category_id: null,
                 language_id: 'ru',
                 text: '',
                 disposition_id: 1,
@@ -344,7 +344,7 @@
             },
             defaultItem: {
                 title: '',
-                category_id: '',
+                category_id: null,
                 language_id: 'ru',
                 text: '',
                 disposition_id: 1,
@@ -578,7 +578,16 @@
                 if(image===undefined){
                     return;
                 }
-
+				
+                if(this.editedItem.category_id===null){
+                    this.showSnack('error'
+                        , 'Необходимо выбрать категорию!'
+                        , 4000);
+                    document.getElementById('newsCover').value=null;
+                    this.$refs.newsCover.reset();
+                    return;
+                }
+                
                 if (isFileSizeMoreThanLimit(image)) {
                     let fileSize = getFileSizeInKilobyte(image);
                     this.showSnack('error'

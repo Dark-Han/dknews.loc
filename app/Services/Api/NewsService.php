@@ -122,7 +122,6 @@ class NewsService
         $news->language_id = $data['language_id'];
         $news->disposition_id = $data['disposition_id'];
         $news->limit_id = $data['limit_id'];
-        $news->seen = $data['seen'];
         $news->must_seen = $data['must_seen'];
         $news->category_id = $data['category_id'];
         $news->forever = $data['forever'];

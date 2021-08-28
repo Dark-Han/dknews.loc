@@ -19,7 +19,7 @@
 	<link rel="stylesheet" href="{{asset('css/bootstrap.css')}}">
 	<link rel="stylesheet" href="{{asset('css/animate.css')}}">
 	<link rel="stylesheet" href="{{asset('css/style.css?v=17')}}">
-	<link rel="stylesheet" href="{{asset('css/main.css?v=17')}}">
+	<link rel="stylesheet" href="{{asset('css/main.css?v=18')}}">
 	<link rel="stylesheet" href="{{asset('css/smoothbox.css')}}">
 	<link rel="stylesheet" href="{{asset('css/hc-offcanvas-nav.css')}}">
 	<link rel="stylesheet" href="https://use.fontawesome.com/releases/v5.7.1/css/all.css">
@@ -193,7 +193,7 @@
 <script type="text/javascript" src="https://vk.com/js/api/share.js?93" charset="windows-1251"></script>
 
 </head>
-<body>
+<body class="black-and-white">
 <div class="content">
 
 	<!--    header-->

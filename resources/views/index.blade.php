@@ -47,7 +47,7 @@
 					</div>
 				</div>
 			</div>
-			@if(!empty(bannerBySerialNumber(2)))
+			<!-- @if(!empty(bannerBySerialNumber(2)))
 			<div class="col-sm-12">
 				<div class="banner-img wow slideInUp bannerBlock"
 				     data-id='{{bannerBySerialNumber(2)->id}}'
@@ -63,7 +63,10 @@
 					</a>
 				</div>
 			</div>
-			@endif
+			@endif -->
+
+			@include('indexPageBlocks.banners.traurBanners')
+
 
 			<div class="col-sm-12">
 				<div class="main-white-section wow fadeIn popular_sections">

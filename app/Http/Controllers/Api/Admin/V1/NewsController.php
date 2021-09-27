@@ -70,10 +70,19 @@ class NewsController extends Controller
      */
     public function uploadCover(ImageUploadRequest $request, NewsService $newsService)
     {
-        $allSizePath=$newsService->uploadCover($request->file);
+        //Если это обложка раздела ИНФОГРАФИКИ
+        //то не обрабатываем её
+        if((int)$request->category_id===64){
+            $allSizePath['large']=asset('storage/'.$newsService->uploadSimpleImage($request->file));
+            $allSizePath['small']=asset('storage/'.$newsService->uploadSimpleImage($request->file));
+        }else{
+            $allSizePath=$newsService->uploadCover($request->file);
+        }
+
         if($request->has('language_id') AND $request->language_id==='en'){
             $allSizePath['cover_jpg']=$newsService->uploadJpgCover($request->file);
         }
+
         return response()->json(['allSizePath'=>$allSizePath]);
     }
 

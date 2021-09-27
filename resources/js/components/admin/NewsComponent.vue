@@ -401,6 +401,7 @@
 	        'editedItem.category_id':function(val){
                 let lng=getLngFromCategoryId(val);
                 this.editedItem.language_id=lng;
+                this.$refs.newsCover.reset();
 	        },
             dialog(val) {
                 if (!val) {
@@ -600,9 +601,12 @@
                 }
                 
                 this.overlay = true;
+                
                 let formData = new FormData();
                 formData.append('file', image);
                 formData.append('language_id',this.editedItem.language_id);
+                formData.append('category_id',this.editedItem.category_id);
+
                 axios.post('/api/v1/news/cover?_method=PUT', formData, {
                     headers: {
                         'Content-Type': 'multipart/form-data'

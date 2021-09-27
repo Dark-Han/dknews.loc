@@ -83,6 +83,9 @@ class NewsController extends Controller
             $allSizePath['cover_jpg']=$newsService->uploadJpgCover($request->file);
         }
 
+        //сохраняем и исходный формат картинки
+        $allSizePath['cover_initial']=asset('storage/'.$newsService->uploadSimpleImage($request->file));
+
         return response()->json(['allSizePath'=>$allSizePath]);
     }
 

@@ -32,7 +32,7 @@
     <meta property="og:type" content="article" />
     <meta property="og:title" content="{{$innerNews->title}}" />
 
-    <meta property="og:image" content="{{$innerNews->cover2}}" />
+    <meta property="og:image" content="{{$innerNews->cover_initial}}" />
 
     @if($innerNews->id>190272)
     <meta property="og:image:type" content="image/webp" />

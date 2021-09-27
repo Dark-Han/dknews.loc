@@ -193,7 +193,7 @@
 <script type="text/javascript" src="https://vk.com/js/api/share.js?93" charset="windows-1251"></script>
 
 </head>
-<body class="black-and-white">
+<body>
 <div class="content">
 
 	<!--    header-->

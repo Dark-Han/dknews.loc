@@ -65,9 +65,6 @@
 			</div>
 			@endif -->
 
-			@include('indexPageBlocks.banners.traurBanners')
-
-
 			<div class="col-sm-12">
 				<div class="main-white-section wow fadeIn popular_sections">
 					<div class="row">

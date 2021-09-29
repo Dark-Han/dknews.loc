@@ -539,6 +539,7 @@
                     });
             },
             editItem(item) {
+                console.log(item);
                 this.editedIndex = this.data.indexOf(item);
                 this.editedItem = {
                     id: item.id,
@@ -546,7 +547,8 @@
                     cover: {
                         small:item.cover1,
 	                    large:item.cover2,
-	                    cover_jpg:item.cover_jpg
+	                    cover_jpg:item.cover_jpg,
+                        cover_initial:item.cover_initial
                     },
                     disposition_id: item.disposition.id,
                     language_id: item.language_id,

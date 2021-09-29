@@ -36,7 +36,8 @@ class NewsResource extends JsonResource
             'forever'=>$this->forever,
             'cover1' => $this->cover1,
             'cover2' => $this->cover2,
-            'cover_jpg' => $this->cover_jpg
+            'cover_jpg' => $this->cover_jpg,
+            'cover_initial' => $this->cover_initial
         ];
     }
 }

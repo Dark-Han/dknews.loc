@@ -27,22 +27,6 @@ $row++;
 		</a>
 	</div>
 </div>
-@elseif($row===1 AND $col===3 AND in_array($locale,['ru','kz']))
-<div class="col-xl-3 col-md-4 col-sm-6">
-	<div class="banner-m">
-		<a href="https://eamedia.org" target="_blank">
-		    @if($locale==='ru')
-		    <img src="{{asset('images/EAMF_ru.jpg')}}"
-		    class="img-fluid"
-		    alt="">
-		    @else
-		    <img src="{{asset('images/EAMF_kz.jpg')}}"
-            		    class="img-fluid"
-            		    alt="">
-		    @endif
-		</a>
-	</div>
-</div>
 @else
 <div class="col-xl-3 col-md-4 col-sm-6" data-row="{{$row}}" data-col="{{$col}}">
 	<div class="category-news">

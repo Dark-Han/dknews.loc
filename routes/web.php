@@ -3,11 +3,10 @@
 use App\Http\Middleware\Localization;
 use Illuminate\Support\Facades\Route;
 
-//Route::get('/test1',function (){
-//    abort(500);
-//});
-//Админка
 
+// Route::get('/new-index','NewIndexController@index');
+
+//Админка
 Route::get('/login','AuthController@login')->name('login');
 Route::get('/register','AuthController@register');
 
@@ -24,7 +23,12 @@ Route::get('/china_dayli/get_parsed_news','ChinaDayliController@getParsedNews');
 Route::get('/china-daily/rss-news','ChinaDayliController@getRss');
 
 //парсеры
-Route::get('/parse','ParserController@parse');
+// Route::get('/parse','ParserController@parse');
+Route::get('/parse-weather','ParserController@parseWeather');
+Route::get('/parse-stock-indices','ParserController@parseStockIndices');
+Route::get('/parse-currency','ParserController@parseCurrency');
+Route::get('/parse-oil','ParserController@parseOil');
+Route::get('/parse-gold','ParserController@parseGold');
 
 //архивные новости
 Route::get('/archive/{date}','ArchiveNewsController@index');

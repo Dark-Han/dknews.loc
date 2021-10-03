@@ -10,25 +10,28 @@ use App\Services\Parsers\Commands\WeatherParseCommand;
 
 class ParserController extends Controller
 {
-    public function parse()
-    {
-        $parsedData=[];
-
+    public function parseWeather(){
         $weatherParserCommand = new WeatherParseCommand();
-        $parsedData['weather']=$weatherParserCommand->getParsedData();
+        cache(['weather'=>$weatherParserCommand->getParsedData()],now()->addMinutes(30));
+    }
 
+    public function parseStockIndices(){
         $stockIndicesParserCommand = new StockIndicesParseCommand();
-        $parsedData['stockIndices']=$stockIndicesParserCommand->getParsedData();
+        cache(['stockIndices'=>$stockIndicesParserCommand->getParsedData()],now()->addMinutes(30));
+    }
 
+    public function parseCurrency(){
         $currencyParserCommand = new CurrencyParseCommand();
-        $parsedData['currency']=$currencyParserCommand->getParsedData();
+        cache(['currency'=>$currencyParserCommand->getParsedData()],now()->addMinutes(30));
+    }
 
+    public function parseOil(){
         $oilParserCommand = new OilParseCommand();
-        $parsedData['oil']=$oilParserCommand->getParsedData();
+        cache(['oil'=>$oilParserCommand->getParsedData()],now()->addMinutes(30));
+    }
 
+    public function parseGold(){
         $goldParserCommand=new GoldParseCommand();
-        $parsedData['gold']=$goldParserCommand->getParsedData();
-
-        cache(['indicesAndCurrencyAndWeatherParsedData'=>$parsedData],now()->addMinutes(30));
+        cache(['gold'=>$goldParserCommand->getParsedData()],now()->addMinutes(30));
     }
 }

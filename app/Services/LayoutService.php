@@ -42,7 +42,12 @@ class LayoutService {
         $newspaper=Newspaper::orderBy('id','DESC')->first();
         $data['lastNewspaperLink']="newspapers-archive/".$newspaper->for_all_time_serial_number."/".$newspaper->for_year_serial_number;
 
-        $data['parsedData']=cache('indicesAndCurrencyAndWeatherParsedData');
+        $data['parsedData']['weather']=cache('weather');
+        $data['parsedData']['stockIndices']=cache('stockIndices');
+        $data['parsedData']['currency']=cache('currency');
+        $data['parsedData']['oil']=cache('oil');
+        $data['parsedData']['gold']=cache('gold');
+
         return $data;
     }
 

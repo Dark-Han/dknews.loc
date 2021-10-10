@@ -23,8 +23,8 @@ class GismeteoWeatherParser implements iParserFromHtml
     {
         $this->dom->loadFromUrl($this->url);
 
-        $svg = $this->dom->find('.tab .img')[0]->innerHtml;
-        $degree = (int)$this->dom->find('.tab .js_value ')[0]->firstChild()->text;
+        $svg = $this->dom->find('.tab-icon')[0]->innerHtml;
+        $degree = (int)$this->dom->find('.weather-value')[0]->firstChild()->text;
 
         $this->parsedData = [
             'svg' => $svg,

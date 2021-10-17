@@ -28,6 +28,8 @@ class AppServiceProvider extends ServiceProvider
      */
     public function boot()
     {
+        View::composer('newSite.*', LayoutComposer::class);
+
         Date::setlocale(config('app.locale'));
         View::composer('layout', LayoutComposer::class);
         View::composer('siteInfo', SiteInfoComposer::class);

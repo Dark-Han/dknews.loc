@@ -67,6 +67,7 @@ class IndexPageRepository
                 , 'news.title'
                 , 'news.seen'
                 , 'news.slug'
+                , 'news.date_st'
                 , "categories.$categorySlugColumn as categorySlug"
                 , "categories.$categoriesNameColumn as categoryName"
             )
@@ -104,6 +105,18 @@ class IndexPageRepository
     {
         $mediaPartners = cache()->remember("indexPageMediaPartners", now()->addMinutes(90), function () {
             $mediaPartners = Media::all()->groupBy('size_id');
+            return $mediaPartners;
+        });
+        return $mediaPartners;
+    }
+
+        /**
+     * @return Media[]|\Illuminate\Database\Eloquent\Collection
+     */
+    public function mediaPartners()
+    {
+        $mediaPartners = cache()->remember("mediaPartners", now()->addMinutes(90), function () {
+            $mediaPartners = Media::all();
             return $mediaPartners;
         });
         return $mediaPartners;
@@ -183,6 +196,16 @@ class IndexPageRepository
         });
 
         return $journal;
+    }
+
+    public function getWindowToChinaCategory(){
+        return $this->categoriesWithNews
+            ->where('id', 19)->first();
+    }
+
+    public function getReadInTheIssueCategory(){
+        return $this->categoriesWithNews
+            ->where('id', 27)->first();
     }
 
     /**

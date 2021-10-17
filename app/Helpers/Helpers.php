@@ -4,10 +4,43 @@ use App\Models\BannerWeb;
 use Jenssegers\Date\Date;
 
 //Форматирование даты
-function formatDate($date)
+function formatDate($newsDate)
 {
-    //Данный фасад форматирует дату с учётом локализации
-    return Date::parse($date)->format('j F Y, H:i');
+    $formattedNewsDate=[
+        'day'=>(int)date('d',strtotime($newsDate)),
+        'month'=>(int)date('m',strtotime($newsDate)),
+        'year'=>(int)date('Y',strtotime($newsDate))
+    ];
+
+    $currentDate=[
+        'day'=>(int)date('d'),
+        'month'=>(int)date('m'),
+        'year'=>(int)date('Y')
+    ];
+    
+    if($currentDate['year']>$formattedNewsDate['year']){
+        return Date::parse($newsDate)->format('j F Y, H:i');
+    }
+
+    if($currentDate['day']===$formattedNewsDate['day']
+        AND $currentDate['month']===$formattedNewsDate['month']
+        AND $currentDate['year']===$formattedNewsDate['year']
+        )
+    {
+        return 'Сегодня, '.date('H:i',strtotime($newsDate)); 
+    }
+
+    if($currentDate['month']>$formattedNewsDate['month']
+        OR ($currentDate['day']>$formattedNewsDate['day']
+            AND 
+            $currentDate['month']===$formattedNewsDate['month'])
+    ){
+        return Date::parse($newsDate)->format('j F, H:i');   
+    }
+}
+
+function getTime($date){
+    return Date::parse($date)->format('H:i');
 }
 
 function showCover($path)

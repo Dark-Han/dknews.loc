@@ -3063,10 +3063,6 @@ __webpack_require__.r(__webpack_exports__);
 //
 //
 //
-//
-//
-//
-//
 
 /* harmony default export */ __webpack_exports__["default"] = ({
   mixins: [_mixins_main_js__WEBPACK_IMPORTED_MODULE_0__["default"]],
@@ -4815,7 +4811,7 @@ __webpack_require__.r(__webpack_exports__);
       searched: '',
       editedItem: {
         title: '',
-        category_id: '',
+        category_id: null,
         language_id: 'ru',
         text: '',
         disposition_id: 1,
@@ -4831,7 +4827,7 @@ __webpack_require__.r(__webpack_exports__);
       },
       defaultItem: {
         title: '',
-        category_id: '',
+        category_id: null,
         language_id: 'ru',
         text: '',
         disposition_id: 1,
@@ -4890,6 +4886,7 @@ __webpack_require__.r(__webpack_exports__);
     'editedItem.category_id': function editedItemCategory_id(val) {
       var lng = Object(_services_languageFromCategory__WEBPACK_IMPORTED_MODULE_5__["getLngFromCategoryId"])(val);
       this.editedItem.language_id = lng;
+      this.$refs.newsCover.reset();
     },
     dialog: function dialog(val) {
       if (!val) {
@@ -5036,13 +5033,16 @@ __webpack_require__.r(__webpack_exports__);
       });
     },
     editItem: function editItem(item) {
+      console.log(item);
       this.editedIndex = this.data.indexOf(item);
       this.editedItem = {
         id: item.id,
         title: item.title,
         cover: {
           small: item.cover1,
-          large: item.cover2
+          large: item.cover2,
+          cover_jpg: item.cover_jpg,
+          cover_initial: item.cover_initial
         },
         disposition_id: item.disposition.id,
         language_id: item.language_id,
@@ -5078,6 +5078,13 @@ __webpack_require__.r(__webpack_exports__);
         return;
       }
 
+      if (this.editedItem.category_id === null) {
+        this.showSnack('error', 'Необходимо выбрать категорию!', 4000);
+        document.getElementById('newsCover').value = null;
+        this.$refs.newsCover.reset();
+        return;
+      }
+
       if (Object(_services_fileService__WEBPACK_IMPORTED_MODULE_4__["isFileSizeMoreThanLimit"])(image)) {
         var fileSize = Object(_services_fileService__WEBPACK_IMPORTED_MODULE_4__["getFileSizeInKilobyte"])(image);
         this.showSnack('error', 'Превышен лимит размера загружаемого файла, размер файла: ' + fileSize + ' КБ', 4000);
@@ -5092,6 +5099,8 @@ __webpack_require__.r(__webpack_exports__);
       this.overlay = true;
       var formData = new FormData();
       formData.append('file', image);
+      formData.append('language_id', this.editedItem.language_id);
+      formData.append('category_id', this.editedItem.category_id);
       axios.post('/api/v1/news/cover?_method=PUT', formData, {
         headers: {
           'Content-Type': 'multipart/form-data'
@@ -44686,10 +44695,7 @@ var render = function() {
                                               [
                                                 _c("v-text-field", {
                                                   attrs: {
-                                                    label: "Название (ru)",
-                                                    rules: _vm.requiredText(
-                                                      "Название (ru)"
-                                                    )
+                                                    label: "Название (ru)"
                                                   },
                                                   model: {
                                                     value:
@@ -44708,10 +44714,7 @@ var render = function() {
                                                 _vm._v(" "),
                                                 _c("v-text-field", {
                                                   attrs: {
-                                                    label: "Название (kz)",
-                                                    rules: _vm.requiredText(
-                                                      "Название (kz)"
-                                                    )
+                                                    label: "Название (kz)"
                                                   },
                                                   model: {
                                                     value:
@@ -44730,10 +44733,7 @@ var render = function() {
                                                 _vm._v(" "),
                                                 _c("v-text-field", {
                                                   attrs: {
-                                                    label: "Название (en)",
-                                                    rules: _vm.requiredText(
-                                                      "Название (en)"
-                                                    )
+                                                    label: "Название (en)"
                                                   },
                                                   model: {
                                                     value:
@@ -44752,10 +44752,7 @@ var render = function() {
                                                 _vm._v(" "),
                                                 _c("v-text-field", {
                                                   attrs: {
-                                                    label: "Название (cn)",
-                                                    rules: _vm.requiredText(
-                                                      "Название (cn)"
-                                                    )
+                                                    label: "Название (cn)"
                                                   },
                                                   model: {
                                                     value:

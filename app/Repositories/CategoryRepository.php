@@ -130,7 +130,7 @@ class CategoryRepository
     }
 
     public function getById($categoryId){
-        $category = cache()->remember("category-$categoryId-" . App::getLocale(), now()->addMinutes(24 * 60), function () use ($categoryId) {
+        $category = cache()->remember("category-$categoryId-".App::getLocale(), now()->addMinutes(24 * 60), function () use ($categoryId) {
             $nameColumn = CategoryColumnGenerater::getNameColumn();
             $slugColumn = CategoryColumnGenerater::getSlugColumn();
             $category = Category::select("id","$nameColumn as name", "$slugColumn as slug")
@@ -146,7 +146,7 @@ class CategoryRepository
      */
     public function getTopNewsBySlug($slug)
     {
-        $news = cache()->remember("topNewsOfCategory-$slug", now()->addMinutes(90), function () use ($slug) {
+        $news = cache()->remember("topNewsOfCategory-$slug-".App::getLocale(), now()->addMinutes(90), function () use ($slug) {
             if ($slug !== 'all') {
                 $news = $this->getGenerateMainQueryBySlug($slug)
                     ->orderBy('seen', 'DESC')

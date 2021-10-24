@@ -5,6 +5,7 @@ namespace App\Services\Api;
 use App\Contracts\iImageHandler;
 use App\Models\News;
 use App\Models\NewsImage;
+use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Str;
 
 class NewsService
@@ -84,7 +85,8 @@ class NewsService
             'cover_initial' => $data['cover']['cover_initial'],
             'cover_jpg'=>isset($data['cover']['cover_jpg'])?$data['cover']['cover_jpg']:null,
             'date_st' => $data['timestampSt']['date'] . ' ' . $data['timestampSt']['time'],
-            'date_en' => $data['timestampEn']['date'] . ' ' . $data['timestampEn']['time']
+            'date_en' => $data['timestampEn']['date'] . ' ' . $data['timestampEn']['time'],
+            'author_id'=>Auth::user()->id
         ]);
 
         $news->images()->createMany($data['uploadedImages']);

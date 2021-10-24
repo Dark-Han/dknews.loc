@@ -71,7 +71,7 @@ class NewsPageRepository
      */
     public function getMostPopularNewsOfCategory($categoryId)
     {
-        $news = cache()->remember("newsPageMostPopularNews-" . App::getLocale(), now()->addMinutes(24 * 60),
+        $news = cache()->remember("newsPageMostPopularNews-" . App::getLocale(), now()->addMinutes(5),
             function () use ($categoryId) {
             $news = $this->getGeneratedMainQuery()
                 ->orderBy('seen', 'DESC')

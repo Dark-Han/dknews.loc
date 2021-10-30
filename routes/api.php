@@ -53,12 +53,17 @@ Route::middleware('auth:api')->group(function () {
 
 });
 
+Route::post('v1/favorites','Api\Mobile\V1\FavoritesController@addNewsToFavorites');
+Route::get('v1/favorites','Api\Mobile\V1\FavoritesController@getFavoriteNewsByDeviceToken');
+
 Route::middleware([Localization::class])->group(function () {
     Route::get('v1/{localization?}','Api\Mobile\V1\IndexPageController@getAllData');
     Route::get('v1/{localization}/layout','Api\Mobile\V1\LayoutController@getAllData');
     Route::get('v1/{localization}/{categorySlug}','Api\Mobile\V1\CategoryPageController@getAllData');
     Route::get('v1/{localization}/{categorySlug}/{newsSlug}','Api\Mobile\V1\NewsPageController@getAllData');
 });
+
+
 
 
 

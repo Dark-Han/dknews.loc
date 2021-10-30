@@ -38,6 +38,32 @@ class CategoryColumnGenerater{
         }
     }
 
+    public static function getSlugColumnByLngId($lng){
+        switch ($lng) {
+            case 'ru':
+                return 'slug_ru';
+            case 'kz':
+                return 'slug_kz';
+            case 'en':
+                return 'slug_en';
+            case 'cn':
+                return 'slug_cn';
+        }
+    }
+
+    public static function getNameColumnByLngId($lng){
+        switch ($lng) {
+            case 'ru':
+                return 'name_ru';
+            case 'kz':
+                return 'name_kz';
+            case 'en':
+                return 'name_en';
+            case 'cn':
+                return 'name_cn';
+        }
+    }
+
 }
 
 ?>

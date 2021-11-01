@@ -274,7 +274,8 @@ class CategoryRepository
         $mainQuery = DB::table('news')
             ->join('categories', 'news.category_id', '=', 'categories.id')
             ->select(
-                'news.cover2'
+                'news.id'
+                ,'news.cover2'
                 , 'news.title'
                 , 'news.seen'
                 , 'news.slug'

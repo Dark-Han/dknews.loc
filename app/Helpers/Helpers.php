@@ -1,6 +1,8 @@
 <?php
 
 use App\Models\BannerWeb;
+use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Route;
 use Jenssegers\Date\Date;
 
 //Форматирование даты
@@ -37,10 +39,6 @@ function formatDate($newsDate)
     ){
         return Date::parse($newsDate)->format('j F, H:i');   
     }
-}
-
-function getTime($date){
-    return Date::parse($date)->format('H:i');
 }
 
 function showCover($path)
@@ -102,6 +100,18 @@ function categoryBlockIndexPageBanner($row, $col)
 
         return false;
     }
+}
+
+function isIndexPage(){
+    return Route::currentRouteName()==='indexPage';
+}
+
+function isCategoryPage(){
+    return Route::currentRouteName()==='categoryPage';
+}
+
+function isNewsPage(){
+    return Route::currentRouteName()==='newsPage';
 }
 
 ?>

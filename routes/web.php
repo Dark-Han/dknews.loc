@@ -4,8 +4,9 @@ use App\Http\Middleware\Localization;
 use Illuminate\Support\Facades\Route;
 
 
-Route::get('/new/index','NewSite\IndexController@index');
-Route::get('/new/{localization}/{categorySlug}','NewSite\CategoryController@index');
+Route::get('/new/index','NewSite\IndexController@index')->name('indexPage');
+Route::get('/new/{localization}/{categorySlug}','NewSite\CategoryController@index')->name('categoryPage');
+Route::get('/new/{localization}/{categorySlug}/{newsSlug}','NewSite\NewsController@index')->name('newsPage');
 
 //Админка
 Route::get('/login','AuthController@login')->name('login');

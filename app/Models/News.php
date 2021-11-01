@@ -77,4 +77,8 @@ class News extends Model
     public function images(){
         return $this->hasMany('App\Models\NewsImage');
     }
+
+    public function author(){
+        return $this->belongsTo('App\User','author_id');
+    }
 }

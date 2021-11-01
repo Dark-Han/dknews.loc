@@ -5,6 +5,7 @@ namespace App\Services\Api;
 use App\Contracts\iImageHandler;
 use App\Models\News;
 use App\Models\NewsImage;
+use App\Services\NewsTextHandler;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Str;
 
@@ -19,6 +20,8 @@ class NewsService
     private $simpleImageHandler;
 
     private $jpgCoverHandler;
+
+    private $newsTextHandler;
     /**
      * NewsService constructor.
      * @param iImageHandler $imageHandler
@@ -28,6 +31,7 @@ class NewsService
         $this->coverImageHandler = $coverImageHandler;
         $this->simpleImageHandler=$simpleImageHandler;
         $this->jpgCoverHandler=$jpgCoverHandler;
+        $this->newsTextHandler=new NewsTextHandler();
     }
 
     /**
@@ -70,9 +74,11 @@ class NewsService
      */
     public function create(array $data): News
     {
+        $textWithoutCover=$this->newsTextHandler->deleteCoverFromText($data['text']);
         $news = News::create([
             'title' => $data['title'],
             'text' => $data['text'],
+            'text_without_cover' => $textWithoutCover,
             'language_id' => $data['language_id'],
             'disposition_id' => $data['disposition_id'],
             'limit_id' => $data['limit_id'],
@@ -119,9 +125,12 @@ class NewsService
      */
     public function update(array $data, int $id): News
     {
+        $textWithoutCover=$this->newsTextHandler->deleteCoverFromText($data['text']);
+
         $news = News::find($id);
         $news->title = $data['title'];
         $news->text = $data['text'];
+        $news->text_without_cover = $textWithoutCover;
         $news->language_id = $data['language_id'];
         $news->disposition_id = $data['disposition_id'];
         $news->limit_id = $data['limit_id'];

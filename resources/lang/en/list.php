@@ -35,6 +35,7 @@ return [
     'Новости Казахстана и мира, экономики и политики, бизнеса и финансов | DKNews'=>'News from Kazakhstan and the world, economy and politics, business and finance | DKNews',
     'Результаты поиска по запросу'=>'Search results for the query',
     'Результаты поиска'=>'Searching results',
+    'Новости'=>'News'
 ];
 
 ?>

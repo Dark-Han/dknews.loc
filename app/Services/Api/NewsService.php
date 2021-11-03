@@ -75,6 +75,7 @@ class NewsService
     public function create(array $data): News
     {
         $textWithoutCover=$this->newsTextHandler->deleteCoverFromText($data['text']);
+        $textWithoutCover=$this->newsTextHandler->deleteEmptyHtmlTags($textWithoutCover);
         $news = News::create([
             'title' => $data['title'],
             'text' => $data['text'],
@@ -126,6 +127,7 @@ class NewsService
     public function update(array $data, int $id): News
     {
         $textWithoutCover=$this->newsTextHandler->deleteCoverFromText($data['text']);
+        $textWithoutCover=$this->newsTextHandler->deleteEmptyHtmlTags($textWithoutCover);
 
         $news = News::find($id);
         $news->title = $data['title'];

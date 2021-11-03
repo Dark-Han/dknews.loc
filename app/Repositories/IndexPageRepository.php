@@ -7,6 +7,7 @@ use App\Models\Category;
 use App\Models\Journal;
 use App\Models\Media;
 use App\Services\CategoryColumnGenerater;
+use Carbon\Carbon;
 use Illuminate\Support\Facades\App;
 use Illuminate\Support\Facades\DB;
 
@@ -98,6 +99,21 @@ class IndexPageRepository
         return $news;
     }
 
+    public function getMostPopularNewsForLastThreeDays(){
+        $news = cache()->remember("newsFeedSection-" . App::getLocale(), now()->addMinutes(1), function () {
+            $categorySlug = CategoryColumnGenerater::getSlugColumn();
+            $news = DB::table('news')
+                ->join('categories', 'news.category_id', '=', 'categories.id')
+                ->select('news.cover2', 'news.title', 'news.seen', 'news.slug', 'news.date_st', "categories.$categorySlug as categorySlug")
+                ->where('news.language_id', App::getLocale())
+                ->where('date_st', '>=', Carbon::now()->subDays(3))
+                ->orderBy('seen', 'DESC')
+                ->limit(10)
+                ->get();
+            return $news;
+        });
+        return $news;
+    }
     /**
      * @return Media[]|\Illuminate\Database\Eloquent\Collection
      */

@@ -72,7 +72,7 @@
 							@endforeach
 						</ul>
 						<ul class='hidden topfeed'>
-							@foreach($newsFeedSectionNews as $news)
+							@foreach($mostPopularNewsForLastThreeDays as $news)
 							<li>
 								<a href='/{{$locale}}/{{$news->categorySlug}}/{{$news->slug}}'>
 									<span>{{$news->title}}</span>

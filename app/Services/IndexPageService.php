@@ -16,6 +16,7 @@ class IndexPageService{
     public function getAllViewData():array {
         $data['topNews'] = $this->indexPageRepository->getTopNews();
         $data['newsFeedSectionNews'] = $this->indexPageRepository->getNewsFeedSectionNews();
+        $data['mostPopularNewsForLastThreeDays'] = $this->indexPageRepository->getMostPopularNewsForLastThreeDays();
         $data['categories'] = $this->indexPageRepository->getAllCategories();
         $data['specificCategories'] = $this->indexPageRepository->getSpecificCategories();
         $data['mediaCategories'] = $this->indexPageRepository->getMediaCategoriesWithNews();

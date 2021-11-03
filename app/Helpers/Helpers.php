@@ -114,4 +114,7 @@ function isNewsPage(){
     return Route::currentRouteName()==='newsPage';
 }
 
+function isSearchPage(){
+    return Route::currentRouteName()==='searchPage';
+}
 ?>

@@ -183,3 +183,8 @@ if (('IntersectionObserver' in window)) {
 		}
 	})
 }
+
+function search(){
+	let searched=document.getElementsByName("search")[0].value
+	window.location.href='/new/search/'+searched
+}

@@ -110,7 +110,7 @@
 						<ul>
 							@foreach($readInTheIssueCategory->news as $news)
 							<li>
-								<a href=''>
+								<a href='/{{$locale}}/{{$readInTheIssueCategory->slug}}/{{$news->slug}}'>
 									<div><img class='lazy' data-src='{{showCover($news->cover2)}}'/></div>
 									<span>{{$news->title}}</span>
 									<time>{{formatDate($news->date_st)}}</time><i class="icon-eye">{{$news->seen}}</i>

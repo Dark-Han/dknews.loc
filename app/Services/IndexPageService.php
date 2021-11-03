@@ -32,7 +32,7 @@ class IndexPageService{
         $data['readInTheIssueCategory'] = $this->indexPageRepository->getReadInTheIssueCategory();
 
         $data['chinaDayliRss']=empty(cache('china_dayli_rss_parsed_news'))?['news'=>[]]:cache('china_dayli_rss_parsed_news');
-
+        
         $data['pageTitle'] = trans('list.Новости Казахстана и мира, экономики и политики, бизнеса и финансов | DKNews');
 
         return $data;

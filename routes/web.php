@@ -5,6 +5,10 @@ use Illuminate\Support\Facades\Route;
 
 
 Route::get('/new/index','NewSite\IndexController@index')->name('indexPage');
+
+Route::get('/new/search/getNewsByPage','NewSite\SearchController@getNewsByPage');
+Route::get('/new/search/{searched?}','NewSite\SearchController@index')->name('searchPage');
+
 Route::get('/new/{localization}/{categorySlug}','NewSite\CategoryController@index')->name('categoryPage');
 Route::get('/new/{localization}/{categorySlug}/{newsSlug}','NewSite\NewsController@index')->name('newsPage');
 

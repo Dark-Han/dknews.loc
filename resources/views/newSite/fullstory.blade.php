@@ -80,7 +80,7 @@
 											<a href='http://twitter.com/share?text={{$innerNews->title}}&url={{asset("/$locale/".$innerNews->category->slug."/".$innerNews->slug)}}' class="icon-tw"></a>
 											<a href='https://t.me/share/url?url={{asset("/$locale/".$innerNews->category->slug."/".$innerNews->slug)}}' class="icon-tg"></a>
 											<a href='http://vk.com/share.php?url={{asset("/$locale/".$innerNews->category->slug."/".$innerNews->slug)}}' class="icon-vk"></a>
-											<a href="" class="icon-we"></a>
+											<a target="popup" onclick="window.open('https://api.qrserver.com/v1/create-qr-code/?size=154x154&amp;data={URL}','popup','width=600,height=600')" class="icon-we"></a>
 										</div>
 									</div>
 									<div class="r2">

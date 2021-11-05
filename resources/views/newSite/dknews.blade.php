@@ -26,7 +26,7 @@
 					<div class=mainnews>
 						@foreach($topNews->take(5) as $news)
 						<a href='/{{$locale}}/{{$news->categorySlug}}/{{$news->slug}}'>
-							<div><img class='lazy' data-src='{{showCover($news->cover2)}}' src='data:image/gif;base64,R0lGODlhEAAJAIAAAP///wAAACH5BAEAAAEALAAAAAAQAAkAAAIKjI+py+0Po5yUFQA7' alt='Картинка'/></div>
+							<div><img class='lazy' data-src='{{showCover($news->cover1)}}' src='data:image/gif;base64,R0lGODlhEAAJAIAAAP///wAAACH5BAEAAAEALAAAAAAQAAkAAAIKjI+py+0Po5yUFQA7' alt='Картинка'/></div>
 							<span>{{$news->title}}</span>
 							<time>{{formatDate($news->date_st)}}</time><i class="icon-eye">{{$news->seen}}</i>
 						</a>
@@ -111,7 +111,7 @@
 							@foreach($readInTheIssueCategory->news as $news)
 							<li>
 								<a href='/{{$locale}}/{{$readInTheIssueCategory->slug}}/{{$news->slug}}'>
-									<div><img class='lazy' data-src='{{showCover($news->cover2)}}'/></div>
+									<div><img class='lazy' data-src='{{showCover($news->cover1)}}'/></div>
 									<span>{{$news->title}}</span>
 									<time>{{formatDate($news->date_st)}}</time><i class="icon-eye">{{$news->seen}}</i>
 								</a>
@@ -131,7 +131,7 @@
 							@foreach($silkAndRoadNews->news as $news)
 							<li>
 								<a href='{{"/$locale/$silkAndRoadNews->slug/$news->slug"}}'>
-									<div><img class='lazy' data-src='{{showCover($news->cover2)}}'/></div>
+									<div><img class='lazy' data-src='{{showCover($news->cover1)}}'/></div>
 									<span>{{$news->title}}</span>
 									<time>{{formatDate($news->date_st)}}</time><i class="icon-eye">{{$news->seen}}</i>
 								</a>
@@ -180,7 +180,7 @@
 							@foreach($windowToChinaCategory->news as $news)
 							<li>
 								<a href=''>
-									<div><img class='lazy' data-src='{{showCover($news->cover2)}}'/></div>
+									<div><img class='lazy' data-src='{{showCover($news->cover1)}}'/></div>
 									<span>{{$news->title}}</span>
 									<time>{{formatDate($news->date_st)}}</time><i class="icon-eye">{{$news->seen}}</i>
 								</a>

@@ -3,7 +3,24 @@
 <div class=bd>
 			<div class='wrapper col2grid'>
 				<div class=r1>
-					<img src="https://storage.mds.yandex.net/get-canvas-html5/2978047/932e9b49-3aea-49a4-9680-0487932ea305/image.gif" style="display: block;margin: auto;">
+					<div id="adfox_163583973105498134"></div>
+					<script>
+						window.yaContextCb.push(()=>{
+							Ya.adfoxCode.createAdaptive({
+								ownerId: 392397,
+								containerId: 'adfox_163583973105498134',
+								params: {
+									pp: 'btuu',
+									ps: 'fftk',
+									p2: 'hkau'
+								}
+							}, ['desktop'], {
+								tabletWidth: 1024,
+								phoneWidth: 650,
+								isAutoReloads: false
+							})
+						})
+					</script>
 				</div>
 				<div class="newsline">
 					<div class=newsitem>
@@ -42,14 +59,14 @@
 									<div class='author icon-user'><a href=''>{{$innerNews->author->name}}</a></div>
 									@endif
 								</div>
-								<figure class='mainpic'>
+								<div class="mainpic">
 									<picture>
 										<source srcset="{{$innerNews->cover2}}" media="(min-width: 651px)"></source>
 										<source srcset="{{$innerNews->cover1}}" media="(max-width: 650px)"></source>
-										<img src='{{$innerNews->cover2}}' alt=''/>
+										<img src='{{$innerNews->cover_initial}}' alt=''/>
 									</picture>
-									<figcaption>Фото: Ye Pingfan/Xinhua/Global Look Press</figcaption>
-								</figure>
+									<span>Фото: Ye Pingfan/Xinhua/Global Look Press</span>
+								</div>
 								<div class=text>
 									@if(is_null($innerNews->text_without_cover))
 										{!!$innerNews->text!!}
@@ -62,12 +79,23 @@
 									<a href="">НефтеГаз</a>
 								</div>
 								<div class="readBlock">
-									@foreach($mostPopularNews as $news)
-									<a href='{{"/$locale/".$news->categorySlug."/".$news->slug}}'>
-										<img class='lazy' data-src='{{$news->cover2}}'/>
-										<span>{{$news->title}}</span>
-									</a>
-									@endforeach
+									<div id="adfox_163613062109763358"></div>
+									<script>
+										window.yaContextCb.push(()=>{
+											Ya.adfoxCode.createScroll({
+												ownerId: 392397,
+												containerId: 'adfox_163613062109763358',
+												params: {
+													pp: 'btxy',
+													ps: 'fftk',
+													p2: 'gqqu'
+												},
+												insertionCodeParams: {
+													additionalClasses: [localStorage.getItem("theme")]
+												}
+											})
+										})
+									</script>
 								</div>
 							</div>
 							<div class='aside'>
@@ -80,19 +108,32 @@
 											<a href='http://twitter.com/share?text={{$innerNews->title}}&url={{asset("/$locale/".$innerNews->category->slug."/".$innerNews->slug)}}' class="icon-tw"></a>
 											<a href='https://t.me/share/url?url={{asset("/$locale/".$innerNews->category->slug."/".$innerNews->slug)}}' class="icon-tg"></a>
 											<a href='http://vk.com/share.php?url={{asset("/$locale/".$innerNews->category->slug."/".$innerNews->slug)}}' class="icon-vk"></a>
-											<a target="popup" onclick="window.open('https://api.qrserver.com/v1/create-qr-code/?size=154x154&amp;data={URL}','popup','width=600,height=600')" class="icon-we"></a>
+											<a target="popup" onclick=`window.open('https://api.qrserver.com/v1/create-qr-code/?size=154x154&amp;data={{asset("/$locale/".$innerNews->category->slug."/".$innerNews->slug)}}`,'popup','width=600,height=600')" class="icon-we"></a>
 										</div>
 									</div>
 									<div class="r2">
-										<img class='lazy' data-src="https://storage.mds.yandex.net/get-canvas-html5/2994751/7e9b0ffc-4d4f-417a-94a8-e1f47aafba6f/image.jpg" style="display: block;margin:auto;">
+										<div id="adfox_163583996710997574"></div>
+										<script>
+											window.yaContextCb.push(()=>{
+												Ya.adfoxCode.createScroll({
+													ownerId: 392397,
+													containerId: 'adfox_163583996710997574',
+													params: {
+														pp: 'btuw',
+														ps: 'fftk',
+														p2: 'hkav'
+													}
+												})
+											})
+										</script>
 									</div>
 									<div class="rnews">
 										<span class=bname>Сейчас читают</span>
 										<ul>
-											@foreach($mostPopularNews as $news)
+											@foreach($mostPopularNews->take(5) as $news)
 											<li>
 												<a href='{{"/$locale/".$news->categorySlug."/".$news->slug}}'>
-													<div><img class="" data-src="{{$news->cover2}}" src="{{$news->cover2}}"></div>
+													<div><img class="" data-src="{{$news->cover1}}" src="{{$news->cover1}}"></div>
 													<span>{{$news->title}}</span>
 													<time>{{formatDate($news->date_st)}}</time><i class="icon-eye">{{$news->seen}}</i>
 												</a>
@@ -104,10 +145,48 @@
 							</div>
 						</div>
 						<div class=r3>
-							<img class='lazy' data-src='https://www.buhsoft.ru/images/pw/yg970x250.jpg' style='display:block;margin:auto;'/>
+							<div id="adfox_163584003853345921"></div>
+							<script>
+							window.yaContextCb.push(()=>{
+								Ya.adfoxCode.createScroll({
+								ownerId: 392397,
+								containerId: 'adfox_163584003853345921',
+								params: {
+									pp: 'btux',
+									ps: 'fftk',
+									p2: 'hkax'
+								}
+								},
+								['desktop'], // states
+								{
+								tabletWidth: 1024,
+								phoneWidth: 650,
+								isAutoReloads: false
+								})
+							})
+							</script>
 						</div>
 						<div class=rm3>
-							<img class='lazy' data-src='https://storage.mds.yandex.net/get-canvas-html5/895207/3d17785f-f1fe-4238-a809-b7a2912b356e/image.jpg' style='display:block;margin:auto;'/>
+							<div id="adfox_163584015916899117"></div>
+							<script>
+							window.yaContextCb.push(()=>{
+								Ya.adfoxCode.createScroll({
+								ownerId: 392397,
+								containerId: 'adfox_163584015916899117',
+								params: {
+									pp: 'btuy',
+									ps: 'fftk',
+									p2: 'hkay'
+								}
+								},
+								['tablet','phone'], // states
+								{
+								tabletWidth: 1024,
+								phoneWidth: 650,
+								isAutoReloads: false
+								})
+							})
+							</script>
 						</div>
 					</div>
 				</div>

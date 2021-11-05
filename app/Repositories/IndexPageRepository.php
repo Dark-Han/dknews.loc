@@ -65,6 +65,7 @@ class IndexPageRepository
         $query = DB::table('news')
             ->join('categories', 'news.category_id', '=', 'categories.id')
             ->select('news.cover2'
+                , 'news.cover1'
                 , 'news.title'
                 , 'news.seen'
                 , 'news.slug'
@@ -88,7 +89,7 @@ class IndexPageRepository
             $categorySlug = CategoryColumnGenerater::getSlugColumn();
             $news = DB::table('news')
                 ->join('categories', 'news.category_id', '=', 'categories.id')
-                ->select('news.cover2', 'news.title', 'news.seen', 'news.slug', 'news.date_st', "categories.$categorySlug as categorySlug")
+                ->select('news.cover2','news.cover1', 'news.title', 'news.seen', 'news.slug', 'news.date_st', "categories.$categorySlug as categorySlug")
                 ->where('news.language_id', App::getLocale())
                 ->orderBy('date_st', 'DESC')
                 ->where('date_st', '<=', now())
@@ -100,11 +101,11 @@ class IndexPageRepository
     }
 
     public function getMostPopularNewsForLastThreeDays(){
-        $news = cache()->remember("newsFeedSection-" . App::getLocale(), now()->addMinutes(1), function () {
+        $news = cache()->remember("mostPopularNewsForLastThreeDays-" . App::getLocale(), now()->addMinutes(1), function () {
             $categorySlug = CategoryColumnGenerater::getSlugColumn();
             $news = DB::table('news')
                 ->join('categories', 'news.category_id', '=', 'categories.id')
-                ->select('news.cover2', 'news.title', 'news.seen', 'news.slug', 'news.date_st', "categories.$categorySlug as categorySlug")
+                ->select('news.cover2','news.cover1', 'news.title', 'news.seen', 'news.slug', 'news.date_st', "categories.$categorySlug as categorySlug")
                 ->where('news.language_id', App::getLocale())
                 ->where('date_st', '>=', Carbon::now()->subDays(3))
                 ->orderBy('seen', 'DESC')
@@ -246,6 +247,7 @@ class IndexPageRepository
                                 , 'date_st'
                                 , 'seen'
                                 , 'cover2'
+                                , 'cover1'
                                 , 'slug'
                                 , 'category_id'
                             )

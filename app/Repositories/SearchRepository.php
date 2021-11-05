@@ -40,6 +40,7 @@ class SearchRepository
             ->join('categories', 'news.category_id', '=', 'categories.id')
             ->select(
                 'news.cover2'
+                , 'news.cover1'
                 , 'news.title'
                 , 'news.seen'
                 , 'news.slug'

@@ -50,14 +50,19 @@ class NationalBankCurrencyParser implements iParserFromApi
         $response = Http::get($this->url, $this->params);
         $xmlTextResult = $response->body();
         $xmlArray = new \SimpleXMLElement($xmlTextResult);
-        foreach ($xmlArray as $item) {
-            if (in_array($item->title, self::NEEDED_CURRENCY)) {
-                $this->writeToParsedData($item);
+        if(is_array($xmlArray)){
+            foreach ($xmlArray as $item) {
+                if (in_array($item->title, self::NEEDED_CURRENCY)) {
+                    $this->writeToParsedData($item);
+                }
+                if ($this->isCountOfParsedDataEqualToNeededCurrencyCount()) {
+                    break;
+                }
             }
-            if ($this->isCountOfParsedDataEqualToNeededCurrencyCount()) {
-                break;
-            }
+        }else{
+            $this->setDefaultData();
         }
+        
     }
 
     /**
@@ -71,6 +76,14 @@ class NationalBankCurrencyParser implements iParserFromApi
         $this->parsedData[$currencyName]['description'] = (float)$item->description;
     }
 
+    private function setDefaultData(){
+        $currencies=['USD','RUB','EUR','CNY'];
+        foreach($currencies as $currency){
+            $this->parsedData[$currency]['index'] = '';
+            $this->parsedData[$currency]['title'] = $currency;
+            $this->parsedData[$currency]['description'] = '';
+        }
+    }
     /**
      * @return bool
      */

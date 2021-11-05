@@ -3,7 +3,24 @@
 		<div class=bd>
 			<div class='wrapper col2grid'>
 				<div class=r1>
-					<img src="https://storage.mds.yandex.net/get-canvas-html5/2978047/932e9b49-3aea-49a4-9680-0487932ea305/image.gif" style="display: block;margin: auto;">
+					<div id="adfox_163583973105498134"></div>
+					<script>
+						window.yaContextCb.push(()=>{
+							Ya.adfoxCode.createAdaptive({
+								ownerId: 392397,
+								containerId: 'adfox_163583973105498134',
+								params: {
+									pp: 'btuu',
+									ps: 'fftk',
+									p2: 'hkau'
+								}
+							}, ['desktop'], {
+								tabletWidth: 1024,
+								phoneWidth: 650,
+								isAutoReloads: false
+							})
+						})
+					</script>
 				</div>
 				<div class=content>
 					<div class=divider>
@@ -34,7 +51,7 @@
 							<div class="items">
 								@foreach($categoryNews as $news)
 								<a href='{{"/$locale/".$news->categorySlug."/".$news->slug}}' class=item>
-									<div><img class="" data-src="{{showCover($news->cover2)}}" src="{{showCover($news->cover2)}}"></div>
+									<div><img class="" data-src="{{showCover($news->cover1)}}" src="{{showCover($news->cover1)}}"></div>
 									<span>{{$news->title}}</span>
 									<time>{{formatDate($news->date_st)}}</time><i class="icon-eye">{{$news->seen}}</i>
 								</a>
@@ -45,7 +62,20 @@
 						<div class="aside">
 							<div class='sticky'>
 								<div class="r2">
-									<img class='lazy' data-src="https://storage.mds.yandex.net/get-canvas-html5/2994751/7e9b0ffc-4d4f-417a-94a8-e1f47aafba6f/image.jpg" style="display: block;margin:auto;">
+									<div id="adfox_163583996710997574"></div>
+									<script>
+										window.yaContextCb.push(()=>{
+											Ya.adfoxCode.createScroll({
+												ownerId: 392397,
+												containerId: 'adfox_163583996710997574',
+												params: {
+													pp: 'btuw',
+													ps: 'fftk',
+													p2: 'hkav'
+												}
+											})
+										})
+									</script>
 								</div>
 								<div class="rnews">
 									<span class=bname>Сейчас читают</span>
@@ -53,7 +83,7 @@
 										@foreach($categoryTopNews as $news)
 										<li>
 											<a href='{{"/$locale/".$news->categorySlug."/".$news->slug}}'>
-												<div><img class="" data-src="{{showCover($news->cover2)}}" src="{{showCover($news->cover2)}}"></div>
+												<div><img class="" data-src="{{showCover($news->cover1)}}" src="{{showCover($news->cover1)}}"></div>
 												<span>{{$news->title}}</span>
 												<time>{{formatDate($news->date_st)}}</time><i class="icon-eye">{{$news->seen}}</i>
 											</a>
@@ -64,10 +94,48 @@
 							</div>
 						</div>
 						<div class=r3>
-							<img class='lazy' data-src='https://www.buhsoft.ru/images/pw/yg970x250.jpg' style='display:block;margin:auto;'/>
+							<div id="adfox_163584003853345921"></div>
+							<script>
+							window.yaContextCb.push(()=>{
+								Ya.adfoxCode.createScroll({
+								ownerId: 392397,
+								containerId: 'adfox_163584003853345921',
+								params: {
+									pp: 'btux',
+									ps: 'fftk',
+									p2: 'hkax'
+								}
+								},
+								['desktop'], // states
+								{
+								tabletWidth: 1024,
+								phoneWidth: 650,
+								isAutoReloads: false
+								})
+							})
+							</script>
 						</div>
 						<div class=rm3>
-							<img class='lazy' data-src='https://storage.mds.yandex.net/get-canvas-html5/895207/3d17785f-f1fe-4238-a809-b7a2912b356e/image.jpg' style='display:block;margin:auto;'/>
+							<div id="adfox_163584015916899117"></div>
+							<script>
+							window.yaContextCb.push(()=>{
+								Ya.adfoxCode.createScroll({
+								ownerId: 392397,
+								containerId: 'adfox_163584015916899117',
+								params: {
+									pp: 'btuy',
+									ps: 'fftk',
+									p2: 'hkay'
+								}
+								},
+								['tablet','phone'], // states
+								{
+								tabletWidth: 1024,
+								phoneWidth: 650,
+								isAutoReloads: false
+								})
+							})
+							</script>
 						</div>
 					</div>
 				</div>

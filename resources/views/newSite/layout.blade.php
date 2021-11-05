@@ -50,6 +50,12 @@
 		<meta name="twitter:image" content="https://dknews.kz/storage/news/2021-08/f0c559d08c11f0e564707ea1fd004a86-1280px.jpg">
 		<meta name="twitter:title" content="{{$innerNews->title}}">	
 		<meta name="twitter:description" content="Президент РК Касым-Жомарт Токаев принял участие в рабочей встрече Совета иностранных инвесторов">
+		<meta name="robots" content="max-image-preview:large">
+		
+		@if($locale==='ru')
+			<meta property="yandex_recommendations_tag" content="ru_news"/>
+		@endif
+		
 		<link rel="stylesheet" href="{{asset('newSite/css/notmain.min.css')}}">
     @endif
 	<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
@@ -245,8 +251,8 @@
 			</div>
 		</div>
 	</div>
-	<!-- <script defer src="{{asset('newSite/js/global.min.js')}}"></script> -->
-	<script defer src="{{asset('newSite/js/global.js')}}"></script>
+	<script defer src="{{asset('newSite/js/global.min.js')}}"></script>
+	<!-- <script defer src="{{asset('newSite/js/global.js')}}"></script> -->
     @if(isIndexPage())
     <script defer src="{{asset('newSite/js/main.min.js')}}"></script>
     @endif

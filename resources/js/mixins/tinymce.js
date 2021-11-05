@@ -13,6 +13,10 @@ export default {
                 "searchreplace visualblocks code fullscreen",
                 "insertdatetime media table paste code help wordcount"
             ],
+            formats: {
+                // Changes the default format for h1 to have a class of heading
+                blockquote: { block: 'blockquote', classes: 'qoute' }
+            },
             toolbar:
                 `pastetext |
                 simpleImageButton | previewButton |

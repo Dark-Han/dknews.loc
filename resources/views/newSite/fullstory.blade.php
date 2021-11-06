@@ -31,17 +31,11 @@
 										<span itemprop="itemListElement" itemscope="" itemtype="https://schema.org/ListItem">
 											<meta itemprop="position" content="1">
 											<a href="https://dknews.kz/ru" itemprop="item">
-												<span itemprop="name">@lang('list.Главная')</span>
-											</a>
-										</span> » 
-										<span itemprop="itemListElement" itemscope="" itemtype="https://schema.org/ListItem">
-											<meta itemprop="position" content="2">
-											<a href="https://dknews.kz/ru/news/" itemprop="item">
 												<span itemprop="name">@lang('list.Новости')</span>
 											</a>
 										</span> » 
 										<span itemprop="itemListElement" itemscope="" itemtype="https://schema.org/ListItem">
-											<meta itemprop="position" content="3">
+											<meta itemprop="position" content="2">
 											<a href="{{asset("$locale/".$innerNews->category->slug)}}" itemprop="item">
 												<span itemprop="name">{{$innerNews->category->name}}</span>
 											</a>
@@ -103,12 +97,15 @@
 									<div class='share'>
 										<span class='icon-shortcut'>Поделиться новостью</span>
 										<div>
+											@php
+												$shareLink=asset("/$locale/".$innerNews->category->slug."/".$innerNews->slug);
+											@endphp
 											<a href='http://www.facebook.com/sharer/sharer.php?u={{asset("/$locale/".$innerNews->category->slug."/".$innerNews->slug)}}' class="icon-fb"></a>
 											<a href='whatsapp://send?text={{asset("/$locale/".$innerNews->category->slug."/".$innerNews->slug)}}' class="icon-wa"></a>
 											<a href='http://twitter.com/share?text={{$innerNews->title}}&url={{asset("/$locale/".$innerNews->category->slug."/".$innerNews->slug)}}' class="icon-tw"></a>
 											<a href='https://t.me/share/url?url={{asset("/$locale/".$innerNews->category->slug."/".$innerNews->slug)}}' class="icon-tg"></a>
 											<a href='http://vk.com/share.php?url={{asset("/$locale/".$innerNews->category->slug."/".$innerNews->slug)}}' class="icon-vk"></a>
-											<a target="popup" onclick=`window.open('https://api.qrserver.com/v1/create-qr-code/?size=154x154&amp;data={{asset("/$locale/".$innerNews->category->slug."/".$innerNews->slug)}}`,'popup','width=600,height=600')" class="icon-we"></a>
+											<a target="popup" onclick="window.open('https://api.qrserver.com/v1/create-qr-code/?size=154x154&amp;data={{$shareLink}}','popup','width=600,height=600')" class="icon-we"></a>
 										</div>
 									</div>
 									<div class="r2">
@@ -133,7 +130,7 @@
 											@foreach($mostPopularNews->take(5) as $news)
 											<li>
 												<a href='{{"/$locale/".$news->categorySlug."/".$news->slug}}'>
-													<div><img class="" data-src="{{$news->cover1}}" src="{{$news->cover1}}"></div>
+													<div><img class="lazy" data-src="{{$news->cover1}}" src="data:image/gif;base64,R0lGODlhEAAJAIAAAP///wAAACH5BAEAAAEALAAAAAAQAAkAAAIKjI+py+0Po5yUFQA7"></div>
 													<span>{{$news->title}}</span>
 													<time>{{formatDate($news->date_st)}}</time><i class="icon-eye">{{$news->seen}}</i>
 												</a>

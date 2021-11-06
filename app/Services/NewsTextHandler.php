@@ -21,7 +21,8 @@ class NewsTextHandler {
     }
 
     private function getBannerAfterFirstParagraph(){
-        return "<div id='adfox_16358395880225478'></div>
+        return "<div class=rm1>
+                <div id='adfox_16358395880225478'></div>
                 <script>
                 window.yaContextCb.push(()=>{
                     Ya.adfoxCode.createScroll({
@@ -40,7 +41,8 @@ class NewsTextHandler {
                     isAutoReloads: false
                     })
                 })
-                </script>";
+                </script>
+                </div>";
     }
 
 }

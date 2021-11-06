@@ -110538,6 +110538,13 @@ __webpack_require__.r(__webpack_exports__);
         file_picker_types: 'image',
         toolbar_location: "auto",
         plugins: ["advlist autolink lists link image charmap print preview anchor", "searchreplace visualblocks code fullscreen", "insertdatetime media table paste code help wordcount"],
+        formats: {
+          // Changes the default format for h1 to have a class of heading
+          blockquote: {
+            block: 'blockquote',
+            classes: 'qoute'
+          }
+        },
         toolbar: "pastetext |\n                simpleImageButton | previewButton |\n                media|undo redo |code| fontsizeselect | blockquote | bold italic strikethrough | \n                alignleft aligncenter alignright alignjustify | \n                bullist numlist outdent indent | removeformat |fullscreen|preview|\n                link unlink\n                ",
         fontsize_formats: "8pt 9pt 10pt 11pt 12pt 13pt 14pt 16pt 18pt 20pt 22pt 24pt 26pt 28pt 36pt 48pt 72pt",
         content_style: "body {font-size: 13pt;}",

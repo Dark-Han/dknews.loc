@@ -31,17 +31,11 @@
 										<span itemprop="itemListElement" itemscope itemtype="https://schema.org/ListItem">
 											<meta itemprop="position" content="1">
 											<a href="https://dknews.kz/ru" itemprop="item">
-												<span itemprop="name">Главная</span>
-											</a>
-										</span> » 
-										<span itemprop="itemListElement" itemscope itemtype="https://schema.org/ListItem">
-											<meta itemprop="position" content="2">
-											<a href="https://dknews.kz/ru/news/" itemprop="item">
 												<span itemprop="name">Новости</span>
 											</a>
 										</span> » 
 										<span itemprop="itemListElement" itemscope itemtype="https://schema.org/ListItem">
-											<meta itemprop="position" content="3">
+											<meta itemprop="position" content="2">
 												<span itemprop="name">Поиск</span>
 										</span>
 									</span>

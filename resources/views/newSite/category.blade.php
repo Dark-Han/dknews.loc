@@ -31,17 +31,11 @@
 										<span itemprop="itemListElement" itemscope itemtype="https://schema.org/ListItem">
 											<meta itemprop="position" content="1">
 											<a href="https://dknews.kz/ru" itemprop="item">
-												<span itemprop="name">Главная</span>
-											</a>
-										</span> » 
-										<span itemprop="itemListElement" itemscope itemtype="https://schema.org/ListItem">
-											<meta itemprop="position" content="2">
-											<a href="https://dknews.kz/ru/news/" itemprop="item">
 												<span itemprop="name">Новости</span>
 											</a>
 										</span> » 
 										<span itemprop="itemListElement" itemscope itemtype="https://schema.org/ListItem">
-											<meta itemprop="position" content="3">
+											<meta itemprop="position" content="2">
 												<span itemprop="name">{{$category->name}}</span>
 										</span>
 									</span>
@@ -80,7 +74,7 @@
 								<div class="rnews">
 									<span class=bname>Сейчас читают</span>
 									<ul>
-										@foreach($categoryTopNews as $news)
+										@foreach($categoryTopNews->take(5) as $news)
 										<li>
 											<a href='{{"/$locale/".$news->categorySlug."/".$news->slug}}'>
 												<div><img class="" data-src="{{showCover($news->cover1)}}" src="{{showCover($news->cover1)}}"></div>

@@ -61,12 +61,12 @@ class NewsPageRepository
     /**
      * @param News $news
      */
-    private function increaseNumberOfViews(News $news): void
+    private function increaseNumberOfViews(News $viewedNews): void
     {
-        News::where('id',$news->id)
-            ->update([
-                'seen' => DB::raw('seen+1')
-            ]);
+        $news=News::find($viewedNews->id);
+        $news->seen=(int)$news->seen+1;
+        $news->timestamps=false;
+        $news->save();
     }
 
     /**

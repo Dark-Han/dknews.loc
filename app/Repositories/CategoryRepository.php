@@ -150,7 +150,7 @@ class CategoryRepository
             if ($slug !== 'all') {
                 $news = $this->getGenerateMainQueryBySlug($slug)
                     ->orderBy('seen', 'DESC')
-                    ->where('news.date_st','>=',Carbon::now()->subMonth())
+                    ->where('news.date_st','>=',Carbon::now()->subHours(24))
                     ->limit(10)
                     ->get();
             } else {
@@ -168,7 +168,7 @@ class CategoryRepository
     {
         $news = $this->getGeneratedMainQuery()
             ->orderBy('seen', 'DESC')
-            ->where('date_st','>=',Carbon::now()->subMonth())
+            ->where('date_st','>=',Carbon::now()->subHours(24))
             ->limit(10)
             ->get();
         return $news;

@@ -214,9 +214,9 @@
 					<a href='https://apps.apple.com/us/app/dknews-kz/id1501129337?l=ru&ls=1'><img class='lazy' data-src="{{asset('newSite/images/app_store.svg')}}" alt='Приложение DKNews для iPhone'/></a>
 				</div>
 				<div class='links'>
-					<a href=''>О проекте</a>
-					<a href=''>Реклама</a>
-					<a href=''>Контакты</a>
+					<a href='/new/about-us'>О проекте</a>
+					<a href='/new/advertising'>Реклама</a>
+					<a href='/new/contacts'>Контакты</a>
 				</div>
 			</div>
 			<div class=bline>

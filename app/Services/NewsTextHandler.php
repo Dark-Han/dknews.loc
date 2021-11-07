@@ -16,11 +16,11 @@ class NewsTextHandler {
     }
 
     public function addBannerAfterFirstParagraph(string $text){
-        $banner=$this->getBannerAfterFirstParagraph();
+        $banner=$this->getBannerForAfterFirstParagraph();
         return preg_replace('/\<\/p>/',"</p>$banner",$text, 1);
     }
 
-    private function getBannerAfterFirstParagraph(){
+    private function getBannerForAfterFirstParagraph(){
         return "<div class=rm1>
                 <div id='adfox_16358395880225478'></div>
                 <script>

@@ -1,10 +1,10 @@
 <!DOCTYPE html>
 <html lang="ru" prefix="og: http://ogp.me/ns# article: http://ogp.me/ns/article# profile: http://ogp.me/ns/profile# fb: http://ogp.me/ns/fb#">
 <head>
+	<meta charset="utf-8">
 	<style>
 	*{font-family:Rubik,sans-serif;border:none;padding:0;margin:0;list-style-type:none;text-decoration:none}*,:after,:before{-webkit-box-sizing:border-box;box-sizing:border-box}u{text-decoration:underline}strike{text-decoration:line-through}aside,figure,footer,header,nav,picture{display:block}:active,:focus{outline:0}a:active,a:focus{outline:0}a,img{-webkit-transition:-webkit-transform .2s;transition:-webkit-transform .2s;transition:transform .2s;transition:transform .2s,-webkit-transform .2s}html{font-size:16px}body{--clr-01:#1f1d08;--clr-02:#101321;--clr-03:#243754;--clr-04:#009129;--clr-05:#ebebeb;--clr-06:#ffffff;--clr-07:#f4f4f4;--clr-b05:rgba(0,0,0,0.05);--clr-b1:rgba(0,0,0,0.1);--clr-b:rgb(0,0,0)}body.dark{--clr-01:#1f1d08;--clr-02:#101321;--clr-03:#ffffff;--clr-04:#009129;--clr-05:#202124;--clr-06:#35363a;--clr-07:#2f3034;--clr-b05:rgba(255,255,255,0.05);--clr-b1:rgba(255,255,255,0.1);--clr-b:#ebebeb}@media (prefers-color-scheme:dark){body{--clr-01:#1f1d08;--clr-02:#101321;--clr-03:#ffffff;--clr-04:#009129;--clr-05:#202124;--clr-06:#35363a;--clr-07:#2f3034;--clr-b05:rgba(255,255,255,0.05);--clr-b1:rgba(255,255,255,0.1);--clr-b:#ebebeb}body.light{--clr-01:#1f1d08;--clr-02:#101321;--clr-03:#243754;--clr-04:#009129;--clr-05:#ebebeb;--clr-06:#ffffff;--clr-07:#f4f4f4;--clr-b05:rgba(0,0,0,0.05);--clr-b1:rgba(0,0,0,0.1);--clr-b:rgb(0,0,0)}}body{background-color:var(--clr-05)}.wrap.fixed{overflow:hidden;overflow:hidden;height:100%;position:fixed;top:0;left:0;width:100%}.hd div.wrapper{display:-webkit-box;display:-ms-flexbox;display:flex;-webkit-box-pack:justify;-ms-flex-pack:justify;justify-content:space-between}.hd .ham{padding:16px}.hd .ham svg{height:24px;display:block;color:var(--clr-03)}.hd .logo{padding:12px;color:var(--clr-03)}.hd .logo svg{height:32px;display:block}.hd .logo:hover svg{-webkit-filter:saturate(200%);filter:saturate(200%)}.set{position:relative}.set .seticon{padding:16px;display:block;cursor:pointer}.set .seticon svg{display:block;width:24px;color:var(--clr-03);padding:2px}.set .setcont{-webkit-transition:all .2s;transition:all .2s;display:none;background:var(--clr-07);position:absolute;-webkit-box-shadow:0 1px 2px 0 rgba(0,0,0,.3),0 2px 6px 2px rgba(0,0,0,.15);box-shadow:0 1px 2px 0 rgba(0,0,0,.3),0 2px 6px 2px rgba(0,0,0,.15);right:8px;top:48px;z-index:9;width:280px;border-radius:6px}.set .setcont.visible{display:block}.set .setcont .settitle{color:var(--clr-b);display:block;text-align:center;font-size:16px;text-transform:uppercase;font-weight:500;padding:16px}.set .setcont .sitem{padding:8px 16px;border-top:1px solid var(--clr-b1);display:-webkit-box;display:-ms-flexbox;display:flex;-webkit-box-pack:justify;-ms-flex-pack:justify;justify-content:space-between;color:var(--clr-03);-webkit-box-align:center;-ms-flex-align:center;align-items:center;min-height:44px}.set .setcont .sitem .ititle{font-size:14px}.set .setcont .sitem .ititle:before{margin-right:8px}.set .setcont .sitem select{padding:4px;border-radius:6px;background:var(--clr-06);color:var(--clr-b)}.set .setcont .sitem select:hover{background:var(--clr-05);color:var(--clr-b)}.mq{border-top:1px solid var(--clr-b05);border-bottom:1px solid var(--clr-b05);background:var(--clr-06);background-clip:padding-box}.sidebar{width:280px;-webkit-transform:translateX(-300px);transform:translateX(-300px);-webkit-transition:visibility 0s linear 0s,-webkit-transform .25s cubic-bezier(.4,0,.2,1);transition:visibility 0s linear 0s,-webkit-transform .25s cubic-bezier(.4,0,.2,1);transition:transform .25s cubic-bezier(.4,0,.2,1),visibility 0s linear 0s;transition:transform .25s cubic-bezier(.4,0,.2,1),visibility 0s linear 0s,-webkit-transform .25s cubic-bezier(.4,0,.2,1);-webkit-box-shadow:0 0 16px rgba(0,0,0,.3);box-shadow:0 0 16px rgba(0,0,0,.3);position:absolute;top:0;background:var(--clr-06);left:0;bottom:0;z-index:990}.sidebar.visible{-webkit-transform:translateX(0);transform:translateX(0)}.sidebar .search{padding:16px;display:-webkit-box;display:-ms-flexbox;display:flex;-webkit-box-orient:vertical;-webkit-box-direction:normal;-ms-flex-direction:column;flex-direction:column;-webkit-box-pack:justify;-ms-flex-pack:justify;justify-content:space-between;border-bottom:1px solid var(--clr-05)}.sidebar .cats{padding:16px;border-bottom:1px solid var(--clr-05)}.sidebar .search .gc{display:-webkit-box;display:-ms-flexbox;display:flex}.sidebar .search .gc input{padding:6px;line-height:24px;border-radius:6px 0 0 6px;width:100%;outline-color:var(--clr-03);background:var(--clr-06);color:var(--clr-b)}.sidebar .search .gc button{-webkit-transition:all .2s;transition:all .2s;background:var(--clr-06);padding:6px;border-radius:0 6px 6px 0}.sidebar .search .gc button svg{-webkit-transition:all .2s;transition:all .2s;color:var(--clr-03);height:24px;display:block}.sidebar .search .gc button:hover{cursor:pointer}.sidebar .search .gc button:hover svg{-webkit-transform:scale(1.1);transform:scale(1.1)}.sidebar .cats .gt{font-size:14px;opacity:.75;display:block;margin-bottom:8px;color:var(--clr-b)}.sidebar .cats .gl{display:-webkit-box;display:-ms-flexbox;display:flex;-webkit-box-orient:vertical;-webkit-box-direction:normal;-ms-flex-direction:column;flex-direction:column}.sidebar .cats a{display:block;font-size:16px;line-height:24px;font-weight:500;padding:8px 16px;margin-bottom:8px;position:relative;color:var(--clr-03)}.sidebar .cats a:before{opacity:.5;position:absolute;left:4px;top:11px;width:20px;height:20px}.sidebar .cats a:last-child{margin-bottom:0}.sidebar .head{display:-webkit-box;display:-ms-flexbox;display:flex;-webkit-box-pack:justify;-ms-flex-pack:justify;justify-content:space-between;padding:14px 16px;background:var(--clr-05);-webkit-box-align:center;-ms-flex-align:center;align-items:center;color:var(--clr-03)}.sidebar .head .logo{display:block;line-height:28px;font-weight:600;font-size:32px}.sidebar .head .close{height:28px;background:var(--clr-06);border-radius:6px;padding:2px;display:block}.sidebar .body{height:calc(100% - 56px);overflow-y:auto;overflow-x:hidden;border-bottom:20px solid var(--clr-05)}@media (min-width:1024px) and (max-width:3280px){.ham{display:none!important}.wrapper{margin:0 auto;width:100%;min-width:988px;max-width:1200px}.hd .logo{padding:17px 16px 17px 32px;position:relative}.hd .logo svg{height:46px;position:absolute;top:12px}.set{padding-right:32px}.set .seticon{padding:16px 0;display:block}.set .seticon svg{height:38px;width:38px;padding:8px;border:1px solid var(--clr-b05);background:var(--clr-06);border-radius:6px;background-clip:padding-box}.set .setcont{right:32px;top:60px;z-index:9;width:280px;border-radius:6px}.sidebar{width:auto;-webkit-box-shadow:none;box-shadow:none;position:static;-webkit-transform:none!important;transform:none!important;background:0 0}.sidebar .head{display:none}.sidebar .body{border:none;overflow:inherit;height:auto}.sidebar .search{position:absolute;top:-106px;left:216px;width:100%;max-width:calc(100% - 302px);border:none}.sidebar .search .gc{border:1px solid var(--clr-b05);border-radius:6px}.sidebar .search .gc input{padding-left:16px}.sidebar .cats{background:0 0;padding:16px 32px;position:relative;border:0}.sidebar .cats .gt{display:none}.sidebar .cats .gl{white-space:nowrap;overflow-y:auto;display:block;text-align:center}.sidebar .cats .gl::-webkit-scrollbar{width:0;height:0;background:0 0}.sidebar .cats .arrleft{-webkit-transition:all .2s;transition:all .2s;display:none;content:'';color:var(--clr-03);position:absolute;left:24px;top:16px;width:20px;height:34px;z-index:1;border-radius:6px 0 0 6px;background-color:var(--clr-06);-webkit-box-shadow:0 3px 6px rgba(14,21,47,.1),0 2px 15px rgba(14,21,47,.15);box-shadow:0 3px 6px rgba(14,21,47,.1),0 2px 15px rgba(14,21,47,.15)}.sidebar .cats .arrright{-webkit-transition:all .2s;transition:all .2s;display:none;content:'';color:var(--clr-03);position:absolute;right:24px;top:16px;width:20px;height:34px;z-index:1;border-radius:0 6px 6px 0;background-color:var(--clr-06);-webkit-box-shadow:0 3px 6px rgba(14,21,47,.1),0 2px 15px rgba(14,21,47,.15);box-shadow:0 3px 6px rgba(14,21,47,.1),0 2px 15px rgba(14,21,47,.15)}.sidebar .cats .arrleft:before,.sidebar .cats .arrright:before{line-height:34px;text-align:center;display:inline-block;width:100%}.sidebar .cats .arrleft:hover,.sidebar .cats .arrright:hover{background-color:var(--clr-03);color:var(--clr-06)}.sidebar .cats a{-webkit-transition:all .2s;transition:all .2s;margin:0 16px 0 0;background:var(--clr-06);border-radius:6px;display:inline-block;padding:4px 16px;background-clip:padding-box;border:1px solid var(--clr-b05)}.sidebar .cats a:last-child{margin-right:0}.sidebar .cats a:before{display:none}.sidebar .cats a:hover{color:var(--clr-05);background:var(--clr-03)}.set .seticon:hover svg{color:var(--clr-05);background:var(--clr-03)}}.mainnews{padding:16px}.mainnews a{display:block;position:relative;overflow:hidden;margin-bottom:8px;border-bottom:1px solid var(--clr-b05);padding-bottom:8px}.mainnews a img{width:100px;height:85px;float:right;-o-object-fit:cover;object-fit:cover;margin-left:8px;display:block;border-radius:6px;background:var(--clr-b1)}.mainnews a span{font-size:16px;color:var(--clr-b);opacity:.85;line-height:19px;font-weight:700;display:block;height:57px;overflow:hidden;margin-bottom:6px;text-overflow:ellipsis;display:-webkit-box!important;-webkit-line-clamp:3;-webkit-box-orient:vertical}.mainnews a time{font-size:12px;color:var(--clr-b);opacity:.5;border-right:1px solid var(--clr-b1);display:inline-block;padding-right:8px;margin-right:8px;line-height:12px}.mainnews a i{font-size:12px;color:var(--clr-b);font-style:normal;opacity:.5}.mainnews a i:before{margin-right:3px;position:relative;top:3px;font-size:16px}.mainnews a:first-child{padding-bottom:25px}.mainnews a:first-child div{padding-top:56.25%;position:relative}.mainnews a:first-child img{width:100%;display:block;float:none;height:100%;position:absolute;top:0;left:0;margin:0}.mainnews a:first-child span{margin:8px 0;font-size:20px;line-height:26px;font-weight:700;height:auto;-webkit-line-clamp:5}.mainnews a:first-child i{right:0}.mainnews a:first-child time{position:absolute;left:0;bottom:8px;border:0}.mainnews a:first-child i{position:absolute;right:0;bottom:8px}.mainnews a:last-child{border:none;margin:0}body.dark img{-webkit-filter:brightness(.75);filter:brightness(.75)}body.dark .hd .logo{color:#fff}body.dark .hd .logo svg path:first-child{fill:#fff}
 	</style>
-	<meta charset="utf-8">
     @if(isIndexPage())
         <title>Деловой Казахстан - новости РК и мира на сегодня</title>
         <meta name="description" content="Последние новости, авторские статьи и аналитические материалы от международного информационного агентства DKnews.kz">
@@ -12,7 +12,7 @@
         <link href="https://dknews.kz/cn" rel="alternate" hreflang="zh-Hant">
         <link href="https://dknews.kz/en" rel="alternate" hreflang="en">
         <link href="https://dknews.kz" rel="alternate" hreflang="x-default">
-        <meta property=”og:type” content=”website” />
+        <meta property="og:type" content="website">
         <meta property="og:title" content="Деловой Казахстан - новости РК и мира на сегодня">
         <meta property="og:description" content="Последние новости, авторские статьи и аналитические материалы от международного информационного агентства DKnews.kz">
         <meta property="og:image" content="{{asset('newSite/images/dknews_poster.jpg')}}">
@@ -23,20 +23,23 @@
     @elseif(isCategoryPage())
         <title>{{$category->name}} - Деловой Казахстан</title>
         <meta name="description" content="Последние новости из категории - {{$category->name}}.">
-        <meta property=”og:type” content=”website” />
+        <meta property="og:type" content="website">
         <meta property="og:title" content="{{$category->name}}">
         <meta property="og:description" content="Последние новости из категории - {{$category->name}}.">
-        <meta property="og:image" content="images/dknews_poster.jpg">
+        <meta property="og:image" content="{{asset('newSite/images/dknews_poster.jpg')}}">
         <meta property="og:image:width" content="1280">
         <meta property="og:image:height" content="720">
         <link rel="stylesheet" href="{{asset('newSite/css/notmain.min.css')}}">
 
-	@elseif(isSearchPage())
+	@elseif(isSearchPage() || isSiteInfoPage())
 		<link rel="stylesheet" href="{{asset('newSite/css/notmain.min.css')}}">
 		
     @elseif(isNewsPage())
-		<title>О чем Токаев говорил на встрече Совета иностранных инвесторов</title>
-		<meta name="description" content="Президент РК Касым-Жомарт Токаев принял участие в рабочей встрече Совета иностранных инвесторов">		
+		<title>{{$innerNews->title}}</title>
+		@php
+			$truncatedText=getTruncatedTextForMetaTags($innerNews->text);
+		@endphp
+		<meta name="description" content="{{$truncatedText}}">		
 		<meta property="og:type" content="article">
 		<meta property="og:url" content='{{asset("/$locale/".$innerNews->category->slug."/".$innerNews->slug)}}'>
 		<meta property="og:locale" content="ru_RU">
@@ -45,25 +48,28 @@
 		<meta property="article:modified_time" content="{{date_format(date_create($innerNews->updated_at),'c')}}">
 		@endif
 		<meta property="og:title" content="{{$innerNews->title}}">
-		<meta property="og:description" content="Президент РК Касым-Жомарт Токаев принял участие в рабочей встрече Совета иностранных инвесторов">
-		<meta property="og:image" content="https://dknews.kz/storage/news/2021-08/f0c559d08c11f0e564707ea1fd004a86-1280px.jpg">
-		<meta property="og:image:width" content="1280">
-		<meta property="og:image:height" content="720">
-		<meta name="twitter:card" content="summary_large_image">
-		<meta name="twitter:url" content="{URL}">
-		<meta name="twitter:image" content="https://dknews.kz/storage/news/2021-08/f0c559d08c11f0e564707ea1fd004a86-1280px.jpg">
-		<meta name="twitter:title" content="{{$innerNews->title}}">	
-		<meta name="twitter:description" content="Президент РК Касым-Жомарт Токаев принял участие в рабочей встрече Совета иностранных инвесторов">
-		<meta name="robots" content="max-image-preview:large">
-		
-		@if($locale==='ru')
-			<meta property="yandex_recommendations_tag" content="ru_news"/>
+		<meta property="og:description" content="{{$truncatedText}}">
+		<meta property="og:image" content="{{showCover($innerNews->cover2)}}">
+
+		@if($innerNews->id>190272)
+		<meta property="og:image:type" content="image/webp" />
+		<meta property="og:image:width" content="1280" />
+		<meta property="og:image:height" content="720" />
+		@else
+		<meta property="og:image:type" content="image/jpg" />
 		@endif
-		
+
+		<meta name="twitter:card" content="summary_large_image">
+		<meta name="twitter:url" content='{{asset("/$locale/".$innerNews->category->slug."/".$innerNews->slug)}}'>
+		<meta name="twitter:image" content="{{showCover($innerNews->cover2)}}">
+		<meta name="twitter:title" content="{{$innerNews->title}}">	
+		<meta name="twitter:description" content="{{$truncatedText}}">
+		<meta name="robots" content="max-image-preview:large">
+		<meta property="yandex_recommendations_tag" content='{{$locale."_news"}}'/>
 		<link rel="stylesheet" href="{{asset('newSite/css/notmain.min.css')}}">
     @endif
-	<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
-	<link rel="canonical" href="https://dknews.kz">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<link rel="canonical" href="{{url()->current()}}">
 	<meta name="theme-color" content="#243754">
 	<link rel="icon" href="/favicon.svg" type="image/svg+xml">
 	<link rel="apple-touch-icon" href="{{asset('newSite/images/icons/apple-icon-180x180.png')}}">
@@ -178,7 +184,7 @@
 						<span class='arrleft icon-angle-left'></span>
 						<div class=gl>
 							@foreach($headerCategories as $category)
-							<a class=icon-caret-right href="/new/{{"$locale/$category->slug"}}">{{$category->name}}</a></li>
+							<a class=icon-caret-right href="/new/{{"$locale/$category->slug"}}">{{$category->name}}</a>
 							@endforeach
 						</div>
 						<span class='arrright icon-angle-right'></span>
@@ -226,7 +232,7 @@
 							<div class=li>
 								<!--LiveInternet logo-->
 								<a rel="noopener noreferrer" href="https://www.liveinternet.ru/click"	target="_blank">
-									<img class=lazy data-src="https://counter.yadro.ru/logo?17.6" title="LiveInternet: показано число просмотров и посетителей за 24 часа" alt="" style="border:0" width="88" height="31"/>
+									<img class=lazy data-src="https://counter.yadro.ru/logo?17.6" title="LiveInternet: за 24 часа" alt="" style="border:0" width="88" height="31"/>
 								</a>
 								<!--/LiveInternet-->
 							</div>
@@ -239,7 +245,7 @@
 									</a>
 								  </noscript>
 								</span>
-								<script type="text/javascript">
+								<script>
 								  var _zero_kz_ = _zero_kz_ || [];
 								  _zero_kz_.push(["id", 52144]);
 								  // Цвет кнопки
@@ -259,6 +265,29 @@
 	<!-- <script defer src="{{asset('newSite/js/global.js')}}"></script> -->
     @if(isIndexPage())
     <script defer src="{{asset('newSite/js/main.min.js')}}"></script>
+	<script type="application/ld+json">
+		{
+			 "@context":"http://schema.org",
+			 "@type":"Organization",
+			 "name":"DKnews.kz",
+			 "url":"https://dknews.kz",	  
+			 "image":"https://dknews.kz/newSite/images/dknews_poster.jpg",	  
+			 "telephone": "+77272507268",
+			 "email": "info@dknews.kz",
+			 "address": [{
+			   "@type": "PostalAddress",
+			   "streetAddress": "площадь Республики 13, офис 619",
+			   "postalCode": "050013",
+			   "addressLocality": "Алматы"
+			 }],
+			 "logo":"favicon.svg",
+			 "sameAs": [
+				"https://www.facebook.com/dknews.kz/",
+				"https://www.instagram.com/dknews.kz/",
+				"https://www.youtube.com/channel/UCBk7JM0aO1u_soOX0ASSAGQ"
+			 ]
+		 }
+	 </script>
     @endif
 
 	@if(isNewsPage())
@@ -266,7 +295,7 @@
 		{
 			"@context": "http://schema.org",
 			"@type": "NewsArticle",
-			"headline": "О чем Токаев говорил на встрече Совета иностранных инвесторов",
+			"headline": "{{$innerNews->title}}",
 			"url": "{{asset('/$locale/'.$innerNews->category->slug.'/'.$innerNews->slug)}}",
 			"image":[
 			  "https://dknews.kz/storage/news/2021-08/f0c559d08c11f0e564707ea1fd004a86-1280px.jpg"
@@ -275,17 +304,7 @@
 			@if(strtotime($innerNews->created_at)!==strtotime($innerNews->updated_at))
 			"dateModified": "{{date_format(date_create($innerNews->updated_at),'c')}}",
 			@endif
-			"thumbnailUrl": "https://dknews.kz/storage/news/2021-08/f0c559d08c11f0e564707ea1fd004a86-460px.webp",
-			"author": {
-				"@type": "Person",
-				"url": "https://dknews.kz/user/albert/",
-				"name": "Альберт Ахметов",
-				"jobTitle": "Журналист",
-				"sameAs": [
-					"https://www.facebook.com/albert",
-					"https://www.instagram.com/albert/"
-				]
-			},
+			"thumbnailUrl": "{{showCover($innerNews->cover1)}}",
 			"publisher": {
 				"@type": "Organization",
 				"url": "https://dknews.kz",
@@ -293,7 +312,7 @@
 				"logo": [
 					{
 						"@type": "ImageObject",
-						"url": "images/dk_logo_ld.png",
+						"url": "{{asset('newSite/images/dk_logo_ld.png')}}",
 						"width": 175,
 						"height": 60
 					}
@@ -304,23 +323,5 @@
 		}
 	</script>
 	@endif
-
-	<script type="application/ld+json">
-		{
-			 "@context":"http://schema.org",
-			 "@type":"Organization",
-			 "name":"DKnews.kz",
-			 "url":"https://dknews.kz",	  
-			 "telephone": "+77272507268",
-			 "email": "info@dknews.kz",
-			 "address": [{
-			   "@type": "PostalAddress",
-			   "streetAddress": "площадь Республики 13, офис 619",
-			   "postalCode": "050013",
-			   "addressLocality": "Алматы"
-			 }],
-			 "logo":"favicon.svg"
-		 }
-	 </script>
 </body>
 </html>

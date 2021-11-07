@@ -6,10 +6,18 @@ use Illuminate\Support\Facades\Route;
 
 Route::get('/new/index','NewSite\IndexController@index')->name('indexPage');
 
+Route::get('/new/about-us','NewSite\SiteInfoController@aboutAs')->name('aboutAsPage');
+Route::get('/new/contacts','NewSite\SiteInfoController@contacts')->name('contactsPage');
+Route::get('/new/advertising','NewSite\SiteInfoController@advertising')->name('advertisingPage');
+
 Route::get('/new/search/getNewsByPage','NewSite\SearchController@getNewsByPage');
 Route::get('/new/search/{searched?}','NewSite\SearchController@index')->name('searchPage');
 
+//получение новостей по странично
+Route::get('/new/category/getNewsByPage','NewSite\CategoryController@getNewsByPage');
 Route::get('/new/{localization}/{categorySlug}','NewSite\CategoryController@index')->name('categoryPage');
+
+
 Route::get('/new/{localization}/{categorySlug}/{newsSlug}','NewSite\NewsController@index')->name('newsPage');
 
 //Админка

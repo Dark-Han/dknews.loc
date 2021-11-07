@@ -68,10 +68,6 @@
 										{!!$innerNews->text_without_cover!!}
 									@endif
 								</div>
-								<div class='tags'>
-									<a href="">КасымЖомартТокаев</a>
-									<a href="">НефтеГаз</a>
-								</div>
 								<div class="readBlock">
 									<div id="adfox_163613062109763358"></div>
 									<script>

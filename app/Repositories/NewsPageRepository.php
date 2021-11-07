@@ -72,7 +72,7 @@ class NewsPageRepository
     /**
      * @return \Illuminate\Support\Collection
      */
-    public function getMostPopularNewsOfCategory($categoryId)
+    public function getMostPopularNewsOfCategory($categoryId=null)
     {
         $news = cache()->remember("newsPageMostPopularNews1-" . App::getLocale(), now()->addMinutes(5),
             function (){

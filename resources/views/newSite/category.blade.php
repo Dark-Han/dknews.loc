@@ -51,7 +51,11 @@
 								</a>
 								@endforeach
 							</div>
-							<div class=more><span>Показать еще</span></div>
+							<div class=more>
+								<span data-page="1" data-category-slug='{{$news->categorySlug}}' onclick='showMoreNews()'>
+									Показать еще
+								</span>
+							</div>
 						</div>
 						<div class="aside">
 							<div class='sticky'>
@@ -135,4 +139,30 @@
 				</div>
 			</div>
 		</div>
+
+		<script>
+			async function showMoreNews(){
+				let showMoreButton=event.target
+				let page=Number(event.target.getAttribute('data-page'))
+
+				let categorySlug=event.target.getAttribute('data-category-slug')
+				
+				let params=new URLSearchParams({
+												page: page,
+												perPage: 18,
+												categorySlug: categorySlug
+												})
+				
+				let response = await fetch('/new/category/getNewsByPage?'+params)
+												
+				if (response.ok) { 
+					let json = await response.json()
+					showMoreButton.setAttribute('data-page',page+1)
+					document.getElementsByClassName('items')[0].innerHTML+=json.view
+				} else {
+					alert("Ошибка HTTP: " + response.status);
+				}
+				
+			}
+		</script>
 		@endsection

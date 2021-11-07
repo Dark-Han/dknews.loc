@@ -117,4 +117,18 @@ function isNewsPage(){
 function isSearchPage(){
     return Route::currentRouteName()==='searchPage';
 }
+
+function isSiteInfoPage(){
+    $siteInfoPages=['aboutAsPage','contactsPage','advertisingPage'];
+    return in_array(Route::currentRouteName(),$siteInfoPages);
+}
+
+function getTruncatedTextForMetaTags($text){
+    if(strlen($text)>200){
+        $text=preg_replace('/\s+?(\S+)?$/', '', substr(strip_tags($text),0,200));
+        return $text;
+    }
+    return $text;
+}
+
 ?>

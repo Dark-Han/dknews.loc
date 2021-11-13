@@ -124,10 +124,10 @@
 							<div class=sitem>
 								<span class='ititle icon-lang'>@lang('list.Язык')</span>
 								<select id=lang onchange="changeLngTo(this.value)">
-									<option selected value='ru'>Русский</option>
-									<option value='kz'>Қазақша</option>
-									<option value='cn'>中文</option>
-									<option value='en'>English</option>
+									<option value='ru' @if($locale==='ru') selected @endif>Русский</option>
+									<option value='kz' @if($locale==='kz') selected @endif>Қазақша</option>
+									<option value='cn' @if($locale==='cn') selected @endif>中文</option>
+									<option value='en' @if($locale==='en') selected @endif>English</option>
 								</select>
 							</div>
 							<div class=sitem>

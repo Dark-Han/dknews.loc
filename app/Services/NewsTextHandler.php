@@ -15,6 +15,10 @@ class NewsTextHandler {
         return trim(str_replace($emptyHtmlTags,'',$text));
     }
 
+    public function addLazyLoadingTagForAllImages($text){
+        return str_replace('<img','<img loading="lazy" ',$text);
+    }
+
     public function addBannerAfterFirstParagraph(string $text){
         $banner=$this->getBannerForAfterFirstParagraph();
         return preg_replace('/\<\/p>/',"</p>$banner",$text, 1);

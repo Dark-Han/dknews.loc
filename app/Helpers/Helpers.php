@@ -131,4 +131,15 @@ function getTruncatedTextForMetaTags($text){
     return $text;
 }
 
+function getOgLocaleForMetaTagsFor($locale){
+    $ogLocales=[
+        'ru'=>'ru_RU',
+        'kz'=>'kz_KZ',
+        'en'=>'en_EN',
+        'cn'=>'cn_CN'
+    ];
+
+    return $ogLocales[$locale];
+}
+
 ?>

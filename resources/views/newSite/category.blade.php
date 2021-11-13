@@ -31,7 +31,7 @@
 										<span itemprop="itemListElement" itemscope itemtype="https://schema.org/ListItem">
 											<meta itemprop="position" content="1">
 											<a href="https://dknews.kz/ru" itemprop="item">
-												<span itemprop="name">Новости</span>
+												<span itemprop="name">@lang('list.Новости')</span>
 											</a>
 										</span> » 
 										<span itemprop="itemListElement" itemscope itemtype="https://schema.org/ListItem">
@@ -53,7 +53,7 @@
 							</div>
 							<div class=more>
 								<span data-page="1" data-category-slug='{{$news->categorySlug}}' onclick='showMoreNews()'>
-									Показать еще
+									@lang('list.Показать ещё')
 								</span>
 							</div>
 						</div>
@@ -76,7 +76,7 @@
 									</script>
 								</div>
 								<div class="rnews">
-									<span class=bname>Сейчас читают</span>
+									<span class=bname>@lang('list.Сейчас читают')</span>
 									<ul>
 										@foreach($categoryTopNews->take(5) as $news)
 										<li>

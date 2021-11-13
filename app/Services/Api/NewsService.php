@@ -76,6 +76,8 @@ class NewsService
     {
         $textWithoutCover=$this->newsTextHandler->deleteCoverFromText($data['text']);
         $textWithoutCover=$this->newsTextHandler->deleteEmptyHtmlTags($textWithoutCover);
+        $textWithoutCover=$this->newsTextHandler->addLazyLoadingTagForAllImages($textWithoutCover);
+
         $news = News::create([
             'title' => $data['title'],
             'text' => $data['text'],
@@ -91,6 +93,7 @@ class NewsService
             'cover2' => $data['cover']['large'],
             'cover_initial' => $data['cover']['cover_initial'],
             'cover_jpg'=>isset($data['cover']['cover_jpg'])?$data['cover']['cover_jpg']:null,
+            'cover_signature' => $data['cover_signature'],
             'date_st' => $data['timestampSt']['date'] . ' ' . $data['timestampSt']['time'],
             'date_en' => $data['timestampEn']['date'] . ' ' . $data['timestampEn']['time'],
             'author_id'=>Auth::user()->id
@@ -128,6 +131,7 @@ class NewsService
     {
         $textWithoutCover=$this->newsTextHandler->deleteCoverFromText($data['text']);
         $textWithoutCover=$this->newsTextHandler->deleteEmptyHtmlTags($textWithoutCover);
+        $textWithoutCover=$this->newsTextHandler->addLazyLoadingTagForAllImages($textWithoutCover);
 
         $news = News::find($id);
         $news->title = $data['title'];
@@ -143,6 +147,7 @@ class NewsService
         $news->cover2 = $data['cover']['large'];
         $news->cover_initial = isset($data['cover']['cover_initial'])?$data['cover']['cover_initial']:null;
         $news->cover_jpg=isset($data['cover']['cover_jpg'])?$data['cover']['cover_jpg']:null;
+        $news->cover_signature = $data['cover_signature'];
         $news->date_st = $data['timestampSt']['date'] . ' ' . $data['timestampSt']['time'];
         $news->date_en = $data['timestampEn']['date'] . ' ' . $data['timestampEn']['time'];
         $news->images()->createMany($data['uploadedImages']);

@@ -57,9 +57,11 @@
 									<picture>
 										<source srcset="{{$innerNews->cover2}}" media="(min-width: 651px)"></source>
 										<source srcset="{{$innerNews->cover1}}" media="(max-width: 650px)"></source>
-										<img src='{{$innerNews->cover_initial}}' alt=''/>
+										<img src="{{$innerNews->cover_initial}}" alt=''/>
 									</picture>
-									<span>Фото: Ye Pingfan/Xinhua/Global Look Press</span>
+									@if(!is_null($innerNews->cover_signature))
+									<span>Фото: {{$innerNews->cover_signature}}</span>
+									@endif
 								</div>
 								<div class=text>
 									@if(is_null($innerNews->text_without_cover))
@@ -91,7 +93,7 @@
 							<div class='aside'>
 								<div class='sticky'>
 									<div class='share'>
-										<span class='icon-shortcut'>Поделиться новостью</span>
+										<span class='icon-shortcut'>@lang('list.Поделиться новостью')</span>
 										<div>
 											@php
 												$shareLink=asset("/$locale/".$innerNews->category->slug."/".$innerNews->slug);
@@ -121,7 +123,7 @@
 										</script>
 									</div>
 									<div class="rnews">
-										<span class=bname>Сейчас читают</span>
+										<span class=bname>@lang('list.Сейчас читают')</span>
 										<ul>
 											@foreach($mostPopularNews->take(5) as $news)
 											<li>

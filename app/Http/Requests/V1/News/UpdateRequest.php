@@ -16,6 +16,7 @@ class UpdateRequest extends FormRequest
             'cover.large'=>'required|string',
             'cover.small'=>'required|string',
             'cover.cover_jpg'=>'nullable|string',
+            'cover_signature'=>'nullable',
             'disposition_id'=>'required|integer',
             'language_id'=>'required|string',
             'forever'=>'required|boolean',

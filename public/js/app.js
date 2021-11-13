@@ -4733,9 +4733,6 @@ __webpack_require__.r(__webpack_exports__);
 //
 //
 //
-//
-//
-//
 
 
 
@@ -4745,8 +4742,8 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony default export */ __webpack_exports__["default"] = ({
   mixins: [_mixins_main_js__WEBPACK_IMPORTED_MODULE_0__["default"], _mixins_tinymce_js__WEBPACK_IMPORTED_MODULE_2__["default"]],
   components: {
-    'editor-component': _tinymce_tinymce_vue__WEBPACK_IMPORTED_MODULE_1__["default"],
-    'timestamp-component': _formInputs_TimestampComponent__WEBPACK_IMPORTED_MODULE_3__["default"]
+    "editor-component": _tinymce_tinymce_vue__WEBPACK_IMPORTED_MODULE_1__["default"],
+    "timestamp-component": _formInputs_TimestampComponent__WEBPACK_IMPORTED_MODULE_3__["default"]
   },
   data: function data() {
     return {
@@ -4803,17 +4800,18 @@ __webpack_require__.r(__webpack_exports__);
         value: "must_seen",
         sortable: false
       }],
-      coverUrl: '',
+      coverUrl: "",
       pagination: {
         current: 1,
         total: 0
       },
-      searched: '',
+      searched: "",
       editedItem: {
-        title: '',
+        title: "",
         category_id: null,
-        language_id: 'ru',
-        text: '',
+        language_id: "ru",
+        text: "",
+        cover_signature: "",
         disposition_id: 1,
         timestampSt: null,
         timestampEn: null,
@@ -4826,10 +4824,11 @@ __webpack_require__.r(__webpack_exports__);
         uploadedImages: []
       },
       defaultItem: {
-        title: '',
+        title: "",
         category_id: null,
-        language_id: 'ru',
-        text: '',
+        language_id: "ru",
+        text: "",
+        cover_signature: "",
         disposition_id: 1,
         timestampSt: null,
         timestampEn: null,
@@ -4855,13 +4854,13 @@ __webpack_require__.r(__webpack_exports__);
     this.activateEditor();
   },
   watch: {
-    'editedItem.date_st': function editedItemDate_st(val) {
+    "editedItem.date_st": function editedItemDate_st(val) {
       this.dateStFormatted = this.formatDate(val);
     },
-    'editedItem.date_en': function editedItemDate_en(val) {
+    "editedItem.date_en": function editedItemDate_en(val) {
       this.dateEnFormatted = this.formatDate(val);
     },
-    'editedItem.disposition_id': function editedItemDisposition_id(val) {
+    "editedItem.disposition_id": function editedItemDisposition_id(val) {
       if (val === 1) {
         this.showLimit = false;
         this.showLimitList = false;
@@ -4870,7 +4869,7 @@ __webpack_require__.r(__webpack_exports__);
         this.showLimitList = true;
       }
     },
-    'editedItem.limit_id': function editedItemLimit_id(val) {
+    "editedItem.limit_id": function editedItemLimit_id(val) {
       if (val === 2) {
         this.showDateEn = false;
       } else {
@@ -4883,7 +4882,7 @@ __webpack_require__.r(__webpack_exports__);
         this.showLimit = true;
       }
     },
-    'editedItem.category_id': function editedItemCategory_id(val) {
+    "editedItem.category_id": function editedItemCategory_id(val) {
       var lng = Object(_services_languageFromCategory__WEBPACK_IMPORTED_MODULE_5__["getLngFromCategoryId"])(val);
       this.editedItem.language_id = lng;
       this.$refs.newsCover.reset();
@@ -4908,7 +4907,7 @@ __webpack_require__.r(__webpack_exports__);
       var _this = this;
 
       this.showOverlay();
-      axios.get('/api/v1/news', {
+      axios.get("/api/v1/news", {
         params: {
           page: this.pagination.current,
           searched: this.searched
@@ -4933,7 +4932,7 @@ __webpack_require__.r(__webpack_exports__);
     getCategories: function getCategories() {
       var _this2 = this;
 
-      axios.get('/api/v1/categories').then(function (response) {
+      axios.get("/api/v1/categories").then(function (response) {
         _this2.categories = response.data.data;
       })["catch"](function (error) {
         console.log(error);
@@ -4942,7 +4941,7 @@ __webpack_require__.r(__webpack_exports__);
     getDispositions: function getDispositions() {
       var _this3 = this;
 
-      axios.get('/api/v1/dispositions').then(function (response) {
+      axios.get("/api/v1/dispositions").then(function (response) {
         _this3.dispositions = response.data.dispositions;
       })["catch"](function (error) {
         console.log(error);
@@ -4951,7 +4950,7 @@ __webpack_require__.r(__webpack_exports__);
     getLimits: function getLimits() {
       var _this4 = this;
 
-      axios.get('/api/v1/limits').then(function (response) {
+      axios.get("/api/v1/limits").then(function (response) {
         _this4.limits = response.data.limits;
       })["catch"](function (error) {
         console.log(error);
@@ -4960,7 +4959,7 @@ __webpack_require__.r(__webpack_exports__);
     getLanguages: function getLanguages() {
       var _this5 = this;
 
-      axios.get('/api/v1/languages').then(function (response) {
+      axios.get("/api/v1/languages").then(function (response) {
         _this5.languages = response.data;
       })["catch"](function (error) {
         console.log(error);
@@ -4976,7 +4975,7 @@ __webpack_require__.r(__webpack_exports__);
 
       if (validate) {
         this.overlay = true;
-        axios.post('/api/v1/news', this.editedItem).then(function (response) {
+        axios.post("/api/v1/news", this.editedItem).then(function (response) {
           _this6.showSnack("success", "Данные успешно добавлены!");
 
           _this6.data.unshift(response.data.data);
@@ -5006,7 +5005,7 @@ __webpack_require__.r(__webpack_exports__);
 
       if (validate) {
         this.overlay = true;
-        axios.put('/api/v1/news/' + this.editedItem.id, this.editedItem).then(function (response) {
+        axios.put("/api/v1/news/" + this.editedItem.id, this.editedItem).then(function (response) {
           _this7.showSnack("success", "Данные успешно изменены!");
 
           Object.assign(_this7.data[_this7.editedIndex], response.data.data);
@@ -5022,7 +5021,7 @@ __webpack_require__.r(__webpack_exports__);
     deleteItem: function deleteItem() {
       var _this8 = this;
 
-      axios["delete"]('/api/v1/news/' + this.editedItem.id).then(function (response) {
+      axios["delete"]("/api/v1/news/" + this.editedItem.id).then(function (response) {
         _this8.data.splice(_this8.editedIndex, 1);
 
         _this8.showSnack("success", "Данные успешно удалены !");
@@ -5044,6 +5043,7 @@ __webpack_require__.r(__webpack_exports__);
           cover_jpg: item.cover_jpg,
           cover_initial: item.cover_initial
         },
+        cover_signature: item.cover_signature,
         disposition_id: item.disposition.id,
         language_id: item.language_id,
         limit_id: item.limit.id,
@@ -5079,15 +5079,15 @@ __webpack_require__.r(__webpack_exports__);
       }
 
       if (this.editedItem.category_id === null) {
-        this.showSnack('error', 'Необходимо выбрать категорию!', 4000);
-        document.getElementById('newsCover').value = null;
+        this.showSnack("error", "Необходимо выбрать категорию!", 4000);
+        document.getElementById("newsCover").value = null;
         this.$refs.newsCover.reset();
         return;
       }
 
       if (Object(_services_fileService__WEBPACK_IMPORTED_MODULE_4__["isFileSizeMoreThanLimit"])(image)) {
         var fileSize = Object(_services_fileService__WEBPACK_IMPORTED_MODULE_4__["getFileSizeInKilobyte"])(image);
-        this.showSnack('error', 'Превышен лимит размера загружаемого файла, размер файла: ' + fileSize + ' КБ', 4000);
+        this.showSnack("error", "Превышен лимит размера загружаемого файла, размер файла: " + fileSize + " КБ", 4000);
 
         if (this.editedItem.cover === null) {
           this.$refs.newsCover.reset();
@@ -5098,12 +5098,12 @@ __webpack_require__.r(__webpack_exports__);
 
       this.overlay = true;
       var formData = new FormData();
-      formData.append('file', image);
-      formData.append('language_id', this.editedItem.language_id);
-      formData.append('category_id', this.editedItem.category_id);
-      axios.post('/api/v1/news/cover?_method=PUT', formData, {
+      formData.append("file", image);
+      formData.append("language_id", this.editedItem.language_id);
+      formData.append("category_id", this.editedItem.category_id);
+      axios.post("/api/v1/news/cover?_method=PUT", formData, {
         headers: {
-          'Content-Type': 'multipart/form-data'
+          "Content-Type": "multipart/form-data"
         }
       }).then(function (response) {
         var allSizePath = response.data.allSizePath;
@@ -5112,8 +5112,8 @@ __webpack_require__.r(__webpack_exports__);
 
         _this9.editedItem.cover = allSizePath; //Ищем обложку в теле новости
 
-        var editor = document.querySelector('iframe').contentDocument.body;
-        var cover = editor.querySelector('#cover'); //Если обложка существует то заменяем её
+        var editor = document.querySelector("iframe").contentDocument.body;
+        var cover = editor.querySelector("#cover"); //Если обложка существует то заменяем её
 
         if (cover !== null) {
           _this9.updateCoverForEditor();
@@ -5123,10 +5123,10 @@ __webpack_require__.r(__webpack_exports__);
           }
 
         _this9.overlay = false;
-        document.getElementById('newsCover').value = null;
+        document.getElementById("newsCover").value = null;
       })["catch"](function (error) {
         console.log(error);
-        document.getElementById('newsCover').value = null;
+        document.getElementById("newsCover").value = null;
       });
     },
     uploadSimpleImage: function uploadSimpleImage(image) {
@@ -5139,31 +5139,31 @@ __webpack_require__.r(__webpack_exports__);
 
       if (Object(_services_fileService__WEBPACK_IMPORTED_MODULE_4__["isFileSizeMoreThanLimit"])(image)) {
         var fileSize = Object(_services_fileService__WEBPACK_IMPORTED_MODULE_4__["getFileSizeInKilobyte"])(image);
-        this.showSnack('error', 'Превышен лимит размера загружаемого файла, размер файла: ' + fileSize + ' КБ', 4000);
+        this.showSnack("error", "Превышен лимит размера загружаемого файла, размер файла: " + fileSize + " КБ", 4000);
         return;
       }
 
       this.overlay = true;
       var formData = new FormData();
-      formData.append('file', image);
-      axios.post('/api/v1/news/simple-image?_method=PUT', formData, {
+      formData.append("file", image);
+      axios.post("/api/v1/news/simple-image?_method=PUT", formData, {
         headers: {
-          'Content-Type': 'multipart/form-data'
+          "Content-Type": "multipart/form-data"
         }
       }).then(function (response) {
         var path = response.data.path;
 
         _this10.addToUploadedImages(path);
 
-        _this10.editor.execCommand('mceInsertContent', false, "<img\n                                src=\"" + path + "\"\n                                data-mce-src=\"" + path + "\"\n                        </img>");
+        _this10.editor.execCommand("mceInsertContent", false, "<img\n                                src=\"" + path + "\"\n                                data-mce-src=\"" + path + "\"\n                        </img>");
 
         _this10.editedItem.text = _this10.editor.getContent();
         _this10.overlay = false;
-        document.getElementById('simpleImage').value = null;
+        document.getElementById("simpleImage").value = null;
 
         _this10.$refs.simpleImage.reset();
       })["catch"](function (error) {
-        document.getElementById('simpleImage').value = null;
+        document.getElementById("simpleImage").value = null;
         this.$refs.simpleImage.reset();
       });
     },
@@ -5172,12 +5172,12 @@ __webpack_require__.r(__webpack_exports__);
         for (var i in allSizePath) {
           var path = allSizePath[i];
           this.editedItem.uploadedImages.push({
-            'path': path
+            path: path
           });
         }
       } else {
         this.editedItem.uploadedImages.push({
-          'path': allSizePath
+          path: allSizePath
         });
       }
     },
@@ -5185,23 +5185,23 @@ __webpack_require__.r(__webpack_exports__);
       var _this11 = this;
 
       this.tinymceInit.setup = function (editor) {
-        editor.ui.registry.addButton('simpleImageButton', {
-          text: 'Загрузить картинку',
+        editor.ui.registry.addButton("simpleImageButton", {
+          text: "Загрузить картинку",
           onAction: function onAction() {
             _this11.$refs.simpleImage.$refs.input.click();
           }
         });
-        editor.ui.registry.addButton('previewButton', {
-          text: 'Предпросмотр',
+        editor.ui.registry.addButton("previewButton", {
+          text: "Предпросмотр",
           onAction: function onAction() {
-            axios.post('/preview/store', {
+            axios.post("/preview/store", {
               id: _this11.previewId,
               text: _this11.editedItem.text,
               title: _this11.editedItem.title,
               timestampSt: _this11.editedItem.timestampSt
             }).then(function (response) {
               _this11.previewId = response.data.id;
-              window.open('/preview/' + _this11.previewId);
+              window.open("/preview/" + _this11.previewId);
             })["catch"](function (error) {});
           }
         });
@@ -5215,7 +5215,7 @@ __webpack_require__.r(__webpack_exports__);
       this.dialog = false;
     },
     deleteUploadedImagesOfNotCreatedNews: function deleteUploadedImagesOfNotCreatedNews() {
-      axios.post('/api/v1/news/image?_method=DELETE', {
+      axios.post("/api/v1/news/image?_method=DELETE", {
         uploadedImages: this.editedItem.uploadedImages
       }).then(function (response) {
         var path = response.data.path;
@@ -5225,16 +5225,16 @@ __webpack_require__.r(__webpack_exports__);
     },
     setCoverForEditor: function setCoverForEditor() {
       var newCoverPath = this.editedItem.cover.large;
-      this.editor.execCommand('mceInsertContent', false, "</br>" + "<img\n                                src=\"" + newCoverPath + "\"\n                                data-mce-src=\"" + newCoverPath + "\"\n                                id=\"cover\"\n                        </img>");
+      this.editor.execCommand("mceInsertContent", false, "</br>" + "<img\n                                src=\"" + newCoverPath + "\"\n                                data-mce-src=\"" + newCoverPath + "\"\n                                id=\"cover\"\n                        </img>");
       this.editedItem.text = this.editor.getContent();
     },
     updateCoverForEditor: function updateCoverForEditor() {
       var updatedCoverPath = this.editedItem.cover.large;
-      this.editor.dom.setAttrib(this.editor.dom.select('#cover'), {
-        'src': updatedCoverPath
+      this.editor.dom.setAttrib(this.editor.dom.select("#cover"), {
+        src: updatedCoverPath
       });
-      this.editor.dom.setAttrib(this.editor.dom.select('#cover'), {
-        'data-mce-src': updatedCoverPath
+      this.editor.dom.setAttrib(this.editor.dom.select("#cover"), {
+        "data-mce-src": updatedCoverPath
       });
       this.editedItem.text = this.editor.getContent();
     },
@@ -10779,7 +10779,7 @@ exports = module.exports = __webpack_require__(/*! ../../../../node_modules/css-
 
 
 // module
-exports.push([module.i, "\n[data-alloy-vertical-dir=\"toptobottom\"]{\n\tposition: relative !important;\n\tleft: 0px !important;\n\ttop: 0px !important;\n\twidth: 100% !important;\n}\n.tox-editor-container{\n\tpadding-top:0px !important;\n}\n.tox .tox-dialog--width-lg{\n\theight: 100% !important;\n\tmax-width: 100% !important;\n}\n", ""]);
+exports.push([module.i, "\n[data-alloy-vertical-dir=\"toptobottom\"] {\r\n  position: relative !important;\r\n  left: 0px !important;\r\n  top: 0px !important;\r\n  width: 100% !important;\n}\n.tox-editor-container {\r\n  padding-top: 0px !important;\n}\n.tox .tox-dialog--width-lg {\r\n  height: 100% !important;\r\n  max-width: 100% !important;\n}\r\n", ""]);
 
 // exports
 
@@ -47517,7 +47517,7 @@ var render = function() {
                                             },
                                             on
                                           ),
-                                          [_vm._v("Добавить\n\t\t\t\t\t\t\t\t")]
+                                          [_vm._v("Добавить\n                ")]
                                         )
                                       ],
                                       1
@@ -47645,7 +47645,7 @@ var render = function() {
                                       },
                                       [
                                         _vm._v(
-                                          "\n\t\t\t\t\t\t\t\t\tСохранить\n\t\t\t\t\t\t\t\t"
+                                          "\n                  Сохранить\n                "
                                         )
                                       ]
                                     )
@@ -47812,6 +47812,26 @@ var render = function() {
                                                       }
                                                     }),
                                                 _vm._v(" "),
+                                                _c("v-text-field", {
+                                                  attrs: {
+                                                    label: "Подпись к обложке"
+                                                  },
+                                                  model: {
+                                                    value:
+                                                      _vm.editedItem
+                                                        .cover_signature,
+                                                    callback: function($$v) {
+                                                      _vm.$set(
+                                                        _vm.editedItem,
+                                                        "cover_signature",
+                                                        $$v
+                                                      )
+                                                    },
+                                                    expression:
+                                                      "editedItem.cover_signature"
+                                                  }
+                                                }),
+                                                _vm._v(" "),
                                                 _c(
                                                   "p",
                                                   {
@@ -47947,7 +47967,11 @@ var render = function() {
                                                             staticClass:
                                                               "radioBtnTitle primary--text"
                                                           },
-                                                          [_vm._v("Тип лимита")]
+                                                          [
+                                                            _vm._v(
+                                                              "\n                            Тип лимита\n                          "
+                                                            )
+                                                          ]
                                                         ),
                                                         _vm._v(" "),
                                                         _c(
@@ -48196,7 +48220,7 @@ var render = function() {
                       }
                     }
                   },
-                  [_vm._v("mdi-pencil\n\t\t\t")]
+                  [_vm._v("mdi-pencil\n      ")]
                 ),
                 _vm._v(" "),
                 _c(
@@ -48209,7 +48233,7 @@ var render = function() {
                       }
                     }
                   },
-                  [_vm._v("mdi-delete\n\t\t\t")]
+                  [_vm._v("mdi-delete\n      ")]
                 )
               ]
             }
@@ -48248,7 +48272,7 @@ var render = function() {
                     { staticClass: "headline deleteDialogHead" },
                     [
                       _vm._v(
-                        "Вы действительно хотите удалить выбранную строку ?\n\t\t\t\t"
+                        "Вы действительно хотите удалить выбранную строку ?\n        "
                       )
                     ]
                   ),
@@ -48268,7 +48292,7 @@ var render = function() {
                             }
                           }
                         },
-                        [_vm._v("Нет\n\t\t\t\t\t")]
+                        [_vm._v("Нет\n          ")]
                       ),
                       _vm._v(" "),
                       _c(
@@ -48317,7 +48341,7 @@ var render = function() {
                         }
                       }
                     },
-                    [_vm._v("mdi-close-cir-outline\n\t\t\t")]
+                    [_vm._v("mdi-close-cir-outline\n      ")]
                   )
                 ]
               }
@@ -48331,7 +48355,7 @@ var render = function() {
             expression: "snackbar.show"
           }
         },
-        [_vm._v("\n\t\t" + _vm._s(_vm.snackbar.text) + "\n\t\t")]
+        [_vm._v("\n    " + _vm._s(_vm.snackbar.text) + "\n    ")]
       )
     ],
     1

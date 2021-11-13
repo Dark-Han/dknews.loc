@@ -58,8 +58,8 @@
 				<div class=cont2>
 					<div class=lasttop>
 						<div class=feedtabs>
-							<button class='active tab' >ПОСЛЕДНЕЕ</button>
-							<button class='tab' >ПОПУЛЯРНОЕ</button>
+							<button class='active tab' >@lang('list.ПОСЛЕДНЕЕ')</button>
+							<button class='tab' >@lang('list.ПОПУЛЯРНОЕ')</button>
 						</div>
 						<ul class=lastfeed>
 							@foreach($newsFeedSectionNews as $news)
@@ -82,31 +82,32 @@
 							@endforeach						
 						</ul>
 						<div class=more>
-							<span>Больше новостей</span>
-							<a href=''>все последние новости</a>
+							<span>@lang('list.Больше новостей')</span>
+							<a href=''>@lang('list.Все последние новости')</a>
 						</div>
 					</div>
 					<div class="r2">
 					<div id="adfox_163583996710997574"></div>
-<script>
-    window.yaContextCb.push(()=>{
-        Ya.adfoxCode.createScroll({
-            ownerId: 392397,
-            containerId: 'adfox_163583996710997574',
-            params: {
-                pp: 'btuw',
-                ps: 'fftk',
-                p2: 'hkav'
-            }
-        })
-    })
-</script>
+					<script>
+						window.yaContextCb.push(()=>{
+							Ya.adfoxCode.createScroll({
+								ownerId: 392397,
+								containerId: 'adfox_163583996710997574',
+								params: {
+									pp: 'btuw',
+									ps: 'fftk',
+									p2: 'hkav'
+								}
+							})
+						})
+					</script>
 					</div>
 				</div><!--Лента новостей-->
+				@if($locale==='ru')
 				<div class=cont3>
 					<div class=dkpaper>
 						<img class='dklogo lazy' data-src="{{asset('newSite/images/dk_gazeta_logo.svg')}}" alt='Деловой Казахстан'/>
-						<p>Республиканская экономическая газета</p>
+						<p>@lang('list.Республиканская экономическая газета')</p>
 						<ul>
 							@foreach($readInTheIssueCategory->news as $news)
 							<li>
@@ -119,14 +120,14 @@
 							@endforeach						
 						</ul>
 						<div class=btns>
-							<a class="icon-file" href='/{{$locale}}/{{$lastNewspaperLink}}'>Свежий выпуск</a>
-							<a class="icon-archive" href='/{{$locale}}/newspapers-archive'>Архив газеты</a>
+							<a class="icon-file" href='/{{$locale}}/{{$lastNewspaperLink}}'>@lang('list.Свежий выпуск')</a>
+							<a class="icon-archive" href='/{{$locale}}/newspapers-archive'>@lang('list.Архив газеты')</a>
 						</div>
 					</div>
 				</div><!--Деловой Казахстан-->
 				<div class=cont4>
 					<div class=silkway>
-						<h2>Шёлковый путь</h2>
+						<h2>@lang('list.Шёлковый путь')</h2>
 						<ul>
 							@foreach($silkAndRoadNews->news as $news)
 							<li>
@@ -140,33 +141,33 @@
 						</ul>
 					</div>
 						<div class=jblock>
-							<h3>Ежемесячные журналы</h3>
+							<h3>@lang('list.Ежемесячные журналы')</h3>
 							<div class=journals>
 								<div class=sr_journals>
 									<a class=poster href='/{{$locale}}/journals/silk-and-road/{{$silkAndRoadJournal->for_all_time_serial_number}}/{{$silkAndRoadJournal->for_year_serial_number}}'>
-										<img class='lazy' data-src='{{showCover($silkAndRoadJournal->cover)}}' alt='Обложка журнала'/>
+										<img class='lazy' data-src='{{showCover($silkAndRoadJournal->cover)}}' alt='@lang("list.Обложка журнала")'/>
 									</a>
 									<div class=info>
-										<img class='jlogo lazy' data-src="{{asset('newSite/images/silk-and-road_logo.svg')}}" alt='Шелковый путь: здоровье'/>
+										<img class='jlogo lazy' data-src="{{asset('newSite/images/silk-and-road_logo.svg')}}" alt='@lang("list.Шелковый путь: здоровье")'/>
 										<div class=btns>
 											<a class="icon-file" href='/{{$locale}}/journals/silk-and-road/{{$silkAndRoadJournal->for_all_time_serial_number}}/{{$silkAndRoadJournal->for_year_serial_number}}'>
-												Свежий выпуск
+												@lang('list.Свежий выпуск')
 											</a>
-											<a class="icon-archive" href='{{"/$locale/journals/silk-and-road"}}'>Архив газеты</a>
+											<a class="icon-archive" href='{{"/$locale/journals/silk-and-road"}}'>@lang('list.Архив газеты')</a>
 										</div>
 									</div>
 								</div>
 								<div class=sr_journals>
 									<a class=poster href='/{{$locale}}/journals/belt-and-road/{{$beltAndRoadJournal->for_all_time_serial_number}}/{{$beltAndRoadJournal->for_year_serial_number}}'>
-										<img class='lazy' data-src='{{showCover($beltAndRoadJournal->cover)}}' alt='Обложка журнала'/>
+										<img class='lazy' data-src='{{showCover($beltAndRoadJournal->cover)}}' alt='@lang("list.Обложка журнала")'/>
 									</a>
 									<div class=info>
-										<img class='jlogo lazy' data-src="{{asset('newSite/images/belt-and-road_logo.svg')}}" alt='Belt & Road: на шелковом пути'/>
+										<img class='jlogo lazy' data-src="{{asset('newSite/images/belt-and-road_logo.svg')}}" alt='@lang("list.Belt & Road: на шелковом пути")'/>
 										<div class=btns>
 											<a class=icon-file href='/{{$locale}}/journals/belt-and-road/{{$beltAndRoadJournal->for_all_time_serial_number}}/{{$beltAndRoadJournal->for_year_serial_number}}'>
-												Свежий выпуск
+												@lang('list.Свежий выпуск')
 											</a>
-											<a class=icon-archive href='{{"/$locale/journals/belt-and-road"}}'>Архив газеты</a>
+											<a class=icon-archive href='{{"/$locale/journals/belt-and-road"}}'>@lang('list.Архив газеты')</a>
 										</div>
 									</div>
 								</div>
@@ -175,7 +176,7 @@
 				</div><!--Шелковый путь-->
 				<div class=cont5>
 					<div class=hline>
-						<h2>Окно в Китай</h2>
+						<h2>@lang('list.Окно в Китай')</h2>
 						<ul>
 							@foreach($windowToChinaCategory->news as $news)
 							<li>
@@ -190,49 +191,49 @@
 					</div>
 				</div><!--Окно в Китай-->
 				<div class=r3>
-				<div id="adfox_163584003853345921"></div>
-<script>
-  window.yaContextCb.push(()=>{
-    Ya.adfoxCode.createScroll({
-      ownerId: 392397,
-      containerId: 'adfox_163584003853345921',
-      params: {
-        pp: 'btux',
-        ps: 'fftk',
-        p2: 'hkax'
-      }
-    },
-    ['desktop'], // states
-    {
-      tabletWidth: 1024,
-      phoneWidth: 650,
-      isAutoReloads: false
-    })
-  })
-</script>
+					<div id="adfox_163584003853345921"></div>
+					<script>
+					window.yaContextCb.push(()=>{
+						Ya.adfoxCode.createScroll({
+						ownerId: 392397,
+						containerId: 'adfox_163584003853345921',
+						params: {
+							pp: 'btux',
+							ps: 'fftk',
+							p2: 'hkax'
+						}
+						},
+						['desktop'], // states
+						{
+						tabletWidth: 1024,
+						phoneWidth: 650,
+						isAutoReloads: false
+						})
+					})
+					</script>
 				</div>
 				<div class=rm3>
   					<!--DK RM3 300x250-->
-<div id="adfox_163584015916899117"></div>
-<script>
-  window.yaContextCb.push(()=>{
-    Ya.adfoxCode.createScroll({
-      ownerId: 392397,
-      containerId: 'adfox_163584015916899117',
-      params: {
-        pp: 'btuy',
-        ps: 'fftk',
-        p2: 'hkay'
-      }
-    },
-    ['tablet','phone'], // states
-    {
-      tabletWidth: 1024,
-      phoneWidth: 650,
-      isAutoReloads: false
-    })
-  })
-</script>
+					<div id="adfox_163584015916899117"></div>
+					<script>
+					window.yaContextCb.push(()=>{
+						Ya.adfoxCode.createScroll({
+						ownerId: 392397,
+						containerId: 'adfox_163584015916899117',
+						params: {
+							pp: 'btuy',
+							ps: 'fftk',
+							p2: 'hkay'
+						}
+						},
+						['tablet','phone'], // states
+						{
+						tabletWidth: 1024,
+						phoneWidth: 650,
+						isAutoReloads: false
+						})
+					})
+					</script>
 				</div>
 				<div class=cont6>
 					<div class=hline>
@@ -262,6 +263,7 @@
 				<div class=cont8></div><!--Фото-->
 				<div class=cont9></div><!--Видео-->
 				<div class=cont10></div><!--Фондовый рынок-->
+				@endif
 			</div>
 		</div>	
 		@endsection	

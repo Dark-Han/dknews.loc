@@ -31,17 +31,17 @@
 										<span itemprop="itemListElement" itemscope itemtype="https://schema.org/ListItem">
 											<meta itemprop="position" content="1">
 											<a href="https://dknews.kz/ru" itemprop="item">
-												<span itemprop="name">Новости</span>
+												<span itemprop="name">@lang('list.Новости')</span>
 											</a>
 										</span> » 
 										<span itemprop="itemListElement" itemscope itemtype="https://schema.org/ListItem">
 											<meta itemprop="position" content="2">
-												<span itemprop="name">Поиск</span>
+												<span itemprop="name">@lang('list.Поиск')</span>
 										</span>
 									</span>
 								</div>	
 							</div>
-							<h1>Результаты поиска: {{$searched}}</h1>
+							<h1>@lang('list.Результаты поиска:') {{$searched}}</h1>
 							<div class="items">
 								@foreach($findedNews as $news)
 								<a href='{{"/$locale/".$news->categorySlug."/".$news->slug}}' class=item>
@@ -51,7 +51,7 @@
 								</a>
 								@endforeach
 							</div>
-							<div class=more><span>Показать еще</span></div>
+							<div class=more><span>@lang('list.Показать ещё')</span></div>
 						</div>
 						<div class="aside">
 							<div class='sticky'>
@@ -72,7 +72,7 @@
 									</script>
 								</div>
 								<div class="rnews">
-									<span class=bname>Сейчас читают</span>
+									<span class=bname>@lang('list.Сейчас читают')</span>
 									<ul>
 										@foreach($topNews as $news)
 										<li>

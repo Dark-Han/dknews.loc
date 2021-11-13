@@ -64,7 +64,7 @@
 										</script>
 									</div>
 								<div class="rnews">
-									<span class=bname>Сейчас читают</span>
+									<span class=bname>@lang('list.Сейчас читают')</span>
 									<ul>
 											@foreach($mostPopularNews->take(5) as $news)
 											<li>

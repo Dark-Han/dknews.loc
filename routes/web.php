@@ -12,6 +12,9 @@ Route::middleware([Localization::class])->group(function () {
     Route::get('/new/search/getNewsByPage','NewSite\SearchController@getNewsByPage');
     Route::get('/new/search/{searched?}','NewSite\SearchController@index')->name('searchPage');
 
+    Route::get('/new/{localization}/newspapers-archive', 'NewSite\NewspapersController@index')->name('newspapersPage');
+    Route::get('/new/{localization}/newspapers-archive/{forAllTimeSerialNumber}/{forYearSerialNumber}', 'NewSite\NewspapersController@showSelectedNewspaper');
+
     Route::get('/new/{localization}/journals/{type}','NewSite\JournalsController@index')->name('journalsPage');
     Route::get('/new/{localization}/journals/{type}/{forAllTimeSerialNumber}/{forYearSerialNumber}','NewSite\JournalsController@showSelectedJournal');
     //получение новостей по странично

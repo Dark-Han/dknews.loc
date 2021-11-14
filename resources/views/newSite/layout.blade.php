@@ -326,7 +326,7 @@
 
 	<script>
 		function changeLngTo(lng){
-			document.cookie="localization="+lng+"; max-age=60*60*24*100";
+			document.cookie="localization="+lng+"; path=/; max-age=60*60*24*100";
 			window.location.href = '/new/index/'+lng;
 		}
 	</script>

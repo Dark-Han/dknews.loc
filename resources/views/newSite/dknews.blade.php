@@ -144,30 +144,30 @@
 							<h3>@lang('list.Ежемесячные журналы')</h3>
 							<div class=journals>
 								<div class=sr_journals>
-									<a class=poster href='/{{$locale}}/journals/silk-and-road/{{$silkAndRoadJournal->for_all_time_serial_number}}/{{$silkAndRoadJournal->for_year_serial_number}}'>
+									<a class=poster href='/new/{{$locale}}/journals/silk-and-road/{{$silkAndRoadJournal->for_all_time_serial_number}}/{{$silkAndRoadJournal->for_year_serial_number}}'>
 										<img class='lazy' data-src='{{showCover($silkAndRoadJournal->cover)}}' alt='@lang("list.Обложка журнала")'/>
 									</a>
 									<div class=info>
 										<img class='jlogo lazy' data-src="{{asset('newSite/images/silk-and-road_logo.svg')}}" alt='@lang("list.Шелковый путь: здоровье")'/>
 										<div class=btns>
-											<a class="icon-file" href='/{{$locale}}/journals/silk-and-road/{{$silkAndRoadJournal->for_all_time_serial_number}}/{{$silkAndRoadJournal->for_year_serial_number}}'>
+											<a class="icon-file" href='/new/{{$locale}}/journals/silk-and-road/{{$silkAndRoadJournal->for_all_time_serial_number}}/{{$silkAndRoadJournal->for_year_serial_number}}'>
 												@lang('list.Свежий выпуск')
 											</a>
-											<a class="icon-archive" href='{{"/$locale/journals/silk-and-road"}}'>@lang('list.Архив газеты')</a>
+											<a class="icon-archive" href='{{"/new/$locale/journals/silk-and-road"}}'>@lang('list.Архив газеты')</a>
 										</div>
 									</div>
 								</div>
 								<div class=sr_journals>
-									<a class=poster href='/{{$locale}}/journals/belt-and-road/{{$beltAndRoadJournal->for_all_time_serial_number}}/{{$beltAndRoadJournal->for_year_serial_number}}'>
+									<a class=poster href='/new/{{$locale}}/journals/belt-and-road/{{$beltAndRoadJournal->for_all_time_serial_number}}/{{$beltAndRoadJournal->for_year_serial_number}}'>
 										<img class='lazy' data-src='{{showCover($beltAndRoadJournal->cover)}}' alt='@lang("list.Обложка журнала")'/>
 									</a>
 									<div class=info>
 										<img class='jlogo lazy' data-src="{{asset('newSite/images/belt-and-road_logo.svg')}}" alt='@lang("list.Belt & Road: на шелковом пути")'/>
 										<div class=btns>
-											<a class=icon-file href='/{{$locale}}/journals/belt-and-road/{{$beltAndRoadJournal->for_all_time_serial_number}}/{{$beltAndRoadJournal->for_year_serial_number}}'>
+											<a class=icon-file href='/new/{{$locale}}/journals/belt-and-road/{{$beltAndRoadJournal->for_all_time_serial_number}}/{{$beltAndRoadJournal->for_year_serial_number}}'>
 												@lang('list.Свежий выпуск')
 											</a>
-											<a class=icon-archive href='{{"/$locale/journals/belt-and-road"}}'>@lang('list.Архив газеты')</a>
+											<a class=icon-archive href='{{"/new/$locale/journals/belt-and-road"}}'>@lang('list.Архив газеты')</a>
 										</div>
 									</div>
 								</div>

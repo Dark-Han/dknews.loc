@@ -31,7 +31,7 @@
         <meta property="og:image:height" content="720">
         <link rel="stylesheet" href="{{asset('newSite/css/notmain.min.css')}}">
 
-	@elseif(isSearchPage() || isSiteInfoPage())
+	@elseif(isSearchPage() || isSiteInfoPage() || isJournalsPage())
 		<link rel="stylesheet" href="{{asset('newSite/css/notmain.min.css')}}">
 		
     @elseif(isNewsPage())

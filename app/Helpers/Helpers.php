@@ -118,6 +118,10 @@ function isSearchPage(){
     return Route::currentRouteName()==='searchPage';
 }
 
+function isJournalsPage(){
+    return Route::currentRouteName()==='journalsPage';
+}
+
 function isSiteInfoPage(){
     $siteInfoPages=['aboutAsPage','contactsPage','advertisingPage'];
     return in_array(Route::currentRouteName(),$siteInfoPages);

@@ -36,12 +36,12 @@
 										</span> » 
 										<span itemprop="itemListElement" itemscope itemtype="https://schema.org/ListItem">
 											<meta itemprop="position" content="2">
-												<span itemprop="name">{{$title}}</span>
+												<span itemprop="name">@lang("list.$title")</span>
 										</span>
 									</span>
 								</div>	
 							</div>
-							<h1>{{$title}}</h1>
+							<h1>@lang("list.$title")</h1>
 							<div class="items">
 								@foreach($journals as $journal)
 								<a href='{{"/new/$locale/journals/$type/".$journal->for_all_time_serial_number."/".$journal->for_year_serial_number}}' 
@@ -49,10 +49,11 @@
                                         >
 									<div><img class="" data-src="{{showCover($journal->cover)}}" src="{{showCover($journal->cover)}}"></div>
 									<span>{{$journal->name}}</span>
-									<time>{{formatDate($journal->release_date)}}</time>
+									<time>{{substr(formatDate($journal->release_date),0,-7)}}</time>
 								</a>
 								@endforeach
 							</div>
+							{{ $journals->links('newSite.pagination') }}
 						</div>
 						<div class="aside">
 							<div class='sticky'>

@@ -44,3 +44,49 @@
         </ul>
     </nav>
 @endif
+
+<style>
+.pagination {
+    margin: 50px 0 30px;
+    list-style-type: none;
+    padding-left: 0;
+    display: flex;
+    flex-wrap: wrap;
+}
+
+.pagination {
+    display: -ms-flexbox;
+    display: flex;
+    padding-left: 0;
+    list-style: none;
+    border-radius: 0.25rem;
+}
+
+.pagination li {
+    padding: 0 5px;
+    font: 16px "RCR", sans-serif;
+    color: #172f47;
+}
+
+.pagination li.active span {
+    z-index: 1;
+    color: #fff;
+    background-color: #007bff;
+    border-color: #007bff;
+}
+
+.pagination li:not(:disabled):not(.disabled) {
+    cursor: pointer;
+}
+
+.pagination li a,.pagination li span {
+    position: relative;
+    display: block;
+    padding: 0.5rem 0.75rem;
+    margin-left: -1px;
+    line-height: 1.25;
+    color: #007bff;
+    background-color: #fff;
+    border: 1px solid #dee2e6;
+}
+</style>

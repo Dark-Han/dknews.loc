@@ -37,7 +37,12 @@ class IndexPageRepository
     public function getTopNews()
     {
         $topNews = cache()->remember("topNews-" . App::getLocale(), now()->addMinutes(1), function () {
-            $topNewsCountMustBe = 6;
+            if(App::getLocale()==='en' OR App::getLocale()==='cn'){
+                $topNewsCountMustBe = 13;
+            }else{
+                $topNewsCountMustBe = 6;
+            }
+            
             $topNews = $this->getGeneratedQueryFromDispositionIdArr([2])
                 ->limit($topNewsCountMustBe)
                 ->get();
@@ -183,6 +188,16 @@ class IndexPageRepository
             ->where('id', 20)->first();
     }
 
+    
+    public function getXinhuaInKazakh(){
+        return $this->categoriesWithNews
+            ->where('id', 72)->first();
+    }
+
+    public function worldsNews(){
+        return $this->categoriesWithNews
+            ->where('id', 81)->first();
+    }
     /**
      * @return mixed
      * @throws \Exception
@@ -237,6 +252,7 @@ class IndexPageRepository
             select("id", "$categoryName as name", "$categorySlug as slug")
                 ->orderBy('serial_number_web', 'ASC')
                 ->get();
+                // dd($categories->toArray());
             foreach ($categories as $i=>$category) {
                 $category->load([
                     'news' => function ($query) {
@@ -257,7 +273,8 @@ class IndexPageRepository
                             ->limit(5);
                     }
                 ]);
-                if($category->news->isEmpty()){
+                
+                if($category->news->isEmpty() AND $category->id!=81){
                     $categories->forget($i);
                 }
             }

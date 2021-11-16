@@ -42,7 +42,15 @@ class IndexController extends Controller
             return redirect($route,301);
         }
 
-        $viewData=$indexPageService->getAllViewData();
+        //вынести в сервисный слой
+        if(App::getLocale()==='ru'){
+            $viewData=$indexPageService->getAllViewData();
+        }else if(App::getLocale()==='kz'){
+            $viewData=$indexPageService->getAllViewDataInKazakhLanguage();
+        }else{
+            $viewData=$indexPageService->getAllViewData();
+        }
+        
         return view('newSite.dknews',$viewData);
     }
 }

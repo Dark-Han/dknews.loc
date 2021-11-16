@@ -190,6 +190,43 @@
 						</ul>
 					</div>
 				</div><!--Окно в Китай-->
+				@endif
+				
+				@if($locale==='kz')
+				<div class=cont3>
+					<div class=dkpaper>
+						<h2 style="text-align: center;">{{$xinhuaInKazakh->name}}</h2>
+						<ul>
+							@foreach($xinhuaInKazakh->news as $news)
+							<li>
+								<a href='/{{$locale}}/{{$xinhuaInKazakh->slug}}/{{$news->slug}}'>
+									<div><img class='lazy' data-src='{{showCover($news->cover1)}}'/></div>
+									<span>{{$news->title}}</span>
+									<time>{{formatDate($news->date_st)}}</time><i class="icon-eye">{{$news->seen}}</i>
+								</a>
+							</li>
+							@endforeach						
+						</ul>
+					</div>
+				</div><!--Деловой Казахстан-->
+				<div class=cont5>
+					<div class=hline>
+						<h2>{{$worldsNews->name}}</h2>
+						<ul>
+							@foreach($worldsNews->news as $news)
+							<li>
+								<a href=''>
+									<div><img class='lazy' data-src='{{showCover($news->cover1)}}'/></div>
+									<span>{{$news->title}}</span>
+									<time>{{formatDate($news->date_st)}}</time><i class="icon-eye">{{$news->seen}}</i>
+								</a>
+							</li>
+							@endforeach
+						</ul>
+					</div>
+				</div>
+				@endif
+				
 				<div class=r3>
 					<div id="adfox_163584003853345921"></div>
 					<script>
@@ -235,6 +272,7 @@
 					})
 					</script>
 				</div>
+
 				<div class=cont6>
 					<div class=hline>
 						<a class=hlogo href='https://www.chinadaily.com.cn/'><img class='lazy' data-src='{{asset("newSite/images/china_daily_logo.svg")}}' alt='China Daily'/></a>
@@ -263,7 +301,6 @@
 				<div class=cont8></div><!--Фото-->
 				<div class=cont9></div><!--Видео-->
 				<div class=cont10></div><!--Фондовый рынок-->
-				@endif
 			</div>
 		</div>	
 		@endsection	

@@ -153,7 +153,7 @@
 												categorySlug: categorySlug
 												})
 				
-				let response = await fetch('/new/category/getNewsByPage?'+params)
+				let response = await fetch('/category/getNewsByPage?'+params)
 												
 				if (response.ok) { 
 					let json = await response.json()

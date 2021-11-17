@@ -3,26 +3,28 @@
 use App\Http\Middleware\Localization;
 use Illuminate\Support\Facades\Route;
 
+Route::get('/search/getNewsByPage','NewSite\SearchController@getNewsByPage');
+Route::get('/search/{searched?}','NewSite\SearchController@index')->name('searchPage');
+
 Route::middleware([Localization::class])->group(function () {
-    Route::get('/new/index/{localization?}','NewSite\IndexController@index')->name('indexPage');
-    Route::get('/new/about-us','NewSite\SiteInfoController@aboutAs')->name('aboutAsPage');
-    Route::get('/new/contacts','NewSite\SiteInfoController@contacts')->name('contactsPage');
-    Route::get('/new/advertising','NewSite\SiteInfoController@advertising')->name('advertisingPage');
+    Route::get('/{localization?}','NewSite\IndexController@index')->name('indexPage');
+    Route::get('/about-us','NewSite\SiteInfoController@aboutAs')->name('aboutAsPage');
+    Route::get('/contacts','NewSite\SiteInfoController@contacts')->name('contactsPage');
+    Route::get('/advertising','NewSite\SiteInfoController@advertising')->name('advertisingPage');
 
-    Route::get('/new/search/getNewsByPage','NewSite\SearchController@getNewsByPage');
-    Route::get('/new/search/{searched?}','NewSite\SearchController@index')->name('searchPage');
 
-    Route::get('/new/{localization}/newspapers-archive', 'NewSite\NewspapersController@index')->name('newspapersPage');
-    Route::get('/new/{localization}/newspapers-archive/{forAllTimeSerialNumber}/{forYearSerialNumber}', 'NewSite\NewspapersController@showSelectedNewspaper');
 
-    Route::get('/new/{localization}/journals/{type}','NewSite\JournalsController@index')->name('journalsPage');
-    Route::get('/new/{localization}/journals/{type}/{forAllTimeSerialNumber}/{forYearSerialNumber}','NewSite\JournalsController@showSelectedJournal');
+    Route::get('/{localization}/newspapers-archive', 'NewSite\NewspapersController@index')->name('newspapersPage');
+    Route::get('/{localization}/newspapers-archive/{forAllTimeSerialNumber}/{forYearSerialNumber}', 'NewSite\NewspapersController@showSelectedNewspaper');
+
+    Route::get('/{localization}/journals/{type}','NewSite\JournalsController@index')->name('journalsPage');
+    Route::get('/{localization}/journals/{type}/{forAllTimeSerialNumber}/{forYearSerialNumber}','NewSite\JournalsController@showSelectedJournal');
     //получение новостей по странично
-    Route::get('/new/category/getNewsByPage','NewSite\CategoryController@getNewsByPage');
-    Route::get('/new/{localization}/{categorySlug}','NewSite\CategoryController@index')->name('categoryPage');
+    Route::get('/category/getNewsByPage','NewSite\CategoryController@getNewsByPage');
+    Route::get('/{localization}/{categorySlug}','NewSite\CategoryController@index')->name('categoryPage');
 
 
-    Route::get('/new/{localization}/{categorySlug}/{newsSlug}','NewSite\NewsController@index')->name('newsPage');
+    Route::get('/{localization}/{categorySlug}/{newsSlug}','NewSite\NewsController@index')->name('newsPage');
 });
 
 
@@ -35,8 +37,8 @@ Route::get('/register','AuthController@register');
 Route::get('/admin', 'Admin\MainController@index')->middleware('auth:api');
 Route::get('/admin/{any}', 'Admin\MainController@index')->where('any', '.*')->middleware('auth:api');
 
-Route::get('/search/getNewsByPage','SearchController@getNewsByPage');
-Route::get('/search/{searched?}','SearchController@index');
+// Route::get('/search/getNewsByPage','SearchController@getNewsByPage');
+// Route::get('/search/{searched?}','SearchController@index');
 
 Route::get('/banner/click', 'BannerController@click');
 
@@ -80,15 +82,15 @@ Route::get('/preview/{id}','PreviewController@index');
 Route::get('/amplifer','AmpliferController@index');
 
 //Фронт
-Route::middleware([Localization::class])->group(function () {
-    Route::get('/last-newspaper/{id}','NewspapersController@showLastNewspaper');
+// Route::middleware([Localization::class])->group(function () {
+//     Route::get('/last-newspaper/{id}','NewspapersController@showLastNewspaper');
 
-    Route::get('/{localization?}', 'IndexController@index');
-    Route::get('/{localization}/newspapers-archive', 'NewspapersController@index');
-    Route::get('/{localization}/newspapers-archive/{forAllTimeSerialNumber}/{forYearSerialNumber}', 'NewspapersController@showSelectedNewspaper');
-    Route::get('/{localization}/journals/{type}','JournalsController@index');
-    Route::get('/{localization}/journals/{type}/{forAllTimeSerialNumber}/{forYearSerialNumber}','JournalsController@showSelectedJournal');
-    Route::get('/{localization}/{categorySlug}','CategoryController@index');
-    Route::get('/{localization}/{categorySlug}/{newsSlug}', 'NewsController@index');
-});
+//     Route::get('/{localization?}', 'IndexController@index');
+//     Route::get('/{localization}/newspapers-archive', 'NewspapersController@index');
+//     Route::get('/{localization}/newspapers-archive/{forAllTimeSerialNumber}/{forYearSerialNumber}', 'NewspapersController@showSelectedNewspaper');
+//     Route::get('/{localization}/journals/{type}','JournalsController@index');
+//     Route::get('/{localization}/journals/{type}/{forAllTimeSerialNumber}/{forYearSerialNumber}','JournalsController@showSelectedJournal');
+//     Route::get('/{localization}/{categorySlug}','CategoryController@index');
+//     Route::get('/{localization}/{categorySlug}/{newsSlug}', 'NewsController@index');
+// });
 

@@ -133,7 +133,9 @@ function isSiteInfoPage(){
 
 function getTruncatedTextForMetaTags($text){
     if(strlen($text)>200){
-        $text=preg_replace('/\s+?(\S+)?$/', '', substr(strip_tags($text),0,200));
+        $text=preg_replace('/<em\b[^>]*>(.*?)<\/em>/i', '', $text);
+        $text=preg_replace('/\s+?(\S+)?$/', '', mb_substr(strip_tags($text),0,200));
+        $text=str_replace("\n",'',$text);
         return $text;
     }
     return $text;
@@ -150,4 +152,21 @@ function getOgLocaleForMetaTagsFor($locale){
     return $ogLocales[$locale];
 }
 
+function getAdditionalClassForWrapClassDependingOnLocalization(){
+    if(App::getLocale()==='ru'){
+        return "rusite";
+    }
+
+    if(App::getLocale()==='kz'){
+        return "kzsite";
+    }
+
+    if(App::getLocale()==='en'){
+        return "ensite";
+    }
+
+    if(App::getLocale()==='cn'){
+        return "cnsite";
+    }
+}
 ?>

@@ -24,7 +24,13 @@
 				</div>
 				<div class=cont1>
 					<div class=mainnews>
-						@foreach($topNews->take(5) as $news)
+						@php
+						if($locale==='ru' OR $locale==='kz'){
+							$topNews=$topNews->take(5);
+						}
+						@endphp
+
+						@foreach($topNews as $news)
 						<a href='/{{$locale}}/{{$news->categorySlug}}/{{$news->slug}}'>
 							<div><img class='lazy' data-src='{{showCover($news->cover1)}}' src='data:image/gif;base64,R0lGODlhEAAJAIAAAP///wAAACH5BAEAAAEALAAAAAAQAAkAAAIKjI+py+0Po5yUFQA7' alt='Картинка'/></div>
 							<span>{{$news->title}}</span>
@@ -120,8 +126,8 @@
 							@endforeach						
 						</ul>
 						<div class=btns>
-							<a class="icon-file" href='/new/{{$locale}}/{{$lastNewspaperLink}}'>@lang('list.Свежий выпуск')</a>
-							<a class="icon-archive" href='/new/{{$locale}}/newspapers-archive'>@lang('list.Архив газеты')</a>
+							<a class="icon-file" href='/{{$locale}}/{{$lastNewspaperLink}}'>@lang('list.Свежий выпуск')</a>
+							<a class="icon-archive" href='/{{$locale}}/newspapers-archive'>@lang('list.Архив газеты')</a>
 						</div>
 					</div>
 				</div><!--Деловой Казахстан-->
@@ -144,30 +150,30 @@
 							<h3>@lang('list.Ежемесячные журналы')</h3>
 							<div class=journals>
 								<div class=sr_journals>
-									<a class=poster href='/new/{{$locale}}/journals/silk-and-road/{{$silkAndRoadJournal->for_all_time_serial_number}}/{{$silkAndRoadJournal->for_year_serial_number}}'>
+									<a class=poster href='/{{$locale}}/journals/silk-and-road/{{$silkAndRoadJournal->for_all_time_serial_number}}/{{$silkAndRoadJournal->for_year_serial_number}}'>
 										<img class='lazy' data-src='{{showCover($silkAndRoadJournal->cover)}}' alt='@lang("list.Обложка журнала")'/>
 									</a>
 									<div class=info>
 										<img class='jlogo lazy' data-src="{{asset('newSite/images/silk-and-road_logo.svg')}}" alt='@lang("list.Шелковый путь: здоровье")'/>
 										<div class=btns>
-											<a class="icon-file" href='/new/{{$locale}}/journals/silk-and-road/{{$silkAndRoadJournal->for_all_time_serial_number}}/{{$silkAndRoadJournal->for_year_serial_number}}'>
+											<a class="icon-file" href='/{{$locale}}/journals/silk-and-road/{{$silkAndRoadJournal->for_all_time_serial_number}}/{{$silkAndRoadJournal->for_year_serial_number}}'>
 												@lang('list.Свежий выпуск')
 											</a>
-											<a class="icon-archive" href='{{"/new/$locale/journals/silk-and-road"}}'>@lang('list.Архив газеты')</a>
+											<a class="icon-archive" href='{{"/$locale/journals/silk-and-road"}}'>@lang('list.Архив газеты')</a>
 										</div>
 									</div>
 								</div>
 								<div class=sr_journals>
-									<a class=poster href='/new/{{$locale}}/journals/belt-and-road/{{$beltAndRoadJournal->for_all_time_serial_number}}/{{$beltAndRoadJournal->for_year_serial_number}}'>
+									<a class=poster href='/{{$locale}}/journals/belt-and-road/{{$beltAndRoadJournal->for_all_time_serial_number}}/{{$beltAndRoadJournal->for_year_serial_number}}'>
 										<img class='lazy' data-src='{{showCover($beltAndRoadJournal->cover)}}' alt='@lang("list.Обложка журнала")'/>
 									</a>
 									<div class=info>
 										<img class='jlogo lazy' data-src="{{asset('newSite/images/belt-and-road_logo.svg')}}" alt='@lang("list.Belt & Road: на шелковом пути")'/>
 										<div class=btns>
-											<a class=icon-file href='/new/{{$locale}}/journals/belt-and-road/{{$beltAndRoadJournal->for_all_time_serial_number}}/{{$beltAndRoadJournal->for_year_serial_number}}'>
+											<a class=icon-file href='/{{$locale}}/journals/belt-and-road/{{$beltAndRoadJournal->for_all_time_serial_number}}/{{$beltAndRoadJournal->for_year_serial_number}}'>
 												@lang('list.Свежий выпуск')
 											</a>
-											<a class=icon-archive href='{{"/new/$locale/journals/belt-and-road"}}'>@lang('list.Архив газеты')</a>
+											<a class=icon-archive href='{{"/$locale/journals/belt-and-road"}}'>@lang('list.Архив газеты')</a>
 										</div>
 									</div>
 								</div>
@@ -290,7 +296,7 @@
 				</div><!--China Daily-->
 				<div class=cont7>
 					<div class=partners>
-						<span class=btitle><span>МЕДИА</span><i>ПАРТНЕРЫ</i></span>
+						<span class=btitle><span>@lang('list.МЕДИА')</span><i>@lang('list.ПАРТНЕРЫ')</i></span>
 						<div class=plinks>
 							@foreach($mediaPartnersForNewSite as $media)
 							<a href='{{$media->link1}}'><img class='lazy' data-src='{{showCover($media->cover)}}'/></a>

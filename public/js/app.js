@@ -110670,7 +110670,7 @@ function getFileSizeInKilobyte(file) {
 __webpack_require__.r(__webpack_exports__);
 /* harmony export (binding) */ __webpack_require__.d(__webpack_exports__, "getLngFromCategoryId", function() { return getLngFromCategoryId; });
 var categoryIdsWithLng = {
-  kz: [72, 23],
+  kz: [72, 23, 81],
   en: [22],
   cn: [24]
 };

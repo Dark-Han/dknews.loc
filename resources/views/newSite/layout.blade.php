@@ -83,10 +83,10 @@
 </head>
 <body>
 	<script>const prefersDarkScheme=window.matchMedia("(prefers-color-scheme: dark)"),currentTheme=localStorage.getItem("theme"),metaThemeColor=document.querySelector("meta[name=theme-color]");null===currentTheme?prefersDarkScheme.matches&&(document.body.classList.toggle("dark"),metaThemeColor.setAttribute("content","#202124")):"dark"==currentTheme?(document.body.classList.toggle("dark"),metaThemeColor.setAttribute("content","#202124")):(document.body.classList.toggle("light"),metaThemeColor.setAttribute("content","#243754"));</script>
-	<div class=wrap>
+	<div class="wrap {{getAdditionalClassForWrapClassDependingOnLocalization()}}">
 		<header>
 			<div class=hd>
-				<div class=wrapper>
+				<div class="wrapper">
 					<div class=ham>
 						<svg viewBox="0 0 24 24"><path fill="currentColor" d="M3 18h18v-2H3v2zm0-5h18v-2H3v2zm0-7v2h18V6H3z"></path></svg>
 					</div>
@@ -184,7 +184,7 @@
 						<span class='arrleft icon-angle-left'></span>
 						<div class=gl>
 							@foreach($headerCategories as $category)
-							<a class=icon-caret-right href="/new/{{"$locale/$category->slug"}}">{{$category->name}}</a>
+							<a class=icon-caret-right href="/{{"$locale/$category->slug"}}">{{$category->name}}</a>
 							@endforeach
 						</div>
 						<span class='arrright icon-angle-right'></span>
@@ -214,9 +214,9 @@
 					<a href='https://apps.apple.com/us/app/dknews-kz/id1501129337?l=ru&ls=1'><img class='lazy' data-src="{{asset('newSite/images/app_store.svg')}}" alt='Приложение DKNews для iPhone'/></a>
 				</div>
 				<div class='links'>
-					<a href='/new/about-us'>@lang('list.О проекте')</a>
-					<a href='/new/advertising'>@lang('list.Реклама')</a>
-					<a href='/new/contacts'>@lang('list.Контакты')</a>
+					<a href='/about-us'>@lang('list.О проекте')</a>
+					<a href='/advertising'>@lang('list.Реклама')</a>
+					<a href='/contacts'>@lang('list.Контакты')</a>
 				</div>
 			</div>
 			<div class=bline>
@@ -224,7 +224,7 @@
 					<div class=bbox>
 					<div class=info>
 						<div>
-							<span>МИА «DKNews»</span>
+							<span>@lang('list.МИА «DKNews»')</span>
 							<span>© 2006 - <b></b></span>
 						</div>
 					</div>
@@ -296,9 +296,9 @@
 			"@context": "http://schema.org",
 			"@type": "NewsArticle",
 			"headline": "{{$innerNews->title}}",
-			"url": "{{asset('/$locale/'.$innerNews->category->slug.'/'.$innerNews->slug)}}",
+			"url": "{{asset('/'.$locale.'/'.$innerNews->category->slug.'/'.$innerNews->slug)}}",
 			"image":[
-			  "https://dknews.kz/storage/news/2021-08/f0c559d08c11f0e564707ea1fd004a86-1280px.jpg"
+			  "{{$innerNews->cover2}}"
 			],
 			"datePublished": "{{date_format(date_create($innerNews->date_st),'c')}}",
 			@if(strtotime($innerNews->created_at)!==strtotime($innerNews->updated_at))
@@ -327,7 +327,7 @@
 	<script>
 		function changeLngTo(lng){
 			document.cookie="localization="+lng+"; path=/; max-age=60*60*24*100";
-			window.location.href = '/new/index/'+lng;
+			window.location.href = '/'+lng;
 		}
 	</script>
 

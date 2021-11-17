@@ -35,6 +35,7 @@ class CategoryService
         $slugColumn = CategoryColumnGenerater::getSlugColumn();
         $categories = Category::select("id", "$nameColumn as name", "$slugColumn as slug")
             ->orderBy('serial_number_web', 'ASC')
+            ->where('archive',0)
             ->get();
 
         foreach ($categories as $i => $category) {

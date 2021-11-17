@@ -1,6 +1,6 @@
 
 let categoryIdsWithLng={
-    kz:[72,23],
+    kz:[72,23,81],
     en:[22],
     cn:[24]
 };

@@ -44,7 +44,7 @@
 							<h1>@lang("list.Архив газеты")</h1>
 							<div class="items">
 								@foreach($newspapers as $newspaper)
-								<a href='{{"/new/$locale/newspapers-archive/".$newspaper->for_all_time_serial_number."/".$newspaper->for_year_serial_number}}' 
+								<a href='{{"/$locale/newspapers-archive/".$newspaper->for_all_time_serial_number."/".$newspaper->for_year_serial_number}}' 
                                         class=item
                                         >
 									<div><img class="" data-src="{{showCover($newspaper->cover)}}" src="{{showCover($newspaper->cover)}}"></div>

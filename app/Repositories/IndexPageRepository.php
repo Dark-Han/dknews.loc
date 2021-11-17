@@ -274,7 +274,7 @@ class IndexPageRepository
                     }
                 ]);
                 
-                if($category->news->isEmpty() AND $category->id!=81){
+                if($category->news->isEmpty()){
                     $categories->forget($i);
                 }
             }

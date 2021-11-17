@@ -3,6 +3,14 @@
 use App\Http\Middleware\Localization;
 use Illuminate\Support\Facades\Route;
 
+//Админка
+Route::get('/login','AuthController@login')->name('login');
+Route::get('/register','AuthController@register');
+
+Route::get('/admin', 'Admin\MainController@index')->middleware('auth:api');
+Route::get('/admin/{any}', 'Admin\MainController@index')->where('any', '.*')->middleware('auth:api');
+
+
 Route::get('/search/getNewsByPage','NewSite\SearchController@getNewsByPage');
 Route::get('/search/{searched?}','NewSite\SearchController@index')->name('searchPage');
 
@@ -10,8 +18,14 @@ Route::get('/about-us','NewSite\SiteInfoController@aboutAs')->name('aboutAsPage'
 Route::get('/contacts','NewSite\SiteInfoController@contacts')->name('contactsPage');
 Route::get('/advertising','NewSite\SiteInfoController@advertising')->name('advertisingPage');
 
+
 //получение новостей по странично
 Route::get('/category/getNewsByPage','NewSite\CategoryController@getNewsByPage');
+
+Route::get('/china_dayli/parse','ChinaDayliController@parse');
+Route::get('/china_dayli/get_parsed_news','ChinaDayliController@getParsedNews');
+Route::get('/china-daily/rss-news','ChinaDayliController@getRss');
+
 
 Route::middleware([Localization::class])->group(function () {
     Route::get('/{localization?}','NewSite\IndexController@index')->name('indexPage');
@@ -31,21 +45,14 @@ Route::middleware([Localization::class])->group(function () {
 
 
 
-//Админка
-Route::get('/login','AuthController@login')->name('login');
-Route::get('/register','AuthController@register');
 
-Route::get('/admin', 'Admin\MainController@index')->middleware('auth:api');
-Route::get('/admin/{any}', 'Admin\MainController@index')->where('any', '.*')->middleware('auth:api');
 
 // Route::get('/search/getNewsByPage','SearchController@getNewsByPage');
 // Route::get('/search/{searched?}','SearchController@index');
 
 Route::get('/banner/click', 'BannerController@click');
 
-Route::get('/china_dayli/parse','ChinaDayliController@parse');
-Route::get('/china_dayli/get_parsed_news','ChinaDayliController@getParsedNews');
-Route::get('/china-daily/rss-news','ChinaDayliController@getRss');
+
 
 //парсеры
 // Route::get('/parse','ParserController@parse');

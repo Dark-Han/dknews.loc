@@ -127,7 +127,7 @@
 						</ul>
 						<div class=btns>
 							<a class="icon-file" href='/{{$locale}}/{{$lastNewspaperLink}}'>@lang('list.Свежий выпуск')</a>
-							<a class="icon-archive" href='/{{$locale}}/newspapers-archive'>@lang('list.Архив газеты')</a>
+							<a class="icon-archive" href='/{{$locale}}/newspapers-archive'>@lang('list.Архив')</a>
 						</div>
 					</div>
 				</div><!--Деловой Казахстан-->

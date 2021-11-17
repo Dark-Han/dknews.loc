@@ -10,6 +10,9 @@ Route::get('/about-us','NewSite\SiteInfoController@aboutAs')->name('aboutAsPage'
 Route::get('/contacts','NewSite\SiteInfoController@contacts')->name('contactsPage');
 Route::get('/advertising','NewSite\SiteInfoController@advertising')->name('advertisingPage');
 
+//получение новостей по странично
+Route::get('/category/getNewsByPage','NewSite\CategoryController@getNewsByPage');
+
 Route::middleware([Localization::class])->group(function () {
     Route::get('/{localization?}','NewSite\IndexController@index')->name('indexPage');
 
@@ -18,8 +21,7 @@ Route::middleware([Localization::class])->group(function () {
 
     Route::get('/{localization}/journals/{type}','NewSite\JournalsController@index')->name('journalsPage');
     Route::get('/{localization}/journals/{type}/{forAllTimeSerialNumber}/{forYearSerialNumber}','NewSite\JournalsController@showSelectedJournal');
-    //получение новостей по странично
-    Route::get('/category/getNewsByPage','NewSite\CategoryController@getNewsByPage');
+    
     Route::get('/{localization}/{categorySlug}','NewSite\CategoryController@index')->name('categoryPage');
 
 
@@ -57,7 +59,7 @@ Route::get('/parse-gold','ParserController@parseGold');
 Route::get('/archive/{date}','ArchiveNewsController@index');
 
 //получение новостей по странично
-Route::get('/category/getNewsByPage','CategoryController@getNewsByPage');
+// Route::get('/category/getNewsByPage','CategoryController@getNewsByPage');
 
 //
 Route::get('/not-russian-news','NotRussianNewsController@index');

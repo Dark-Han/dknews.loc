@@ -15,7 +15,7 @@ export default {
             ],
             formats: {
                 // Changes the default format for h1 to have a class of heading
-                blockquote: { block: 'blockquote', classes: 'qoute' }
+                blockquote: { block: 'blockquote', classes: 'quote' }
             },
             toolbar:
                 `pastetext |

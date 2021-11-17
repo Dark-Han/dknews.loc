@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ru" prefix="og: http://ogp.me/ns# article: http://ogp.me/ns/article# profile: http://ogp.me/ns/profile# fb: http://ogp.me/ns/fb#">
+<html lang="{{$locale}}" prefix="og: http://ogp.me/ns# article: http://ogp.me/ns/article# profile: http://ogp.me/ns/profile# fb: http://ogp.me/ns/fb#">
 <head>
 	<meta charset="utf-8">
 	<style>
@@ -334,7 +334,11 @@
 
 	<script>
 		function changeLngTo(lng){
-			window.location.href = '/'+lng;
+			if(lng==='ru'){
+				window.location.href = '/';
+			}else{
+				window.location.href = '/'+lng;
+			}
 		}
 	</script>
 

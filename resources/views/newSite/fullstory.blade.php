@@ -30,7 +30,11 @@
 									<span itemscope="" itemtype="https://schema.org/BreadcrumbList">
 										<span itemprop="itemListElement" itemscope="" itemtype="https://schema.org/ListItem">
 											<meta itemprop="position" content="1">
+											@if($locale==='ru')
+											<a href="https://dknews.kz" itemprop="item">
+											@else
 											<a href="https://dknews.kz/{{$locale}}" itemprop="item">
+											@endif
 												<span itemprop="name">@lang('list.Новости')</span>
 											</a>
 										</span> » 

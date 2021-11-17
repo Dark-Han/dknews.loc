@@ -89,7 +89,7 @@
 						</ul>
 						<div class=more>
 							<span>@lang('list.Больше новостей')</span>
-							<a href=''>@lang('list.Все последние новости')</a>
+							<a href="/{{$locale}}/all">@lang('list.Все последние новости')</a>
 						</div>
 					</div>
 					<div class="r2">

@@ -6,13 +6,12 @@ use Illuminate\Support\Facades\Route;
 Route::get('/search/getNewsByPage','NewSite\SearchController@getNewsByPage');
 Route::get('/search/{searched?}','NewSite\SearchController@index')->name('searchPage');
 
+Route::get('/about-us','NewSite\SiteInfoController@aboutAs')->name('aboutAsPage');
+Route::get('/contacts','NewSite\SiteInfoController@contacts')->name('contactsPage');
+Route::get('/advertising','NewSite\SiteInfoController@advertising')->name('advertisingPage');
+
 Route::middleware([Localization::class])->group(function () {
     Route::get('/{localization?}','NewSite\IndexController@index')->name('indexPage');
-    Route::get('/about-us','NewSite\SiteInfoController@aboutAs')->name('aboutAsPage');
-    Route::get('/contacts','NewSite\SiteInfoController@contacts')->name('contactsPage');
-    Route::get('/advertising','NewSite\SiteInfoController@advertising')->name('advertisingPage');
-
-
 
     Route::get('/{localization}/newspapers-archive', 'NewSite\NewspapersController@index')->name('newspapersPage');
     Route::get('/{localization}/newspapers-archive/{forAllTimeSerialNumber}/{forYearSerialNumber}', 'NewSite\NewspapersController@showSelectedNewspaper');
@@ -70,10 +69,10 @@ Route::get('/transfer','RealDataTransferController@transfer');
 Route::get('/scrolledNextNews','NewsController@getScrolledNextNews');
 
 //
-Route::get('/about-us','SiteInfoController@aboutAs');
-Route::get('/contacts','SiteInfoController@contacts');
-Route::get('/legal-information','SiteInfoController@legalInformation');
-Route::get('/advertising','SiteInfoController@advertising');
+// Route::get('/about-us','SiteInfoController@aboutAs');
+// Route::get('/contacts','SiteInfoController@contacts');
+// Route::get('/legal-information','SiteInfoController@legalInformation');
+// Route::get('/advertising','SiteInfoController@advertising');
 
 //предпросмотр
 Route::post('/preview/store','PreviewController@store');

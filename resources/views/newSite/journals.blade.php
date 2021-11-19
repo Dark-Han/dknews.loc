@@ -42,7 +42,7 @@
 								</div>	
 							</div>
 							<h1>@lang("list.$title")</h1>
-							<div class="items">
+							<div class="items archive">
 								@foreach($journals as $journal)
 								<a href='{{"/$locale/journals/$type/".$journal->for_all_time_serial_number."/".$journal->for_year_serial_number}}' 
                                         class=item

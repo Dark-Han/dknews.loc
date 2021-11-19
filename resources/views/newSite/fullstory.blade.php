@@ -57,7 +57,11 @@
 									<div class='author icon-user'><a href=''>{{$innerNews->author->name}}</a></div>
 									@endif
 								</div>
+								@if($innerNews->category->id===69)
+								<div class="mainpic" style="display: none;">
+								@else
 								<div class="mainpic">
+								@endif
 									<picture>
 										<source srcset="{{$innerNews->cover2}}" media="(min-width: 651px)"></source>
 										<source srcset="{{$innerNews->cover1}}" media="(max-width: 650px)"></source>

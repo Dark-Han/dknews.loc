@@ -127,7 +127,7 @@
 						</ul>
 						<div class=btns>
 							<a class="icon-file" href='/{{$locale}}/{{$lastNewspaperLink}}'>@lang('list.Свежий выпуск')</a>
-							<a class="icon-archive" href='/{{$locale}}/newspapers-archive'>@lang('list.Архив')</a>
+							<a class="icon-archive" href='/{{$locale}}/newspapers-archive'>@lang('list.Архив газеты')</a>
 						</div>
 					</div>
 				</div><!--Деловой Казахстан-->
@@ -159,7 +159,7 @@
 											<a class="icon-file" href='/{{$locale}}/journals/silk-and-road/{{$silkAndRoadJournal->for_all_time_serial_number}}/{{$silkAndRoadJournal->for_year_serial_number}}'>
 												@lang('list.Свежий выпуск')
 											</a>
-											<a class="icon-archive" href='{{"/$locale/journals/silk-and-road"}}'>@lang('list.Архив газеты')</a>
+											<a class="icon-archive" href='{{"/$locale/journals/silk-and-road"}}'>@lang('list.Архив')</a>
 										</div>
 									</div>
 								</div>
@@ -173,7 +173,7 @@
 											<a class=icon-file href='/{{$locale}}/journals/belt-and-road/{{$beltAndRoadJournal->for_all_time_serial_number}}/{{$beltAndRoadJournal->for_year_serial_number}}'>
 												@lang('list.Свежий выпуск')
 											</a>
-											<a class=icon-archive href='{{"/$locale/journals/belt-and-road"}}'>@lang('list.Архив газеты')</a>
+											<a class=icon-archive href='{{"/$locale/journals/belt-and-road"}}'>@lang('list.Архив')</a>
 										</div>
 									</div>
 								</div>
@@ -186,7 +186,7 @@
 						<ul>
 							@foreach($windowToChinaCategory->news as $news)
 							<li>
-								<a href=''>
+								<a href='/{{$locale}}/{{$windowToChinaCategory->slug}}/{{$news->slug}}'>
 									<div><img class='lazy' data-src='{{showCover($news->cover1)}}'/></div>
 									<span>{{$news->title}}</span>
 									<time>{{formatDate($news->date_st)}}</time><i class="icon-eye">{{$news->seen}}</i>

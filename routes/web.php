@@ -26,6 +26,7 @@ Route::get('/china_dayli/parse','ChinaDayliController@parse');
 Route::get('/china_dayli/get_parsed_news','ChinaDayliController@getParsedNews');
 Route::get('/china-daily/rss-news','ChinaDayliController@getRss');
 
+Route::get('/amplifer','AmpliferController@index');
 
 Route::middleware([Localization::class])->group(function () {
     Route::get('/{localization?}','NewSite\IndexController@index')->name('indexPage');
@@ -87,7 +88,7 @@ Route::get('/scrolledNextNews','NewsController@getScrolledNextNews');
 Route::post('/preview/store','PreviewController@store');
 Route::get('/preview/{id}','PreviewController@index');
 
-Route::get('/amplifer','AmpliferController@index');
+
 
 //Фронт
 // Route::middleware([Localization::class])->group(function () {

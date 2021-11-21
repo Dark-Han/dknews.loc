@@ -17,7 +17,7 @@ class NewsController extends Controller
         if(Session::has('newsFromOldSiteLink')){
             $news = Session::get('newsFromOldSiteLink');
         }
-        
+
         if(Session::has('newsWithCurrentSlug')===false){
             $news = $newsService->getNewsBySlug($request->newsSlug);
             if ($news->category->slug !== $request->categorySlug OR $news->slug !== $request->newsSlug) {

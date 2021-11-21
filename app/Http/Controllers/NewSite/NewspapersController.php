@@ -12,8 +12,9 @@ class NewspapersController extends Controller
     public function index(CategoryRepository $categoryRepository)
     {
         $newspapers=Newspaper::orderBy('id','DESC')->paginate(18);
+        $title='Архив газеты';
         $topNews=$categoryRepository->getTopNewsBySlug('all');
-        return view('newSite.newspapers',compact('newspapers','topNews'));
+        return view('newSite.newspapers',compact('newspapers','topNews','title'));
     }
 
     public function showSelectedNewspaper(Request $request)

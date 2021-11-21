@@ -16,11 +16,14 @@ class SearchController extends Controller
         $topNews = $categoryService->getTopNewsBySlug('all');
         $categoriesWithMostPopularNews = collect($categoryService->getCategoriesWithMostPopularNews())->take(8);
         
+        $title=trans('list.Поиск');
+
         return view('newSite.search', compact(
             'categoriesWithMostPopularNews'
             , 'findedNews'
             , 'searched'
             , 'topNews'
+            , 'title'
         ));
     }
 

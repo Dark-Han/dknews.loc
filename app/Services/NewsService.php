@@ -44,6 +44,7 @@ class NewsService
         if(is_null($news->text_without_cover)){
             $text=$this->newsTextHandler->deleteCoverFromText($news->text);
             $text=$this->newsTextHandler->deleteEmptyHtmlTags($text);
+            $text=$this->newsTextHandler->addLazyLoadingTagForAllImages($text);
             $news->text_without_cover=$text;
             $news->save();
         }

@@ -13,7 +13,7 @@ class JournalsController extends Controller
     public function index(Request $request,CategoryRepository $categoryRepository){
         if($request->type=='silk-and-road')
         {
-            $title = 'Шёлковый путь';
+            $title = 'Архив журнала «Шёлковый путь. Здоровье»';
             $journals = Journal::where('journal_type_id', 2)
             ->orderBy('id', 'DESC')
             ->paginate(18);
@@ -21,7 +21,7 @@ class JournalsController extends Controller
         
         else if($request->type=='belt-and-road')
         {
-            $title = 'Пояс и путь';
+            $title = 'Архив журнала «Belt and Road На Шёлковом пути»';
             $journals = Journal::where('journal_type_id', 1)
             ->orderBy('id', 'DESC')
             ->paginate(18);

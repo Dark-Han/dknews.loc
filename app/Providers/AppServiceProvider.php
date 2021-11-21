@@ -32,6 +32,7 @@ class AppServiceProvider extends ServiceProvider
 
         Date::setlocale(config('app.locale'));
         View::composer('layout', LayoutComposer::class);
+        View::composer('errors.layout', LayoutComposer::class);
         View::composer('siteInfo', SiteInfoComposer::class);
         View::composer('*', function ($view) {
             $view->with('locale',App::getLocale());

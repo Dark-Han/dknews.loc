@@ -1,10 +1,33 @@
-@extends('layout')
+@extends('newSite.layout')
 
 @section('main')
 
-<div class='d-flex flex-column justify-content-center align-items-center' style='height:60vh'>
-    <img src="{{asset('images/500.jpg')}}" height="70%"/>
-    <a href='/{{$locale}}' class='btn btn-success'>@lang('list.На главную')</a>
+<div class='errorBlock'>
+    <img src="{{asset('images/500.png')}}"/>
+    <a href='/{{$locale}}'>@lang('list.На главную')</a>
 </div>
+
+<style>
+    .errorBlock{
+        height:60vh;
+        display:flex;
+        flex-direction:column;
+        align-items: center;
+        padding-top: 2%;
+    }
+
+    .errorBlock img{
+        width: 40%;
+    }
+
+    .errorBlock a{
+        border: 1px solid;
+        width: fit-content;
+        padding: 10px;
+        border-radius: 6px;
+        background-color: #243754;
+        color: white;
+    }
+</style>
 
 @endsection

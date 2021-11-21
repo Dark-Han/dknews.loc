@@ -8,17 +8,17 @@
     @if(isIndexPage())
         <title>@lang('list.Деловой Казахстан - новости РК и мира на сегодня')</title>
         <meta name="description" content="@lang('list.Последние новости, авторские статьи и аналитические материалы от международного информационного агентства DKnews.kz')">
-        <link href="https://dknews.kz/kz" rel="alternate" hreflang="kk">
-        <link href="https://dknews.kz/cn" rel="alternate" hreflang="zh-Hant">
-        <link href="https://dknews.kz/en" rel="alternate" hreflang="en">
-        <link href="https://dknews.kz" rel="alternate" hreflang="x-default">
+		<link rel="alternate" href="https://dknews.kz" hreflang="ru" />
+		<link rel="alternate" href="https://dknews.kz/en" hreflang="en" />
+		<link rel="alternate" href="https://dknews.kz/cn" hreflang="zh" />
+		<link rel="alternate" href="https://dknews.kz/kz" hreflang="kk" />
         <meta property="og:type" content="website">
         <meta property="og:title" content="@lang('list.Деловой Казахстан - новости РК и мира на сегодня')">
         <meta property="og:description" content="@lang('list.Последние новости, авторские статьи и аналитические материалы от международного информационного агентства DKnews.kz')">
         <meta property="og:image" content="{{asset('newSite/images/dknews_poster.jpg')}}">
         <meta property="og:image:width" content="1280">
         <meta property="og:image:height" content="720">
-        <link rel="stylesheet" href="{{asset('newSite/css/main.min.css')}}">
+        <link rel="stylesheet" href="{{asset('newSite/css/main.min.css?v=1')}}">
 
     @elseif(isCategoryPage())
         <title>{{$category->name}} - @lang('list.Деловой Казахстан')</title>
@@ -29,11 +29,10 @@
         <meta property="og:image" content="{{asset('newSite/images/dknews_poster.jpg')}}">
         <meta property="og:image:width" content="1280">
         <meta property="og:image:height" content="720">
-        <link rel="stylesheet" href="{{asset('newSite/css/notmain.min.css')}}">
 
 	@elseif(isSearchPage() || isSiteInfoPage() || isJournalsPage() || isNewspapersPage())
 		<title>{{$title}} - @lang('list.Деловой Казахстан')</title>
-		<link rel="stylesheet" href="{{asset('newSite/css/notmain.min.css')}}">
+
     @elseif(isNewsPage())
 		<title>{{$innerNews->title}}</title>
 		@php
@@ -66,7 +65,6 @@
 		<meta name="twitter:description" content="{{$truncatedText}}">
 		<meta name="robots" content="max-image-preview:large">
 		<meta property="yandex_recommendations_tag" content='{{$locale."_news"}}'/>
-		<link rel="stylesheet" href="{{asset('newSite/css/notmain.min.css')}}">
     @endif
 	<meta name="viewport" content="width=device-width, initial-scale=1.0">
 	<link rel="canonical" href="{{url()->current()}}">
@@ -76,7 +74,12 @@
 	<link rel="manifest" href="/manifest.json">
 	<link rel="preconnect dns-prefetch" href="https://s3.tradingview.com" />
 	<link rel="preconnect dns-prefetch" href="https://www.googletagmanager.com" />
-	<link rel="stylesheet" href="{{asset('newSite/css/style.min.css')}}">
+
+	<link rel="stylesheet" href="{{asset('newSite/css/style.min.css?v=1')}}">
+	
+	@if(!isIndexPage())
+	<link rel="stylesheet" href="{{asset('newSite/css/notmain.min.css?v=1')}}">
+	@endif
 
 	<script>window.yaContextCb = window.yaContextCb || []</script>
 	
@@ -257,10 +260,10 @@
 			</div>
 		</div>
 	</div>
-	<script defer src="{{asset('newSite/js/global.min.js')}}"></script>
+	<script defer src="{{asset('newSite/js/global.min.js?v=1')}}"></script>
 	<!-- <script defer src="{{asset('newSite/js/global.js')}}"></script> -->
     @if(isIndexPage())
-    <script defer src="{{asset('newSite/js/main.min.js')}}"></script>
+    <script defer src="{{asset('newSite/js/main.min.js?v=1')}}"></script>
 	<script type="application/ld+json">
 		{
 			 "@context":"http://schema.org",

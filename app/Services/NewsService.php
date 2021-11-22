@@ -25,12 +25,7 @@ class NewsService
 
     public function getAllViewDataBySlug(string $slug):array
     {
-        if (Session::has('newsWithCurrentSlug') AND Session::get('newsWithCurrentSlug') instanceof News) {
-            $data['innerNews'] = Session::get('newsWithCurrentSlug');
-        }else{
-            $data['innerNews'] = $this->getNewsBySlug($slug);
-        }
-
+        $data['innerNews'] = $this->getNewsBySlug($slug);
         $data['mostPopularNews'] = $this->newsPageRepository->getMostPopularNewsOfCategory($data['innerNews']->category->id);
         // $data['readNowNews']=$this->indexPageRepository->getTopNews();
 

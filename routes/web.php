@@ -28,6 +28,11 @@ Route::get('/china-daily/rss-news','ChinaDayliController@getRss');
 
 Route::get('/amplifer','AmpliferController@index');
 
+//предпросмотр
+Route::post('/preview/store','newSite\PreviewController@store');
+Route::get('/preview/{id}','newSite\PreviewController@index');
+
+
 Route::middleware([Localization::class])->group(function () {
     Route::get('/{localization?}','NewSite\IndexController@index')->name('indexPage');
 
@@ -83,11 +88,6 @@ Route::get('/scrolledNextNews','NewsController@getScrolledNextNews');
 // Route::get('/contacts','SiteInfoController@contacts');
 // Route::get('/legal-information','SiteInfoController@legalInformation');
 // Route::get('/advertising','SiteInfoController@advertising');
-
-//предпросмотр
-Route::post('/preview/store','PreviewController@store');
-Route::get('/preview/{id}','PreviewController@index');
-
 
 
 //Фронт

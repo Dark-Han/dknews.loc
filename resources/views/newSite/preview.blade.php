@@ -1,0 +1,180 @@
+@extends('newSite.layout')
+@section('main')
+<div class=bd>
+			<div class='wrapper col2grid'>
+				<div class=r1>
+					<div id="adfox_163583973105498134"></div>
+					<script>
+						window.yaContextCb.push(()=>{
+							Ya.adfoxCode.createAdaptive({
+								ownerId: 392397,
+								containerId: 'adfox_163583973105498134',
+								params: {
+									pp: 'btuu',
+									ps: 'fftk',
+									p2: 'hkau'
+								}
+							}, ['desktop'], {
+								tabletWidth: 1024,
+								phoneWidth: 650,
+								isAutoReloads: false
+							})
+						})
+					</script>
+				</div>
+				<div class="newsline">
+					<div class=newsitem>
+						<div class="postIntro">
+							<div class="speedbar">
+								<div class="over">
+									<span itemscope="" itemtype="https://schema.org/BreadcrumbList">
+										<span itemprop="itemListElement" itemscope="" itemtype="https://schema.org/ListItem">
+											<meta itemprop="position" content="1">
+											@if($locale==='ru')
+											<a href="https://dknews.kz" itemprop="item">
+											@else
+											<a href="https://dknews.kz/{{$locale}}" itemprop="item">
+											@endif
+												<span itemprop="name">@lang('list.Новости')</span>
+											</a>
+										</span> » 
+										<span itemprop="itemListElement" itemscope="" itemtype="https://schema.org/ListItem">
+											<meta itemprop="position" content="2">
+										</span>
+									</span>
+								</div>
+							</div>
+							<h1>{{$innerNews->title}}</h1>
+						</div>
+						<div class="divider">
+							<div class="postBody">
+								<div class='newsInfo'>
+									<time class='icon-time'>{{formatDate($innerNews->date_st)}}</time>
+									@if(!is_null($innerNews->author))
+									<div class='author icon-user'><a href=''>{{$innerNews->author->name}}</a></div>
+									@endif
+								</div>
+								<div class="mainpic">
+									<picture>
+										<source srcset="{{$innerNews->cover}}" media="(min-width: 651px)"></source>
+										<source srcset="{{$innerNews->cover}}" media="(max-width: 650px)"></source>
+										<img src="{{$innerNews->cover}}" alt=''/>
+									</picture>
+									@if(!is_null($innerNews->cover_signature))
+									<span>Фото: {{$innerNews->cover_signature}}</span>
+									@endif
+								</div>
+								<div class=text>
+									@if(is_null($innerNews->text_without_cover))
+										{!!$innerNews->text!!}
+									@else
+										{!!$innerNews->text_without_cover!!}
+									@endif
+								</div>
+								<div class="readBlock">
+									<div id="adfox_163613062109763358"></div>
+									<script>
+										window.yaContextCb.push(()=>{
+											Ya.adfoxCode.createScroll({
+												ownerId: 392397,
+												containerId: 'adfox_163613062109763358',
+												params: {
+													pp: 'btxy',
+													ps: 'fftk',
+													p2: 'gqqu'
+												},
+												insertionCodeParams: {
+													additionalClasses: [localStorage.getItem("theme")]
+												}
+											})
+										})
+									</script>
+								</div>
+							</div>
+							<div class='aside'>
+								<div class='sticky'>
+									<div class='share'>
+										<span class='icon-shortcut'>@lang('list.Поделиться новостью')</span>
+										<div>
+											<a href='#' class="icon-fb"></a>
+											<a href='#' class="icon-wa"></a>
+											<a href='#' class="icon-tw"></a>
+											<a href='#' class="icon-tg"></a>
+											<a href='#' class="icon-vk"></a>
+											<a target="popup" onclick="#" class="icon-we"></a>
+										</div>
+									</div>
+									<div class="r2">
+										<div id="adfox_163583996710997574"></div>
+										<script>
+											window.yaContextCb.push(()=>{
+												Ya.adfoxCode.createScroll({
+													ownerId: 392397,
+													containerId: 'adfox_163583996710997574',
+													params: {
+														pp: 'btuw',
+														ps: 'fftk',
+														p2: 'hkav'
+													}
+												})
+											})
+										</script>
+									</div>
+									<div class="rnews">
+										<span class=bname>@lang('list.Сейчас читают')</span>
+										<ul>
+											
+										</ul>
+									</div>
+								</div>
+							</div>
+						</div>
+						<div class=r3>
+							<div id="adfox_163584003853345921"></div>
+							<script>
+							window.yaContextCb.push(()=>{
+								Ya.adfoxCode.createScroll({
+								ownerId: 392397,
+								containerId: 'adfox_163584003853345921',
+								params: {
+									pp: 'btux',
+									ps: 'fftk',
+									p2: 'hkax'
+								}
+								},
+								['desktop'], // states
+								{
+								tabletWidth: 1024,
+								phoneWidth: 650,
+								isAutoReloads: false
+								})
+							})
+							</script>
+						</div>
+						<div class=rm3>
+							<div id="adfox_163584015916899117"></div>
+							<script>
+							window.yaContextCb.push(()=>{
+								Ya.adfoxCode.createScroll({
+								ownerId: 392397,
+								containerId: 'adfox_163584015916899117',
+								params: {
+									pp: 'btuy',
+									ps: 'fftk',
+									p2: 'hkay'
+								}
+								},
+								['tablet','phone'], // states
+								{
+								tabletWidth: 1024,
+								phoneWidth: 650,
+								isAutoReloads: false
+								})
+							})
+							</script>
+						</div>
+					</div>
+				</div>
+			</div>
+		</div>
+@endsection

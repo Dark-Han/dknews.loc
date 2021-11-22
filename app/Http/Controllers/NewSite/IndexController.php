@@ -12,6 +12,19 @@ use Illuminate\Support\Facades\App;
 class IndexController extends Controller
 {
     public function index(Request $request, IndexPageService $indexPageService){
+
+        if(
+            $request->localization==='ru' 
+                OR 
+                    (
+                    !is_null($request->localization)
+                    AND
+                    !in_array($request->localization,['kz','en','cn'])
+                    )
+        )
+        {
+            return redirect('/',301);
+        }
         //если был переход по старой ссылке сайта
         //например
 

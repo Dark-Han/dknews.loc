@@ -735,6 +735,7 @@ export default {
                 id: this.previewId,
                 text: this.editedItem.text,
                 title: this.editedItem.title,
+                cover:this.editedItem.cover.cover_initial,
                 timestampSt: this.editedItem.timestampSt,
               })
               .then((response) => {

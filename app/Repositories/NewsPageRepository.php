@@ -74,12 +74,18 @@ class NewsPageRepository
      */
     public function getMostPopularNewsOfCategory($categoryId=null)
     {
-        $news = cache()->remember("newsPageMostPopularNews1-" . App::getLocale(), now()->addMinutes(5),
-            function (){
+        if(App::getLocale()==='cn' OR App::getLocale()==='en'){
+            $hours=24*10;
+        }else{
+            $hours=24;
+        }
+
+        $news = cache()->remember("newsPageMostPopularNews11-" . App::getLocale(), now()->addMinutes(5),
+            function () use ($hours){
             $news = $this->getGeneratedMainQuery()
                 ->orderBy('seen', 'DESC')
                 ->limit(6)
-                ->where('news.date_st','>=',Carbon::now()->subHours(24))
+                ->where('news.date_st','>=',Carbon::now()->subHours($hours))
                 ->get();
             return $news;
         });

@@ -1,7 +1,7 @@
 
 function isFileSizeMoreThanLimit(file) {
-    const limit=150000;
-    if(Number(file.size)>limit){
+    const kilobyteLimit=1000000;
+    if(Number(file.size)>kilobyteLimit){
         return true;
     }
     return false;

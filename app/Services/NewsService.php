@@ -27,7 +27,6 @@ class NewsService
     {
         $data['innerNews'] = $this->getNewsBySlug($slug);
         $data['mostPopularNews'] = $this->newsPageRepository->getMostPopularNewsOfCategory($data['innerNews']->category->id);
-        // $data['readNowNews']=$this->indexPageRepository->getTopNews();
 
         $data['currentNewsLink']='/' . App::getLocale() . '/' . $data['innerNews']->category->slug . '/' . $data['innerNews']->slug;
         return $data;

@@ -13,18 +13,6 @@ class IndexController extends Controller
 {
     public function index(Request $request, IndexPageService $indexPageService){
 
-        if(
-            $request->localization==='ru' 
-                OR 
-                    (
-                    !is_null($request->localization)
-                    AND
-                    !in_array($request->localization,['kz','en','cn'])
-                    )
-        )
-        {
-            return redirect('/',301);
-        }
         //если был переход по старой ссылке сайта
         //например
 
@@ -53,6 +41,20 @@ class IndexController extends Controller
                 $route = '/' . App::getLocale() . '/journals/belt-and-road';
             }
             return redirect($route,301);
+        }
+
+        // проверка локализации
+        if(
+            $request->localization==='ru' 
+                OR 
+                    (
+                    !is_null($request->localization)
+                    AND
+                    !in_array($request->localization,['kz','en','cn'])
+                    )
+        )
+        {
+            return redirect('/',301);
         }
 
         //вынести в сервисный слой

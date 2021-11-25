@@ -20,7 +20,7 @@ export default {
             toolbar:
                 `pastetext |
                 simpleImageButton | previewButton |
-                media|undo redo |code| fontsizeselect | blockquote | bold italic strikethrough | 
+                media|h2 h3|undo redo |code| fontsizeselect | blockquote | bold italic strikethrough | 
                 alignleft aligncenter alignright alignjustify | 
                 bullist numlist outdent indent | removeformat |fullscreen|preview|
                 link unlink

@@ -6,6 +6,7 @@ use App\Contracts\iImageHandler;
 use App\Models\News;
 use App\Models\NewsImage;
 use App\Services\NewsTextHandler;
+use DB;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Str;
 
@@ -78,31 +79,34 @@ class NewsService
         $textWithoutCover=$this->newsTextHandler->deleteEmptyHtmlTags($textWithoutCover);
         $textWithoutCover=$this->newsTextHandler->addLazyLoadingTagForAllImages($textWithoutCover);
 
-        $news = News::create([
-            'title' => $data['title'],
-            'text' => $data['text'],
-            'text_without_cover' => $textWithoutCover,
-            'language_id' => $data['language_id'],
-            'disposition_id' => $data['disposition_id'],
-            'limit_id' => $data['limit_id'],
-            'seen' => $data['seen'],
-            'must_seen' => $data['must_seen'],
-            'category_id' => $data['category_id'],
-            'forever' => $data['forever'],
-            'cover1' => $data['cover']['small'],
-            'cover2' => $data['cover']['large'],
-            'cover_initial' => $data['cover']['cover_initial'],
-            'cover_jpg'=>isset($data['cover']['cover_jpg'])?$data['cover']['cover_jpg']:null,
-            'cover_signature' => $data['cover_signature'],
-            'date_st' => $data['timestampSt']['date'] . ' ' . $data['timestampSt']['time'],
-            'date_en' => $data['timestampEn']['date'] . ' ' . $data['timestampEn']['time'],
-            'author_id'=>Auth::user()->id
-        ]);
+        DB::beginTransaction();
+            $news = News::create([
+                'title' => $data['title'],
+                'text' => $data['text'],
+                'text_without_cover' => $textWithoutCover,
+                'language_id' => $data['language_id'],
+                'disposition_id' => $data['disposition_id'],
+                'limit_id' => $data['limit_id'],
+                'seen' => $data['seen'],
+                'must_seen' => $data['must_seen'],
+                'category_id' => $data['category_id'],
+                'forever' => $data['forever'],
+                'cover1' => $data['cover']['small'],
+                'cover2' => $data['cover']['large'],
+                'cover_initial' => $data['cover']['cover_initial'],
+                'cover_jpg'=>isset($data['cover']['cover_jpg'])?$data['cover']['cover_jpg']:null,
+                'cover_signature' => $data['cover_signature'],
+                'date_st' => $data['timestampSt']['date'] . ' ' . $data['timestampSt']['time'],
+                'date_en' => $data['timestampEn']['date'] . ' ' . $data['timestampEn']['time'],
+                'author_id'=>Auth::user()->id
+            ]);
+            
+            $this->addToSlugIdColumnFor($news);
+            
+        DB::commit();
 
-        $news->images()->createMany($data['uploadedImages']);
-        $this->addToSlugIdColumnFor($news);
-
-        return $this->getWithRelations($news);
+            $news->images()->createMany($data['uploadedImages']);
+            return $this->getWithRelations($news);
     }
 
     /**

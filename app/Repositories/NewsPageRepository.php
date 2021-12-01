@@ -80,11 +80,11 @@ class NewsPageRepository
             $hours=24;
         }
 
-        $news = cache()->remember("newsPageMostPopularNews11-" . App::getLocale(), now()->addMinutes(5),
+        $news = cache()->remember("mostPopularNews-" . App::getLocale(), now()->addMinutes(60),
             function () use ($hours){
             $news = $this->getGeneratedMainQuery()
                 ->orderBy('seen', 'DESC')
-                ->limit(6)
+                ->limit(5)
                 ->where('news.date_st','>=',Carbon::now()->subHours($hours))
                 ->get();
             return $news;

@@ -146,16 +146,16 @@ class CategoryRepository
      */
     public function getTopNewsBySlug($slug)
     {
-        $news = cache()->remember("topNewsOfCategory-$slug-".App::getLocale(), now()->addMinutes(90), function () use ($slug) {
-            if ($slug !== 'all') {
-                $news = $this->getGenerateMainQueryBySlug($slug)
-                    ->orderBy('seen', 'DESC')
-                    ->where('news.date_st','>=',Carbon::now()->subHours(24))
-                    ->limit(10)
-                    ->get();
-            } else {
+        $news = cache()->remember("mostPopularNews-".App::getLocale(), now()->addMinutes(60), function () use ($slug) {
+            // if ($slug !== 'all') {
+            //     $news = $this->getGenerateMainQueryBySlug($slug)
+            //         ->orderBy('seen', 'DESC')
+            //         ->where('news.date_st','>=',Carbon::now()->subHours(24))
+            //         ->limit(10)
+            //         ->get();
+            // } else {
                 $news = $this->getTopNewsFromAllCategories();
-            }
+            // }
             return $news;
         });
         return $news;
@@ -166,10 +166,16 @@ class CategoryRepository
      */
     private function getTopNewsFromAllCategories()
     {
+        if(App::getLocale()==='cn' OR App::getLocale()==='en'){
+            $hours=24*10;
+        }else{
+            $hours=24;
+        }
+
         $news = $this->getGeneratedMainQuery()
             ->orderBy('seen', 'DESC')
-            ->where('date_st','>=',Carbon::now()->subHours(24))
-            ->limit(10)
+            ->where('date_st','>=',Carbon::now()->subHours($hours))
+            ->limit(5)
             ->get();
         return $news;
     }

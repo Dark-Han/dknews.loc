@@ -62,7 +62,7 @@ class CategoryService
 
         $data['categoryNews']=$this->categoryRepository->getNewsBySlug($slug);
         $data['categoryTopNews']=$this->categoryRepository->getTopNewsBySlug($slug);
-        $data['categoriesWithMostPopularNews']=collect($this->categoryRepository->getCategoriesWithMostPopularNews())->take(8);
+        // $data['categoriesWithMostPopularNews']=collect($this->categoryRepository->getCategoriesWithMostPopularNews())->take(8);
         return $data;
     }
 

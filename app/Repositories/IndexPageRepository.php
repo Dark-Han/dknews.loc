@@ -28,7 +28,7 @@ class IndexPageRepository
      */
     public function __construct()
     {
-        $this->categoriesWithNews = $this->setCategoriesWithNews();
+        // $this->categoriesWithNews = $this->setCategoriesWithNews();
     }
 
     /**
@@ -36,7 +36,7 @@ class IndexPageRepository
      */
     public function getTopNews()
     {
-        $topNews = cache()->remember("topNews-" . App::getLocale(), now()->addMinutes(1), function () {
+        $topNews = cache()->remember("topNews-1" . App::getLocale(), now()->addMinutes(1), function () {
             if(App::getLocale()==='en' OR App::getLocale()==='cn'){
                 $topNewsCountMustBe = 13;
             }else{
@@ -90,7 +90,7 @@ class IndexPageRepository
      */
     public function getNewsFeedSectionNews()
     {
-        $news = cache()->remember("newsFeedSection-" . App::getLocale(), now()->addMinutes(1), function () {
+        $news = cache()->remember("newsFeedSection-1" . App::getLocale(), now()->addMinutes(1), function () {
             $categorySlug = CategoryColumnGenerater::getSlugColumn();
             $news = DB::table('news')
                 ->join('categories', 'news.category_id', '=', 'categories.id')
@@ -106,7 +106,7 @@ class IndexPageRepository
     }
 
     public function getMostPopularNewsForLastThreeDays(){
-        $news = cache()->remember("mostPopularNewsForLastThreeDays-" . App::getLocale(), now()->addMinutes(1), function () {
+        $news = cache()->remember("mostPopularNewsForLastThreeDays-1" . App::getLocale(), now()->addMinutes(1), function () {
             $categorySlug = CategoryColumnGenerater::getSlugColumn();
             $news = DB::table('news')
                 ->join('categories', 'news.category_id', '=', 'categories.id')
@@ -137,7 +137,7 @@ class IndexPageRepository
      */
     public function mediaPartners()
     {
-        $mediaPartners = cache()->remember("mediaPartners", now()->addMinutes(90), function () {
+        $mediaPartners = cache()->remember("mediaPartners1", now()->addMinutes(90), function () {
             $mediaPartners = Media::all();
             return $mediaPartners;
         });
@@ -184,19 +184,22 @@ class IndexPageRepository
      */
     public function getSilkRoadNews()
     {
-        return $this->categoriesWithNews
-            ->where('id', 20)->first();
+        // return $this->categoriesWithNews
+        //     ->where('id', 20)->first();
+        return $this->selectCategoryWithNews(20);
     }
 
     
     public function getXinhuaInKazakh(){
-        return $this->categoriesWithNews
-            ->where('id', 72)->first();
+        // return $this->categoriesWithNews
+        //     ->where('id', 72)->first();
+            return $this->selectCategoryWithNews(72);
     }
 
     public function worldsNews(){
-        return $this->categoriesWithNews
-            ->where('id', 81)->first();
+        // return $this->categoriesWithNews
+        //     ->where('id', 81)->first();
+            return $this->selectCategoryWithNews(81);
     }
     /**
      * @return mixed
@@ -231,13 +234,15 @@ class IndexPageRepository
     }
 
     public function getWindowToChinaCategory(){
-        return $this->categoriesWithNews
-            ->where('id', 19)->first();
+        // return $this->categoriesWithNews
+        //     ->where('id', 19)->first();
+            return $this->selectCategoryWithNews(19);
     }
 
     public function getReadInTheIssueCategory(){
-        return $this->categoriesWithNews
-            ->where('id', 27)->first();
+        // return $this->categoriesWithNews
+        //     ->where('id', 27)->first();
+            return $this->selectCategoryWithNews(27);
     }
 
     /**
@@ -281,6 +286,39 @@ class IndexPageRepository
             return $categories;
         });
         return $categories;
+    }
+
+    private function selectCategoryWithNews(int $categoryId){
+        $category = cache()->remember("categoryWithNews-$categoryId", now()->addMinutes(1), function () use ($categoryId){
+        $categoryName = CategoryColumnGenerater::getNameColumn();
+        $categorySlug = CategoryColumnGenerater::getSlugColumn();
+        $category = Category::
+            select("id", "$categoryName as name", "$categorySlug as slug")
+                ->with(['news'=>function ($query) use ($categoryId){
+                    return $query
+                        ->select(
+                            'id'
+                            , 'title'
+                            , 'date_st'
+                            , 'seen'
+                            , 'cover2'
+                            , 'cover1'
+                            , 'slug'
+                            , 'category_id'
+                        )
+                        ->orderBy('date_st', 'DESC')
+                        ->where('date_st', '<=', now())
+                        ->where('language_id', App::getLocale())
+                        ->limit(5);
+                }
+                        ])
+                ->where('id',$categoryId)
+                ->first();
+        
+                return $category;
+            });
+
+            return $category;
     }
 
 }

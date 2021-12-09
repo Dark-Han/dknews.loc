@@ -35,20 +35,22 @@ class CategoryService
         $slugColumn = CategoryColumnGenerater::getSlugColumn();
         $categories = Category::select("id", "$nameColumn as name", "$slugColumn as slug")
             ->orderBy('serial_number_web', 'ASC')
+            ->whereNotNull("$nameColumn")
+            ->where("$nameColumn",'!=','null')
             ->where('archive',0)
             ->get();
 
-        foreach ($categories as $i => $category) {
-            $category->load(['news' => function ($query) {
-                return $query
-                    ->where('language_id', App::getLocale())
-                    ->limit(1);
-            }]);
+        // foreach ($categories as $i => $category) {
+        //     $category->load(['news' => function ($query) {
+        //         return $query
+        //             ->where('language_id', App::getLocale())
+        //             ->limit(1);
+        //     }]);
 
-            if ($category->news->isEmpty()) {
-                $categories->forget($i);
-            }
-        }
+        //     if ($category->news->isEmpty()) {
+        //         $categories->forget($i);
+        //     }
+        // }
 
         return $categories;
     }

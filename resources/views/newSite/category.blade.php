@@ -56,7 +56,7 @@
 								@endforeach
 							</div>
 							<div class=more>
-								<span data-page="1" data-category-slug='{{$news->categorySlug}}' onclick='showMoreNews()'>
+								<span data-page="1" data-category-slug='{{$category->slug}}' onclick='showMoreNews()'>
 									@lang('list.Показать ещё')
 								</span>
 							</div>

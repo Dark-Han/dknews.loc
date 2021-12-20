@@ -35,6 +35,36 @@ class CategoryRepository
             ->get();
         return $news;
     }
+
+    public function getNewsForYandexRss(){
+        $news = DB::table('news')
+            ->join('categories', 'news.category_id', '=', 'categories.id')
+            ->select(
+                'news.cover1'
+                ,'news.cover2'
+                , 'news.title'
+                , 'news.seen'
+                , 'news.slug'
+                , 'news.date_st'
+                ,'language_id'
+                ,'text'
+
+                ,'categories.name_ru as categoryName_ru'
+                ,'categories.name_kz as categoryName_kz'
+                ,'categories.name_en as categoryName_en'
+                ,'categories.name_cn as categoryName_cn'
+
+                ,'categories.slug_ru as categorySlug_ru'
+                ,'categories.slug_kz as categorySlug_kz'
+                ,'categories.slug_en as categorySlug_en'
+                ,'categories.slug_cn as categorySlug_cn'
+            )
+            ->where('news.date_st', '<=', now())
+            ->orderBy('date_st', 'DESC')
+            ->limit(50)
+            ->get();
+        return $news;
+    }
     /**
      * @param $slug
      * @return \Illuminate\Contracts\Pagination\LengthAwarePaginator

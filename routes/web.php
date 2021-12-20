@@ -27,6 +27,7 @@ Route::get('/china_dayli/get_parsed_news','ChinaDayliController@getParsedNews');
 Route::get('/china-daily/rss-news','ChinaDayliController@getRss');
 
 Route::get('/amplifer','AmpliferController@index');
+Route::get('/rss/yandex','Rss\YandexController@index');
 
 //предпросмотр
 Route::post('/preview/store','newSite\PreviewController@store');

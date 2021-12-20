@@ -141,6 +141,16 @@ function getTruncatedTextForMetaTags($text){
     return $text;
 }
 
+function getTruncatedText($text){
+    if(strlen($text)>150){
+        $text=preg_replace('/<em\b[^>]*>(.*?)<\/em>/i', '', $text);
+        $text=preg_replace('/\s+?(\S+)?$/', '', mb_substr(strip_tags($text),0,150));
+        $text=str_replace("\n",'',$text);
+        return $text;
+    }
+    return $text;
+}
+
 function getOgLocaleForMetaTagsFor($locale){
     $ogLocales=[
         'ru'=>'ru_RU',

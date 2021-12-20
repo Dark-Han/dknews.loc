@@ -449,7 +449,7 @@ export default {
     },
     getCategories() {
       axios
-        .get("/api/v1/categories")
+        .get("/api/v1/news/categories-list")
         .then((response) => {
           this.categories = response.data.data;
         })

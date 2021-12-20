@@ -3,6 +3,7 @@
 namespace App\Services\Api;
 
 use App\Contracts\iImageHandler;
+use App\Models\Category;
 use App\Models\News;
 use App\Models\NewsImage;
 use App\Services\NewsTextHandler;
@@ -53,6 +54,43 @@ class NewsService
             return $news;
         }
         return $news->paginate(100);
+    }
+
+    public function getCategoriesList(){
+        $categories=Category::orderBy('serial_number_web', 'ASC')->get();
+        $categoriesList=[];
+
+        foreach($categories as $category){
+            if($this->isNotEmpty($category->name_ru)){
+                $categoriesList[]=['id'=>$category->id
+                                ,'name_ru'=>$category->name_ru
+                                ];
+                continue;
+            }
+            if($this->isNotEmpty($category->name_kz)){
+                $categoriesList[]=['id'=>$category->id
+                                ,'name_ru'=>$category->name_kz
+                                ];
+                continue;
+            }
+            if($this->isNotEmpty($category->name_en)){
+                $categoriesList[]=['id'=>$category->id
+                                ,'name_ru'=>$category->name_en
+                                ];
+                continue;
+            }
+            if($this->isNotEmpty($category->name_cn)){
+                $categoriesList[]=['id'=>$category->id
+                                ,'name_ru'=>$category->name_cn
+                                ];
+                continue;
+            }
+        }
+        return $categoriesList;
+    }
+
+    private function isNotEmpty($name){
+        return !empty($name) AND $name!=='null';
     }
 
     //подсветка искоемого текста в админке в разделе новостей

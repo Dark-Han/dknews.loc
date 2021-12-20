@@ -30,8 +30,9 @@ Route::middleware('auth:api')->group(function () {
     Route::put('v1/news/simple-image', 'Api\Admin\V1\NewsController@uploadSimpleImage');
 
     Route::delete('v1/news/image', 'Api\Admin\V1\NewsController@deleteImage');
+    Route::get('v1/news/categories-list', 'Api\Admin\V1\NewsController@getCategoriesList');
     Route::apiResource('v1/news', 'Api\Admin\V1\NewsController');
-
+    
     Route::apiResource('v1/links', 'Api\Admin\V1\LinkController');
     Route::apiResource('v1/newspapers', 'Api\Admin\V1\NewspaperController');
     Route::get('v1/dispositions', 'Api\Admin\V1\DispositionController@index');

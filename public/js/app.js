@@ -4932,7 +4932,7 @@ __webpack_require__.r(__webpack_exports__);
     getCategories: function getCategories() {
       var _this2 = this;
 
-      axios.get("/api/v1/categories").then(function (response) {
+      axios.get("/api/v1/news/categories-list").then(function (response) {
         _this2.categories = response.data.data;
       })["catch"](function (error) {
         console.log(error);
@@ -5198,6 +5198,7 @@ __webpack_require__.r(__webpack_exports__);
               id: _this11.previewId,
               text: _this11.editedItem.text,
               title: _this11.editedItem.title,
+              cover: _this11.editedItem.cover.cover_initial,
               timestampSt: _this11.editedItem.timestampSt
             }).then(function (response) {
               _this11.previewId = response.data.id;
@@ -110566,10 +110567,10 @@ __webpack_require__.r(__webpack_exports__);
           // Changes the default format for h1 to have a class of heading
           blockquote: {
             block: 'blockquote',
-            classes: 'qoute'
+            classes: 'quote'
           }
         },
-        toolbar: "pastetext |\n                simpleImageButton | previewButton |\n                media|undo redo |code| fontsizeselect | blockquote | bold italic strikethrough | \n                alignleft aligncenter alignright alignjustify | \n                bullist numlist outdent indent | removeformat |fullscreen|preview|\n                link unlink\n                ",
+        toolbar: "pastetext |\n                simpleImageButton | previewButton |\n                media|h2 h3|undo redo |code| fontsizeselect | blockquote | bold italic strikethrough | \n                alignleft aligncenter alignright alignjustify | \n                bullist numlist outdent indent | removeformat |fullscreen|preview|\n                link unlink\n                ",
         fontsize_formats: "8pt 9pt 10pt 11pt 12pt 13pt 14pt 16pt 18pt 20pt 22pt 24pt 26pt 28pt 36pt 48pt 72pt",
         content_style: "body {font-size: 13pt;}",
         toolbar_sticky: true,
@@ -110641,9 +110642,9 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony export (binding) */ __webpack_require__.d(__webpack_exports__, "isFileSizeMoreThanLimit", function() { return isFileSizeMoreThanLimit; });
 /* harmony export (binding) */ __webpack_require__.d(__webpack_exports__, "getFileSizeInKilobyte", function() { return getFileSizeInKilobyte; });
 function isFileSizeMoreThanLimit(file) {
-  var limit = 150000;
+  var kilobyteLimit = 1000000;
 
-  if (Number(file.size) > limit) {
+  if (Number(file.size) > kilobyteLimit) {
     return true;
   }
 

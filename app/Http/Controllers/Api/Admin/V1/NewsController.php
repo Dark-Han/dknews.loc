@@ -9,6 +9,7 @@ use App\Http\Requests\V1\News\ImageUploadRequest;
 use App\Http\Requests\V1\News\UpdateRequest;
 use App\Http\Resources\Api\V1\NewsResource;
 use App\Models\News;
+use App\Services\Api\NewspaperService;
 use App\Services\Api\NewsService;
 use Illuminate\Http\Request;
 
@@ -103,5 +104,10 @@ class NewsController extends Controller
     public function deleteImage(DeleteUploadedImagesRequest $request, NewsService $newsService){
         $newsService->deleteUploadedImagesOfNotCreatedNews($request->validated());
         return response()->json([]);
+    }
+
+    public function getCategoriesList(NewsService $newsService){
+        $categories=$newsService->getCategoriesList();
+        return response()->json(['data'=>$categories]);
     }
 }

@@ -24,6 +24,12 @@ class NewsTextHandler {
         return preg_replace('/\<\/p>/',"</p>$banner",$text, 1);
     }
 
+    public function replaceSymbolsToRssSupportedSymbols($text){
+        $symbols=['&','>','<','"','\''];
+        $rssSymbols=['&amp','&gt','&lt','&quot','&apos'];
+        return str_replace($symbols,$rssSymbols,$text);
+    }
+
     private function getBannerForAfterFirstParagraph(){
         return "<div class=rm1>
                 <div id='adfox_16358395880225478'></div>

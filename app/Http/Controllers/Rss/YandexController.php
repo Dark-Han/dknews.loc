@@ -9,8 +9,8 @@ class YandexController
 
     public function index(CategoryRepository $categoryRepository){
         $news=$categoryRepository->getNewsForYandexRss();
-        $rssGenerator=new YandexRssGenerator($news);
-        $rss=$rssGenerator->getRss();
+        $rssGenerator=new YandexRssGenerator();
+        $rss=$rssGenerator->createRss($news);
         return response($rss)->header('Content-Type', 'text/xml');
     }
 

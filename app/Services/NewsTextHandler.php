@@ -26,8 +26,8 @@ class NewsTextHandler {
 
     public function replaceSymbolsToRssSupportedSymbols($text){
         $symbols=['&','>','<','"','\''];
-        $rssSymbols=['&amp','&gt','&lt','&quot','&apos'];
-        return str_replace($symbols,$rssSymbols,$text);
+        $rssSymbols=['&amp;','&gt;','&lt;','&quot;','&apos;'];
+        return trim(str_replace($symbols,$rssSymbols,$text));
     }
 
     private function getBannerForAfterFirstParagraph(){

@@ -1,103 +1,83 @@
 <?php
 
 namespace App\Services;
-use App\Services\NewsTextHandler;
 
-class YandexRssGenerator
-{
+class YandexRssGenerator{
 
     private $dom;
+
     private $rss;
-    private $channelTag;
 
     private $newsTextHandler;
 
-    public function __construct($lastNews)
+    public function __construct()
     {
         $this->newsTextHandler=new NewsTextHandler();
 
         $this->dom = new \domDocument('1.0', 'utf-8');
-        $this->createRss();
-        $this->createChannelTag();
-        $this->setNewsToChannel($lastNews);
     }
 
-    private function createRss()
+    public function createRss($lastNews)
     {
-        $this->rss = $this->dom->createElement('rss');
-        $this->rss->setAttribute('xmlns:yandex', 'http://news.yandex.ru');
-        $this->rss->setAttribute('xmlns:media', 'http://search.yahoo.com/mrss/');
-        $this->rss->setAttribute('version', '2.0');
-        $this->dom->appendChild($this->rss);
-    }
+        $items='';
 
-    private function createChannelTag()
-    {
-        $channelTag = $this->dom->createElement('channel');
-        $channelTag->appendChild($this->dom->createElement('title', 'Dknews.kz'));
-        $channelTag->appendChild($this->dom->createElement('link', 'https://dknews.kz/'));
-        $channelTag->appendChild($this->dom->createElement('description', 'Деловой Казахстан'));
-        
-        $this->channelTag = $channelTag;
-        $this->rss->appendChild($this->channelTag);
-    }
-
-    private function setNewsToChannel($lastNews)
-    {
-        foreach ($lastNews as $key => $news) {
-            if(is_null($news->text)){
-                continue;
-            }
-            
-            $newsFormattedText=$this->newsTextHandler->replaceSymbolsToRssSupportedSymbols(strip_tags($news->text));
-
-            $item = $this->dom->createElement('item');
-            $item->setAttribute('turbo',true);
-            $item->appendChild($this->dom->createElement('title', $news->title));
-            
-            $item->appendChild($this->dom->createElement('link'
-                , "https://dknews.kz/" 
-                                    . $news->language_id 
-                                    . "/" 
-                                    . $news->{'categorySlug_'.$news->language_id}
-                                    . "/" . $news->slug
-            ));
-            
-            // $item->appendChild($this->dom->createElement('description', getTruncatedText($news->text)));
-
-            $description=$this->dom->createElementNS('description:description', 'description:description');
-            $description->appendChild($this->dom->createCDATASection(getTruncatedText($news->text)));
-            $item->appendChild($description);
-
-            $item->appendChild($this->dom->createElement('category', $news->{'categoryName_'.$news->language_id}));
-            
-            $enclosure = $this->dom->createElement('enclosure');
-            $enclosure->setAttribute('url',$news->cover2);
-            $item->appendChild($enclosure);
-
-            $item->appendChild($this->dom->createElement('pubDate', date(DATE_RFC822, strtotime($news->date_st))));
-
-            $initialText=$this->dom->createElementNS('yandex:full-text', 'yandex:full-text');
-            $initialText->appendChild($this->dom->createCDATASection($newsFormattedText));
-            $item->appendChild($initialText);
-
-            $formattedText=$this->dom->createElementNS('turbo:content', 'turbo:content');
-            $formattedText->appendChild($this->dom->createCDATASection($news->text));
-            $item->appendChild($formattedText);
-
-            $formattedText=$this->dom->createElementNS('content:encoded', 'content:encoded');
-            $formattedText->appendChild($this->dom->createCDATASection($news->text));
-            $item->appendChild($formattedText);
-
-            $this->channelTag->appendChild($item);
+        foreach($lastNews as $i=>$news){
+            $items.=$this->createItem($news);
         }
+
+        $this->rss='<rss 
+                        xmlns:yandex="http://news.yandex.ru" 
+                        xmlns:dc="http://purl.org/dc/elements/1.1/" 
+                        xmlns:content="http://purl.org/rss/1.0/modules/content/" 
+                        xmlns:media="http://search.yahoo.com/mrss/" 
+                        xmlns:turbo="http://turbo.yandex.ru" 
+                        version="2.0">
+                    <channel>
+                        <title>Dknews.kz</title>
+                        <link>https://dknews.kz/</link>
+                        <description>Деловой Казахстан</description>
+                        '.$items.'
+                    </channel>
+                    </rss>';
+                    
+        $this->dom->loadXML($this->rss);
+        $xml=$this->dom->saveXML();
+        return $xml;
     }
 
-    public function getRss()
-    {
-        return $this->dom->saveXML();
-    }
+    private function createItem($news){
+        $newsFormattedText=$this->newsTextHandler->replaceSymbolsToRssSupportedSymbols(strip_tags($news->text));
+        
+        $link="https://dknews.kz/" 
+                                . $news->language_id 
+                                . "/" 
+                                . $news->{'categorySlug_'.$news->language_id}
+                                . "/" . $news->slug;
 
+        $link=$this->newsTextHandler->replaceSymbolsToRssSupportedSymbols($link);
+        
+        $newsTitle=$this->newsTextHandler->replaceSymbolsToRssSupportedSymbols($news->title);
+
+        $item='<item turbo="true">
+                    <title>'.$newsTitle.'</title>
+                    <link>'.$link.'</link>
+                    <description>'.getTruncatedText($newsFormattedText).'</description>
+                    <category>'.$news->{'categoryName_'.$news->language_id}.'</category>
+                    <enclosure url="'.$news->cover2.'" type="image/webp"/>     
+                    <pubDate>'.date(DATE_RFC822, strtotime($news->date_st)).'</pubDate>
+                    <yandex:full-text>
+                            '.$newsFormattedText.'
+                    </yandex:full-text>
+                    <turbo:content>
+                    <![CDATA[ '.$news->text.' ]]>
+                    </turbo:content>
+                    <content:encoded>
+                    <![CDATA[ '.$news->text.' ]]>
+                    </content:encoded>
+                </item>';
+        
+        return $item;
+    }
 }
 
 ?>

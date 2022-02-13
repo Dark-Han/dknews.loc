@@ -4,17 +4,11 @@ namespace App\Services;
 
 class YandexRssGenerator{
 
-    private $dom;
-
-    private $rss;
-
     private $newsTextHandler;
 
     public function __construct()
     {
         $this->newsTextHandler=new NewsTextHandler();
-
-        $this->dom = new \domDocument('1.0', 'utf-8');
     }
 
     public function createRss($lastNews)
@@ -25,7 +19,8 @@ class YandexRssGenerator{
             $items.=$this->createItem($news);
         }
 
-        $this->rss='<rss 
+        $rss='<?xml version="1.0" encoding="UTF-8"?>
+                    <rss 
                         xmlns:yandex="http://news.yandex.ru" 
                         xmlns:dc="http://purl.org/dc/elements/1.1/" 
                         xmlns:content="http://purl.org/rss/1.0/modules/content/" 
@@ -40,9 +35,7 @@ class YandexRssGenerator{
                     </channel>
                     </rss>';
                     
-        $this->dom->loadXML($this->rss);
-        $xml=$this->dom->saveXML();
-        return $xml;
+        return $rss;
     }
 
     private function createItem($news){

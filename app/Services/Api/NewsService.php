@@ -7,6 +7,7 @@ use App\Models\Category;
 use App\Models\News;
 use App\Models\NewsImage;
 use App\Services\NewsTextHandler;
+use App\Services\RssGenerator;
 use DB;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Str;
@@ -24,16 +25,23 @@ class NewsService
     private $jpgCoverHandler;
 
     private $newsTextHandler;
+
+    private $rssGenerator;
     /**
      * NewsService constructor.
      * @param iImageHandler $imageHandler
      */
-    public function __construct(iImageHandler $coverImageHandler,iImageHandler $simpleImageHandler,iImageHandler $jpgCoverHandler)
+    public function __construct(iImageHandler $coverImageHandler
+                                ,iImageHandler $simpleImageHandler
+                                ,iImageHandler $jpgCoverHandler
+                                ,RssGenerator $rssGenerator
+                                )
     {
         $this->coverImageHandler = $coverImageHandler;
         $this->simpleImageHandler=$simpleImageHandler;
         $this->jpgCoverHandler=$jpgCoverHandler;
         $this->newsTextHandler=new NewsTextHandler();
+        $this->rssGenerator=$rssGenerator;
     }
 
     /**
@@ -144,6 +152,11 @@ class NewsService
         DB::commit();
 
             $news->images()->createMany($data['uploadedImages']);
+            
+            if($data['language_id']==='ru'){
+                $this->rssGenerator->generate();
+            }
+
             return $this->getWithRelations($news);
     }
 
@@ -194,6 +207,11 @@ class NewsService
         $news->date_en = $data['timestampEn']['date'] . ' ' . $data['timestampEn']['time'];
         $news->images()->createMany($data['uploadedImages']);
         $news->save();
+
+        if($data['language_id']==='ru'){
+            $this->rssGenerator->generate();
+        }
+
         return $this->getWithRelations($news);
     }
 

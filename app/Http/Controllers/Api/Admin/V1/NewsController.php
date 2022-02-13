@@ -11,6 +11,7 @@ use App\Http\Resources\Api\V1\NewsResource;
 use App\Models\News;
 use App\Services\Api\NewspaperService;
 use App\Services\Api\NewsService;
+use App\Services\RssGenerator;
 use Illuminate\Http\Request;
 
 
@@ -58,8 +59,14 @@ class NewsController extends Controller
      * @param $id
      * @return \Illuminate\Http\JsonResponse
      */
-    public function destroy($id)
-    {
+    public function destroy($id,RssGenerator $rssGenerator)
+    {   
+        $news=News::select('language_id')->where('id',$id)->first();
+        
+        if($news->language_id==='ru'){
+            $rssGenerator->generate();
+        }
+
         News::destroy($id);
         return response()->json([]);
     }

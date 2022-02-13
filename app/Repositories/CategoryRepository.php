@@ -36,7 +36,7 @@ class CategoryRepository
         return $news;
     }
 
-    public function getNewsForYandexRss(){
+    public function getNewsForRss(){
         $news = DB::table('news')
             ->join('categories', 'news.category_id', '=', 'categories.id')
             ->select(
@@ -60,6 +60,7 @@ class CategoryRepository
                 ,'categories.slug_cn as categorySlug_cn'
             )
             ->where('news.date_st', '<=', now())
+            ->where('news.language_id','ru')
             ->orderBy('date_st', 'DESC')
             ->limit(50)
             ->get();

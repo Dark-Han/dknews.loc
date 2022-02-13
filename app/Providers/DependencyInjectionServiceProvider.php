@@ -2,6 +2,7 @@
 
 namespace App\Providers;
 
+use App\Repositories\CategoryRepository;
 use App\Repositories\IndexPageRepository;
 use App\Services\Api\ImageHandlers\JpgCoverHandler;
 use App\Services\Api\ImageHandlers\NewsCoverImageHandler;
@@ -17,6 +18,9 @@ use App\Services\Api\JournalService;
 use App\Services\Api\BannerWebService;
 
 use App\Services\Api\ImageHandlers\SimpleImageHandlerService;
+use App\Services\GoogleRssGenerator;
+use App\Services\RssGenerator;
+use App\Services\YandexRssGenerator;
 
 class DependencyInjectionServiceProvider extends ServiceProvider
 {
@@ -58,6 +62,10 @@ class DependencyInjectionServiceProvider extends ServiceProvider
                 new NewsCoverImageHandler()
                 ,new SimpleImageHandlerService()
                 , new JpgCoverHandler()
+                , new RssGenerator(new CategoryRepository
+                                    , new YandexRssGenerator()
+                                    , new GoogleRssGenerator()
+                                )
             );
         });
     }

@@ -58,7 +58,7 @@ class NewsService
         ])
             ->orderBy('id', 'DESC');
         if (!empty($searched)) {
-            $news = $news->where('title', 'like', "%$searched%")->paginate(100);
+            $news = $news->where('title', 'like', "$searched%")->paginate(100);
             return $news;
         }
         return $news->paginate(100);

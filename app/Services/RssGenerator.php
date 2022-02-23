@@ -23,10 +23,11 @@ class RssGenerator{
     }
 
     public function generate(){
-        $news=$this->repository->getNewsForRss();
-        
-        $rss['yandex']=$this->yandexRssGenerator->createRss($news);
-        $rss['google']=$this->googleRssGenerator->createRss($news);
+        $googleNews=$this->repository->getNewsForRss();
+        $yandexNews=$this->repository->getYandexRssNews();
+
+        $rss['yandex']=$this->yandexRssGenerator->createRss($yandexNews);
+        $rss['google']=$this->googleRssGenerator->createRss($googleNews);
 
         Storage::put('rss/yandex.xml',$rss['yandex']);
         Storage::put('rss/google.xml',$rss['google']);

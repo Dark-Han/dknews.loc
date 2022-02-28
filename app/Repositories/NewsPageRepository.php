@@ -58,6 +58,19 @@ class NewsPageRepository
         $this->increaseNumberOfViews($news);
         return $news;
     }
+
+    public function getMostPopularNewsLinksDependingOn($lastHours,$locale){
+        $categorySlug = CategoryColumnGenerater::getSlugColumn();
+        $news = DB::table('news')
+            ->join('categories', 'news.category_id', '=', 'categories.id')
+            ->selectRaw("CONCAT('https://dknews.kz/',news.language_id,'/',categories.$categorySlug,'/',news.slug) as link")
+            ->where('news.language_id', $locale)
+            ->where('date_st', '>=', Carbon::now()->subHours($lastHours))
+            ->orderBy('seen', 'DESC')
+            ->limit(5)
+            ->get();
+        return $news;
+    }
     /**
      * @param News $news
      */

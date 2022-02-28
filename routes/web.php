@@ -34,6 +34,9 @@ Route::get('/rss/google','Rss\GoogleController@index');
 Route::post('/preview/store','newSite\PreviewController@store');
 Route::get('/preview/{id}','newSite\PreviewController@index');
 
+//
+Route::get('/write-last-most-popular-news-to-json-file','newSite\NewsController@writeMostPopularNewsToJsonFile');
+
 
 Route::middleware([Localization::class])->group(function () {
     Route::get('/{localization?}','NewSite\IndexController@index')->name('indexPage');

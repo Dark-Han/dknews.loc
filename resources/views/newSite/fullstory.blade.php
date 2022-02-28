@@ -209,11 +209,12 @@
 <script>
 function loadNext() {
 	var nextPages = [];
-	fetch("//dknews.kz/newSite/nextnews.json").then(function (response){
+	fetch("/storage/nextNews/{{$locale}}.json").then(function (response){
 		return response.json();
 	}).then(function (data){
 		for(var i = 1; i < 5; i++) {
-			nextPages.push(data[i])
+			console.log(data[i].link)
+			nextPages.push(data[i].link)
 		}
 		var elem = document.querySelector('.newsline');
 		var infScroll = new InfiniteScroll( elem, {

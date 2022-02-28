@@ -2,6 +2,8 @@
 
 namespace App\Services;
 
+use App\Models\News;
+
 class NewsTextHandler {
 
     public function deleteCoverFromText(string $text):string{
@@ -19,9 +21,9 @@ class NewsTextHandler {
         return str_replace('<img','<img loading="lazy" ',$text);
     }
 
-    public function addBannerAfterFirstParagraph(string $text){
-        $banner=$this->getBannerForAfterFirstParagraph();
-        return preg_replace('/\<\/p>/',"</p>$banner",$text, 1);
+    public function addBannerAfterFirstParagraph(News $news){
+        $banner=$this->generateBanner($news->id);
+        return preg_replace('/\<\/p>/',"</p>$banner",$news->text_without_cover, 1);
     }
 
     public function replaceSymbolsToRssSupportedSymbols($text){
@@ -30,14 +32,14 @@ class NewsTextHandler {
         return trim(str_replace($symbols,$rssSymbols,$text));
     }
 
-    private function getBannerForAfterFirstParagraph(){
+    private function generateBanner(int $newsId){
         return "<div class=rm1>
-                <div id='adfox_16358395880225478'></div>
+                <div id='adfox_16358395880225478_$newsId'></div>
                 <script>
                 window.yaContextCb.push(()=>{
                     Ya.adfoxCode.createScroll({
                     ownerId: 392397,
-                    containerId: 'adfox_16358395880225478',
+                    containerId: 'adfox_16358395880225478_$newsId',
                     params: {
                         pp: 'btuv',
                         ps: 'fftk',

@@ -42,7 +42,7 @@ class NewsService
             $news->text_without_cover=$text;
             $news->save();
         }
-        $news->text_without_cover = $this->newsTextHandler->addBannerAfterFirstParagraph($news->text_without_cover);
+        $news->text_without_cover = $this->newsTextHandler->addBannerAfterFirstParagraph($news);
         return $news;
     }
 

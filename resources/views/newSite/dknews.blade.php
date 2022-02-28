@@ -3,7 +3,7 @@
 <div class=bd>
 			<div class='wrapper maingrid'>
 				<div class=r1>
-				<div id="adfox_163583973105498134"></div>
+					<div id="adfox_163583973105498134"></div>
 					<script>
 						window.yaContextCb.push(()=>{
 							Ya.adfoxCode.createAdaptive({
@@ -20,7 +20,7 @@
 								isAutoReloads: false
 							})
 						})
-					</script>	
+					</script>
 				</div>
 				<div class=cont1>
 					<div class=mainnews>

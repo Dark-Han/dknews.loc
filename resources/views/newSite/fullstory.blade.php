@@ -2,7 +2,7 @@
 @section('main')
 <div class=bd>
 			<div class='wrapper col2grid'>
-				<div class=r1>
+				<!--<div class=r1>
 					<div id="adfox_163583973105498134"></div>
 					<script>
 						window.yaContextCb.push(()=>{
@@ -21,9 +21,13 @@
 							})
 						})
 					</script>
-				</div>
+				</div>-->
 				<div class="newsline">
-					<div class=newsitem>
+					<script>
+						let rectheme = localStorage.getItem("theme");
+						if (rectheme === null && document.body.classList.contains("dark")) rectheme = "dark";					
+					</script>
+					<div class=newsitem id="news_{{$innerNews->id}}">
 						<div class="postIntro">
 							<div class="speedbar">
 								<div class="over">
@@ -52,7 +56,10 @@
 						<div class="divider">
 							<div class="postBody">
 								<div class='newsInfo'>
-									<time class='icon-time'>{{formatDate($innerNews->date_st)}}</time>
+									<div>
+										<time class='icon-time' datetime="{{date_format(date_create($innerNews->date_st),'c')}}">{{formatDate($innerNews->date_st)}}</time>
+										<span class="icon-eye">{{$innerNews->seen}}</span>
+									</div>
 									@if(!is_null($innerNews->author))
 									<div class='author icon-user'><a href=''>{{$innerNews->author->name}}</a></div>
 									@endif
@@ -78,20 +85,27 @@
 										{!!$innerNews->text_without_cover!!}
 									@endif
 								</div>
+								@if($locale==='ru')
+								<div class="subscribe-dk">
+									<a target="_blank" href="https://news.google.com/publications/CAAqBwgKMK66rQswu8XFAw?hl=ru&gl=RU&ceid=RU%3Aru">
+										<span>Подписывайтесь на нас в Google News</span><img class=lazy data-src="/newSite/images/Google_News_icon.svg" src="data:image/gif;base64,R0lGODlhEAAJAIAAAP///wAAACH5BAEAAAEALAAAAAAQAAkAAAIKjI+py+0Po5yUFQA7" alt="Google news icon">
+									</a>
+								</div>
+								@endif
 								<div class="readBlock">
-									<div id="adfox_163613062109763358"></div>
+									<div id="adfox_163613062109763358_{{$innerNews->id}}"></div>
 									<script>
 										window.yaContextCb.push(()=>{
 											Ya.adfoxCode.createScroll({
 												ownerId: 392397,
-												containerId: 'adfox_163613062109763358',
+												containerId: 'adfox_163613062109763358_{{$innerNews->id}}',
 												params: {
 													pp: 'btxy',
 													ps: 'fftk',
 													p2: 'gqqu'
 												},
 												insertionCodeParams: {
-													additionalClasses: [localStorage.getItem("theme")]
+													additionalClasses: [rectheme]
 												}
 											})
 										})
@@ -115,12 +129,12 @@
 										</div>
 									</div>
 									<div class="r2">
-										<div id="adfox_163583996710997574"></div>
+										<div id="adfox_163583996710997574_{{$innerNews->id}}"></div>
 										<script>
 											window.yaContextCb.push(()=>{
 												Ya.adfoxCode.createScroll({
 													ownerId: 392397,
-													containerId: 'adfox_163583996710997574',
+													containerId: 'adfox_163583996710997574_{{$innerNews->id}}',
 													params: {
 														pp: 'btuw',
 														ps: 'fftk',
@@ -148,12 +162,12 @@
 							</div>
 						</div>
 						<div class=r3>
-							<div id="adfox_163584003853345921"></div>
+							<div id="adfox_163584003853345921_{{$innerNews->id}}"></div>
 							<script>
 							window.yaContextCb.push(()=>{
 								Ya.adfoxCode.createScroll({
 								ownerId: 392397,
-								containerId: 'adfox_163584003853345921',
+								containerId: 'adfox_163584003853345921_{{$innerNews->id}}',
 								params: {
 									pp: 'btux',
 									ps: 'fftk',
@@ -170,12 +184,12 @@
 							</script>
 						</div>
 						<div class=rm3>
-							<div id="adfox_163584015916899117"></div>
+							<div id="adfox_163584015916899117_{{$innerNews->id}}"></div>
 							<script>
 							window.yaContextCb.push(()=>{
 								Ya.adfoxCode.createScroll({
 								ownerId: 392397,
-								containerId: 'adfox_163584015916899117',
+								containerId: 'adfox_163584015916899117_{{$innerNews->id}}',
 								params: {
 									pp: 'btuy',
 									ps: 'fftk',
@@ -192,6 +206,81 @@
 							</script>
 						</div>
 					</div>
+<script>
+function loadNext() {
+	var nextPages = [];
+	fetch("//dknews.kz/newSite/nextnews.json").then(function (response){
+		return response.json();
+	}).then(function (data){
+		for(var i = 1; i < 5; i++) {
+			nextPages.push(data[i])
+		}
+		var elem = document.querySelector('.newsline');
+		var infScroll = new InfiniteScroll( elem, {
+			// options
+			path: function() {
+				return nextPages[ this.loadCount ];
+			},
+			append: '.newsitem',
+			historyTitle: true,
+			debug: true
+		});
+		infScroll.on( 'append', function( response, path, items ) {
+			console.log(items);
+			let arrLazy = document.querySelectorAll('.lazy')
+			arrLazy.forEach((v) => {
+				if (v.tagName != 'IMG') {
+					v.style.backgroundImage = 'url('+v.dataset.src+')'
+					v.style.backgroundSize = 'cover'
+					v.classList.remove("lazy");
+				} else {
+					v.src = v.dataset.src
+					v.classList.remove("lazy");
+				}
+			})
+			if (items[0].querySelector('.twitter-tweet')) {
+				if (document.getElementById('twitScript')) {
+					window.twttr.widgets.load();
+				} else {
+					let twt = document.createElement('script');
+					twt.charset = 'utf-8';
+					twt.async = true;
+					twt.id = 'twitScript';
+					twt.src = 'https://platform.twitter.com/widgets.js';
+					let div = document.getElementById('embed_scripts');
+					div.insertBefore(twt, null);
+				}				
+			}
+			if (items[0].querySelector('.instagram-media')) {
+				if (document.getElementById('instScript')) {
+					window.instgrm.Embeds.process();
+				} else {
+					let inst = document.createElement('script');
+					inst.async = true;
+					inst.id = 'instScript';
+					inst.src = '//www.instagram.com/embed.js';
+					let div = document.getElementById('embed_scripts');
+					div.insertBefore(inst, null);
+				}
+			}
+		});
+		infScroll.on( 'history', function() {
+		ga( 'set', 'page', location.pathname );
+		ga( 'send', 'pageview' );
+		yaCounter86238202.hit(location.pathname);
+		//LiveInternet counter
+		new Image().src = "//counter.yadro.ru/hit?r"+
+		escape(document.referrer)+((typeof(screen)=="undefined")?"":
+		";s"+screen.width+"*"+screen.height+"*"+(screen.colorDepth?
+		screen.colorDepth:screen.pixelDepth))+";u"+escape(document.URL)+
+		";h"+escape(document.title.substring(0,150))+
+		";"+Math.random();
+		//LiveInternet			 
+		});
+	});
+}
+loadNext();
+</script>
 				</div>
 			</div>
 		</div>

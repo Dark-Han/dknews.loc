@@ -164,10 +164,9 @@ class CategoryRepository
             });
         } else {
             $category = new \stdClass();
-            $category->name = trans('Все новости');
+            $category->name = trans('list.Все новости');
             $category->slug = 'all';
         }
-
         return $category;
     }
 

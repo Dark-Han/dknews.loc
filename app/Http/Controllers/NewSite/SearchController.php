@@ -11,7 +11,7 @@ class SearchController extends Controller
 {
     public function index(Request $request, SearchRepository $searchRepository, CategoryService $categoryService)
     {
-        $searched = $request->searched;
+        $searched = $request->param;
         $findedNews = $searchRepository->getNewsBy($searched);
         $topNews = $categoryService->getTopNewsBySlug('all');
         
@@ -28,7 +28,7 @@ class SearchController extends Controller
     public function getNewsByPage(Request $request, SearchRepository $searchRepository)
     {
         $categoryNews = $searchRepository->getNewsPerPageBy($request->searched, $request->page);
-        $viewWithNews = view('categoryPagePaginateNews', compact('categoryNews'))->render();
+        $viewWithNews = view('newSite.categoryPagePaginateNews', compact('categoryNews'))->render();
         return response()->json([
             'view' => $viewWithNews
         ]);

@@ -11,8 +11,8 @@ class SearchRepository
     public function getNewsBy(string $searched)
     {
         $news = $this->getGeneratedMainQuery()
-            ->where('title', 'like', "$searched%")
-            ->limit(100)
+            ->where('title', 'like', str_replace('%','\%',$searched)."%")
+            ->limit(102)
             ->orderBy('date_st','DESC')
             ->get();
         return $news;
@@ -20,11 +20,11 @@ class SearchRepository
 
     public function getNewsPerPageBy(string $searched, $page)
     {
-        $offset=100+($page*20);
+        $offset=102+($page*18);
         $news = $this->getGeneratedMainQuery()
-            ->where('title', 'like', "$searched%")
+            ->where('title', 'like', str_replace('%','\%',$searched)."%")
             ->offset($offset)
-            ->limit(20)
+            ->limit(18)
             ->orderBy('date_st','DESC')
             ->get();
         return $news;

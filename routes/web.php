@@ -10,10 +10,6 @@ Route::get('/register','AuthController@register');
 Route::get('/admin', 'Admin\MainController@index')->middleware('auth:api');
 Route::get('/admin/{any}', 'Admin\MainController@index')->where('any', '.*')->middleware('auth:api');
 
-
-Route::get('/search/getNewsByPage','NewSite\SearchController@getNewsByPage');
-Route::get('/search','NewSite\SearchController@index')->name('searchPage');
-
 Route::get('/about-us','NewSite\SiteInfoController@aboutAs')->name('aboutAsPage');
 Route::get('/contacts','NewSite\SiteInfoController@contacts')->name('contactsPage');
 Route::get('/advertising','NewSite\SiteInfoController@advertising')->name('advertisingPage');
@@ -37,6 +33,9 @@ Route::get('/write-last-most-popular-news-to-json-file','newSite\NewsController@
 Route::middleware([Localization::class])->group(function () {
     //получение новостей по странично
     Route::get('/category/getNewsByPage','NewSite\CategoryController@getNewsByPage');
+
+    Route::get('/{localization}/search/getNewsByPage','NewSite\SearchController@getNewsByPage');
+    Route::get('/{localization}/search','NewSite\SearchController@index')->name('searchPage');
 
     Route::get('/{localization?}','NewSite\IndexController@index')->name('indexPage');
 

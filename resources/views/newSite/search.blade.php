@@ -51,7 +51,13 @@
 								</a>
 								@endforeach
 							</div>
-							<div class=more><span>@lang('list.Показать ещё')</span></div>
+							@if(count($findedNews)==102 OR count($findedNews)==18)
+							<div class=more>
+							<span data-page="1" data-searched='{{$searched}}' onclick='showMoreNews()'>
+								@lang('list.Показать ещё')
+							</span>
+							</div>
+							@endif
 						</div>
 						<div class="aside">
 							<div class='sticky'>
@@ -135,4 +141,34 @@
 				</div>
 			</div>
 		</div>
+
+		<script>
+			async function showMoreNews(){
+				let showMoreButton=event.target
+				let page=Number(event.target.getAttribute('data-page'))
+
+				let searched=event.target.getAttribute('data-searched')
+				
+				let locale="{{$locale}}";
+				let params=new URLSearchParams({
+												page: page,
+												searched: searched
+												})
+				
+				let response = await fetch('/'+locale+'/search/getNewsByPage?'+params)
+												
+				if (response.ok) { 
+					let json = await response.json()
+					if(json.view!==""){
+						showMoreButton.setAttribute('data-page',page+1)
+						document.getElementsByClassName('items')[0].innerHTML+=json.view
+						return
+					}
+						showMoreButton.style.display="none"		
+				} else {
+					alert("Ошибка HTTP: " + response.status);
+				}
+				
+			}
+		</script>
 		@endsection

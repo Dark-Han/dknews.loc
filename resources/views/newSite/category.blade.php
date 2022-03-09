@@ -151,10 +151,12 @@
 
 				let categorySlug=event.target.getAttribute('data-category-slug')
 				
+				let locale="{{$locale}}";
 				let params=new URLSearchParams({
 												page: page,
 												perPage: 18,
-												categorySlug: categorySlug
+												categorySlug: categorySlug,
+												localization:locale
 												})
 				
 				let response = await fetch('/category/getNewsByPage?'+params)

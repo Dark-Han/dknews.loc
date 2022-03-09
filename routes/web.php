@@ -12,15 +12,11 @@ Route::get('/admin/{any}', 'Admin\MainController@index')->where('any', '.*')->mi
 
 
 Route::get('/search/getNewsByPage','NewSite\SearchController@getNewsByPage');
-Route::get('/search/{searched?}','NewSite\SearchController@index')->name('searchPage');
+Route::get('/search','NewSite\SearchController@index')->name('searchPage');
 
 Route::get('/about-us','NewSite\SiteInfoController@aboutAs')->name('aboutAsPage');
 Route::get('/contacts','NewSite\SiteInfoController@contacts')->name('contactsPage');
 Route::get('/advertising','NewSite\SiteInfoController@advertising')->name('advertisingPage');
-
-
-//получение новостей по странично
-Route::get('/category/getNewsByPage','NewSite\CategoryController@getNewsByPage');
 
 Route::get('/china_dayli/parse','ChinaDayliController@parse');
 Route::get('/china_dayli/get_parsed_news','ChinaDayliController@getParsedNews');
@@ -39,6 +35,9 @@ Route::get('/write-last-most-popular-news-to-json-file','newSite\NewsController@
 
 
 Route::middleware([Localization::class])->group(function () {
+    //получение новостей по странично
+    Route::get('/category/getNewsByPage','NewSite\CategoryController@getNewsByPage');
+
     Route::get('/{localization?}','NewSite\IndexController@index')->name('indexPage');
 
     Route::get('/{localization}/newspapers-archive', 'NewSite\NewspapersController@index')->name('newspapersPage');

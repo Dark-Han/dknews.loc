@@ -58,10 +58,10 @@ class NewsService
         ])
             ->orderBy('id', 'DESC');
         if (!empty($searched)) {
-            $news = $news->where('title', 'like', "$searched%")->paginate(100);
+            $news = $news->where('title', 'like', "$searched%")->paginate(15);
             return $news;
         }
-        return $news->paginate(100);
+        return $news->paginate(15);
     }
 
     public function getCategoriesList(){

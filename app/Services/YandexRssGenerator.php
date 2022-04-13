@@ -58,9 +58,6 @@ class YandexRssGenerator{
                     <category>'.$news->{'categoryName_'.$news->language_id}.'</category>
                     <enclosure url="'.$news->cover2.'" type="image/webp"/>     
                     <pubDate>'.date(DATE_RFC822, strtotime($news->date_st)).'</pubDate>
-                    <yandex:full-text>
-                            '.$newsFormattedText.'
-                    </yandex:full-text>
                     <turbo:content>
                     <![CDATA[ '.$news->text.' ]]>
                     </turbo:content>

@@ -259,7 +259,7 @@
 			</div>
 		</div>
 	</div>
-	<script defer src="{{asset('newSite/js/global.min.js?v=2')}}"></script>
+	<script defer src="{{asset('newSite/js/global.min.js?v=3')}}"></script>
 	<!-- <script defer src="{{asset('newSite/js/global.js')}}"></script> -->
     @if(isIndexPage())
     <script defer src="{{asset('newSite/js/main.min.js?v=1')}}"></script>

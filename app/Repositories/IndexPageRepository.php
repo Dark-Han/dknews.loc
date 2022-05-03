@@ -40,7 +40,7 @@ class IndexPageRepository
             if(App::getLocale()==='en' OR App::getLocale()==='cn'){
                 $topNewsCountMustBe = 13;
             }else{
-                $topNewsCountMustBe = 6;
+                $topNewsCountMustBe = 5;
             }
             
             $topNews = $this->getGeneratedQueryFromDispositionIdArr([2])
@@ -81,6 +81,7 @@ class IndexPageRepository
             ->whereIn('news.disposition_id', $dispositionIds)
             ->where('news.language_id', App::getLocale())
             ->where('news.date_st', '<=', now())
+            ->where('news.date_st', '>=', now()->subDays(7))
             ->orderBy('date_st', 'DESC');
         return $query;
     }
@@ -97,7 +98,8 @@ class IndexPageRepository
                 ->select('news.cover2','news.cover1', 'news.title', 'news.seen', 'news.slug', 'news.date_st', "categories.$categorySlug as categorySlug")
                 ->where('news.language_id', App::getLocale())
                 ->orderBy('date_st', 'DESC')
-                ->where('date_st', '<=', now())
+                ->where('news.date_st', '<=', now())
+                ->where('news.date_st', '>=', now()->subDays(7))
                 ->limit(20)
                 ->get();
             return $news;
@@ -112,6 +114,7 @@ class IndexPageRepository
                 ->join('categories', 'news.category_id', '=', 'categories.id')
                 ->select('news.cover2','news.cover1', 'news.title', 'news.seen', 'news.slug', 'news.date_st', "categories.$categorySlug as categorySlug")
                 ->where('news.language_id', App::getLocale())
+                ->where('news.date_st', '<=', now())
                 ->where('date_st', '>=', Carbon::now()->subDays(3))
                 ->orderBy('seen', 'DESC')
                 ->limit(10)

@@ -65,6 +65,13 @@ class IndexPageRepository
      */
     private function getGeneratedQueryFromDispositionIdArr($dispositionIds)
     {
+        if(App::getLocale()==='cn'){
+            $fromDate=now()->subMonth(6);
+        }
+        else{
+            $fromDate=now()->subDays(7);
+        }
+
         $categorySlugColumn = CategoryColumnGenerater::getSlugColumn();
         $categoriesNameColumn = CategoryColumnGenerater::getNameColumn();
         $query = DB::table('news')
@@ -81,7 +88,7 @@ class IndexPageRepository
             ->whereIn('news.disposition_id', $dispositionIds)
             ->where('news.language_id', App::getLocale())
             ->where('news.date_st', '<=', now())
-            ->where('news.date_st', '>=', now()->subDays(7))
+            ->where('news.date_st', '>=', $fromDate)
             ->orderBy('date_st', 'DESC');
         return $query;
     }
@@ -91,7 +98,14 @@ class IndexPageRepository
      */
     public function getNewsFeedSectionNews()
     {
-        $news = cache()->remember("newsFeedSection-1" . App::getLocale(), now()->addMinutes(1), function () {
+        if(App::getLocale()==='cn'){
+            $fromDate=now()->subMonth(6);
+        }
+        else{
+            $fromDate=now()->subDays(7);
+        }
+
+        $news = cache()->remember("newsFeedSection" . App::getLocale(), now()->addMinutes(1), function () use ($fromDate){
             $categorySlug = CategoryColumnGenerater::getSlugColumn();
             $news = DB::table('news')
                 ->join('categories', 'news.category_id', '=', 'categories.id')
@@ -99,7 +113,7 @@ class IndexPageRepository
                 ->where('news.language_id', App::getLocale())
                 ->orderBy('date_st', 'DESC')
                 ->where('news.date_st', '<=', now())
-                ->where('news.date_st', '>=', now()->subDays(7))
+                ->where('news.date_st', '>=', $fromDate)
                 ->limit(20)
                 ->get();
             return $news;
@@ -108,14 +122,21 @@ class IndexPageRepository
     }
 
     public function getMostPopularNewsForLastThreeDays(){
-        $news = cache()->remember("mostPopularNewsForLastThreeDays-1" . App::getLocale(), now()->addMinutes(1), function () {
+        if(App::getLocale()==='cn'){
+            $fromDate=now()->subMonth(6);
+        }
+        else{
+            $fromDate=now()->subDays(3);
+        }
+
+        $news = cache()->remember("mostPopularNewsForLastThreeDays" . App::getLocale(), now()->addMinutes(1), function () use ($fromDate){
             $categorySlug = CategoryColumnGenerater::getSlugColumn();
             $news = DB::table('news')
                 ->join('categories', 'news.category_id', '=', 'categories.id')
                 ->select('news.cover2','news.cover1', 'news.title', 'news.seen', 'news.slug', 'news.date_st', "categories.$categorySlug as categorySlug")
                 ->where('news.language_id', App::getLocale())
                 ->where('news.date_st', '<=', now())
-                ->where('date_st', '>=', Carbon::now()->subDays(3))
+                ->where('date_st', '>=', $fromDate)
                 ->orderBy('seen', 'DESC')
                 ->limit(10)
                 ->get();

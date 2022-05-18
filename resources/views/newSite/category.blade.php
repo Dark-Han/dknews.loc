@@ -47,7 +47,27 @@
 							</div>
 							<h1>{{$category->name}}</h1>
 							<div class="items">
+								@if($category->id===82)
+								<a href="/ru/konstituciya-2022/235223-proekt-zakona-rk-o-vnesenii-izmeneniy-i-dopolneniy-v" class="item">
+									<div><img class="" data-src="https://dknews.kz/storage/news/2022-05/2f80729946e3e2cb20ce3acc790167b3-460px.webp" src="https://dknews.kz/storage/news/2022-05/2f80729946e3e2cb20ce3acc790167b3-460px.webp"></div>
+									<span>ПРОЕКТ Закона РК "О внесении изменений и дополнений в Конституцию Республики Казахстан"</span>
+									<time>13 мая, 20:19</time><i class="icon-eye">1729</i>
+								</a>
+								<a href="/ru/konstituciya-2022/235224-uchastie-kazahstancev-v-upravlenii-gosudarstvom" class="item">
+									<div><img class="" data-src="https://dknews.kz/storage/news/2022-05/109d05502d28034d3713dadba57a3d4c-460px.webp" src="https://dknews.kz/storage/news/2022-05/109d05502d28034d3713dadba57a3d4c-460px.webp"></div>
+									<span>Участие казахстанцев в управлении государством расширится – Ерлан Карин о поправках в Конституцию</span>
+									<time>13 мая, 20:18</time><i class="icon-eye">1648</i>
+								</a>
+								@endif
+								
 								@foreach($categoryNews as $news)
+								
+								@php
+									if(in_array($news->id,[235223,235224])){
+										continue;
+									}
+								@endphp
+								
 								<a href='{{"/$locale/".$news->categorySlug."/".$news->slug}}' class=item>
 									<div><img class="" data-src="{{showCover($news->cover1)}}" src="{{showCover($news->cover1)}}"></div>
 									<span>{{$news->title}}</span>

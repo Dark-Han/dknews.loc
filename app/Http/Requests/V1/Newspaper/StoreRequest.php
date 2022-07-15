@@ -18,6 +18,14 @@ class StoreRequest extends FormRequest
         ];
     }
 
+    public function messages()
+    {
+        return [
+            'newspaper.required'=>'Загрузите газету!',
+            'newspaper.file'=>'Газета должна быть файлом!',
+            'newspaper.mimes'=>'Газета должна быть в pdf формате!'
+        ];
+    }
     public function authorize()
     {
         return true;

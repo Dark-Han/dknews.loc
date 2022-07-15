@@ -47,7 +47,7 @@
 							</div>
 							<h1>{{$category->name}}</h1>
 							<div class="items">
-								@if($category->id===82)
+								@if($category->slug!=='all' && $category->id===82)
 								<a href="/ru/konstituciya-2022/235223-proekt-zakona-rk-o-vnesenii-izmeneniy-i-dopolneniy-v" class="item">
 									<div><img class="" data-src="https://dknews.kz/storage/news/2022-05/2f80729946e3e2cb20ce3acc790167b3-460px.webp" src="https://dknews.kz/storage/news/2022-05/2f80729946e3e2cb20ce3acc790167b3-460px.webp"></div>
 									<span>ПРОЕКТ Закона РК "О внесении изменений и дополнений в Конституцию Республики Казахстан"</span>
@@ -76,7 +76,7 @@
 								@endforeach
 							</div>
 							<div class=more>
-								<span data-page="1" data-category-slug='{{$category->slug}}' onclick='showMoreNews()'>
+								<span data-page="0" data-category-slug='{{$category->slug}}' onclick='showMoreNews()'>
 									@lang('list.Показать ещё')
 								</span>
 							</div>

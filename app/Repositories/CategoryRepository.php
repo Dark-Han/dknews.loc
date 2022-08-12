@@ -56,6 +56,7 @@ class CategoryRepository
             'news.id'
             ,'news.cover1'
             ,'news.cover2'
+            ,'news.cover_initial'
             , 'news.title'
             , 'news.seen'
             , 'news.slug'

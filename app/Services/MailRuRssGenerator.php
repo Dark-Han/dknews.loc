@@ -56,7 +56,7 @@ class MailRuRssGenerator {
                     <link>'.$link.'</link>
                     <pubDate>'.date(DATE_RFC7231, strtotime($news->date_st)).'</pubDate>
                     <mailru:full-text><![CDATA['.$news->text.']]></mailru:full-text>
-                    <enclosure url="'.$news->cover2.'" type="image/jpeg" header=""/>
+                    <enclosure url="'.$news->cover_initial.'" type="image/jpeg" header=""/>
                 </item>
                 ';
         

@@ -17,8 +17,8 @@ class MailRuController{
 
     public function generateJson(IndexPageRepository $indexPageRepository, MailRuJsonGenerator $jsonGenerator){
         $news=$indexPageRepository->getTopNews()->take(4);
-        $json=$jsonGenerator->createDataForJson($news);
-        return response()->json($json);
+        $data=$jsonGenerator->createDataForJson($news);
+        echo json_encode($data);
     }
     
 }

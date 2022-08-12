@@ -21,6 +21,7 @@ Route::get('/china-daily/rss-news','ChinaDayliController@getRss');
 Route::get('/amplifer','AmpliferController@index');
 
 Route::get('/rss/mail-ru','NewSite\MailRuController@generateRss');
+Route::get('/json/mail-ru','NewSite\MailRuController@generateJson');
 
 //предпросмотр
 Route::post('/preview/store','newSite\PreviewController@store');

@@ -151,6 +151,16 @@ function getTruncatedText($text){
     return $text;
 }
 
+function truncateTextByLength($text,$length){
+    if(strlen($text)>$length){
+        $text=preg_replace('/<em\b[^>]*>(.*?)<\/em>/i', '', $text);
+        $text=preg_replace('/\s+?(\S+)?$/', '', mb_substr(strip_tags($text),0,$length));
+        $text=str_replace("\n",'',$text);
+        return $text;
+    }
+    return $text;
+}
+
 function getOgLocaleForMetaTagsFor($locale){
     $ogLocales=[
         'ru'=>'ru_RU',

@@ -82,6 +82,7 @@ class IndexPageRepository
                 , 'news.seen'
                 , 'news.slug'
                 , 'news.date_st'
+                , 'news.language_id'
                 , "categories.$categorySlugColumn as categorySlug"
                 , "categories.$categoriesNameColumn as categoryName"
             )

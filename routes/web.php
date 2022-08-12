@@ -19,8 +19,8 @@ Route::get('/china_dayli/get_parsed_news','ChinaDayliController@getParsedNews');
 Route::get('/china-daily/rss-news','ChinaDayliController@getRss');
 
 Route::get('/amplifer','AmpliferController@index');
-Route::get('/rss/yandex','Rss\YandexController@index');
-Route::get('/rss/google','Rss\GoogleController@index');
+
+Route::get('/rss/mail-ru','NewSite\MailRuController@generateRss');
 
 //предпросмотр
 Route::post('/preview/store','newSite\PreviewController@store');
@@ -38,6 +38,8 @@ Route::middleware([Localization::class])->group(function () {
     Route::get('/{localization}/search','NewSite\SearchController@index')->name('searchPage');
 
     Route::get('/{localization?}','NewSite\IndexController@index')->name('indexPage');
+
+    Route::get('/{localization}/authors/{author}','NewSite\AuthorController@index')->name('authorPage');
 
     Route::get('/{localization}/newspapers-archive', 'NewSite\NewspapersController@index')->name('newspapersPage');
     Route::get('/{localization}/newspapers-archive/{forAllTimeSerialNumber}/{forYearSerialNumber}', 'NewSite\NewspapersController@showSelectedNewspaper');

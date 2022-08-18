@@ -19,6 +19,7 @@ use App\Services\Api\BannerWebService;
 
 use App\Services\Api\ImageHandlers\SimpleImageHandlerService;
 use App\Services\GoogleRssGenerator;
+use App\Services\MailRuRssGenerator;
 use App\Services\RssGenerator;
 use App\Services\YandexRssGenerator;
 
@@ -65,6 +66,7 @@ class DependencyInjectionServiceProvider extends ServiceProvider
                 , new RssGenerator(new CategoryRepository
                                     , new YandexRssGenerator()
                                     , new GoogleRssGenerator()
+                                    , new MailRuRssGenerator
                                 )
             );
         });

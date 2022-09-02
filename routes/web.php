@@ -24,8 +24,8 @@ Route::get('/rss/mail-ru','NewSite\MailRuController@generateRss');
 Route::get('/json/mail-ru','NewSite\MailRuController@generateJson');
 
 //предпросмотр
-Route::post('/preview/store','newSite\PreviewController@store');
-Route::get('/preview/{id}','newSite\PreviewController@index');
+Route::post('/preview/store','NewSite\PreviewController@store');
+Route::get('/preview/{id}','NewSite\PreviewController@index');
 
 //
 Route::get('/write-last-most-popular-news-to-json-file','newSite\NewsController@writeMostPopularNewsToJsonFile');

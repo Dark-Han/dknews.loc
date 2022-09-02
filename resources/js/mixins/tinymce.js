@@ -34,6 +34,7 @@ export default {
             image_description: false,
             image_dimensions: false,
             relative_urls: false,
-            remove_script_host: false
+            remove_script_host: false,
+            default_link_target: '_blank'
         }
     })}

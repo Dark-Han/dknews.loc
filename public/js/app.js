@@ -5206,6 +5206,15 @@ __webpack_require__.r(__webpack_exports__);
             })["catch"](function (error) {});
           }
         });
+        editor.on('ExecCommand', function (e) {
+          if (e.command === 'mceMedia') {
+            var mediaInputs = document.getElementsByClassName('tox-form__controls-h-stack')[1];
+            var widthInput = mediaInputs.getElementsByTagName('input')[0];
+            var heightInput = mediaInputs.getElementsByTagName('input')[1];
+            widthInput.value = 800;
+            heightInput.value = 449;
+          }
+        });
       };
     },
     closeDialog: function closeDialog() {
@@ -110579,7 +110588,8 @@ __webpack_require__.r(__webpack_exports__);
         image_description: false,
         image_dimensions: false,
         relative_urls: false,
-        remove_script_host: false
+        remove_script_host: false,
+        default_link_target: '_blank'
       }
     };
   }

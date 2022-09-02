@@ -745,6 +745,16 @@ export default {
               .catch(function (error) {});
           },
         });
+
+        editor.on('ExecCommand', function(e) {
+          if(e.command==='mceMedia'){
+            let mediaInputs=document.getElementsByClassName('tox-form__controls-h-stack')[1]
+            let widthInput=mediaInputs.getElementsByTagName('input')[0]
+            let heightInput=mediaInputs.getElementsByTagName('input')[1]
+            widthInput.value=800
+            heightInput.value=449
+          }
+        });
       };
     },
     closeDialog() {

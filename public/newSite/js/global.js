@@ -143,9 +143,11 @@ window.addEventListener('load', function () {
 	document.querySelector(".ft .bline .info div span b").innerHTML = new Date().getFullYear();
 });	
 function search(){
-	let searched=document.getElementsByName("search")[0].value
-	let locale=document.getElementsByName("search")[0].dataset.locale
-	window.location.href="/"+locale+"/search?param=" + searched
+	let searched=document.getElementsByName("search")[0].value.trim()
+	if(searched.length>0){
+		let locale=document.getElementsByName("search")[0].dataset.locale
+		window.location.href="/"+locale+"/search?param=" + searched
+	}
 }
 document.getElementsByName("search")[0].addEventListener("keyup", function(event) {
 	if (event.keyCode === 13) {

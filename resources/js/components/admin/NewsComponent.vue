@@ -755,6 +755,13 @@ export default {
             heightInput.value=449
           }
         });
+
+        editor.on('paste', function(e) {
+          setTimeout(function(){
+            editor.dom.setAttrib(editor.dom.select('a'), 'target', '_blank');
+          },500)
+        });
+
       };
     },
     closeDialog() {

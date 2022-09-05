@@ -5215,6 +5215,11 @@ __webpack_require__.r(__webpack_exports__);
             heightInput.value = 449;
           }
         });
+        editor.on('paste', function (e) {
+          setTimeout(function () {
+            editor.dom.setAttrib(editor.dom.select('a'), 'target', '_blank');
+          }, 500);
+        });
       };
     },
     closeDialog: function closeDialog() {

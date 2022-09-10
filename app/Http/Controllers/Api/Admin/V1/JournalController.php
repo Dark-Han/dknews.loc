@@ -20,7 +20,7 @@ class JournalController extends Controller
      */
     public function index()
     {
-        $journals=Journal::with('journalTypes')->get();
+        $journals=Journal::with('journalTypes')->orderBy('release_date','desc')->get();
         return JournalResource::collection($journals);
     }
 

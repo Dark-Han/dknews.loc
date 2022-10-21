@@ -123,7 +123,8 @@
                           ref="newsCover"
                           label="Обложка"
                           @change="coverUploadhandler"
-                          :rules="requiredImage('Обложка')"
+                          :rules="editedItem.cover===null?requiredImage('Обложка'):[]"
+                          :placeholder="newsCoverLabel"
                         ></v-file-input>
                         <v-file-input
                           v-else
@@ -132,7 +133,7 @@
                           ref="newsCover"
                           label="Обложка"
                           @change="coverUploadhandler"
-                          placeholder="Заменить обложку"
+                          :placeholder="newsCoverLabel"
                         ></v-file-input>
 
                         <v-text-field
@@ -325,6 +326,7 @@ export default {
       current: 1,
       total: 0,
     },
+    newsCoverLabel:"",
     searched: "",
     editedItem: {
       title: "",
@@ -410,6 +412,7 @@ export default {
         this.$refs.newsCover.reset();
         this.overlay = false;
         this.previewId = 0;
+        this.newsCoverLabel=''
       }
     },
   },
@@ -551,7 +554,7 @@ export default {
         });
     },
     editItem(item) {
-      console.log(item);
+      this.newsCoverLabel='Заменить обложку'
       this.editedIndex = this.data.indexOf(item);
       this.editedItem = {
         id: item.id,
@@ -611,7 +614,16 @@ export default {
             " КБ",
           4000
         );
+        //если ранее обложка была загружена
+        //то оставляем её название в поле ввода
+        //если ранее обложка не была загружена то очищаем поле ввода
         if (this.editedItem.cover === null) {
+          document.getElementById("newsCover").value = null;
+          this.$refs.newsCover.reset();
+        }else{
+          let newsCoverFileInput=document.getElementById("newsCover")
+          newsCoverFileInput.value = null
+          this.newsCoverLabel='Заменить обложку'
           this.$refs.newsCover.reset();
         }
         return;
@@ -668,6 +680,8 @@ export default {
             " КБ",
           4000
         );
+        document.getElementById("simpleImage").value = null;
+        this.$refs.simpleImage.reset();
         return;
       }
 

@@ -18,7 +18,7 @@
         <meta property="og:image" content="{{asset('newSite/images/dknews_poster.jpg')}}">
         <meta property="og:image:width" content="1280">
         <meta property="og:image:height" content="720">
-        <link rel="stylesheet" href="{{asset('newSite/css/main.min.css?v=1')}}">
+        <link rel="stylesheet" href="{{asset('newSite/css/main.min.css?v=12')}}">
 		<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1716974016020876" crossorigin="anonymous"></script>
     @elseif(isCategoryPage())
         <title>{{$category->name}} - @lang('list.Деловой Казахстан')</title>
@@ -47,9 +47,14 @@
 		<meta property="article:modified_time" content="{{date_format(date_create($innerNews->updated_at),'c')}}">
 		@endif
 		<meta property="og:title" content="{{$innerNews->title}}">
+		<meta property="aiturec:title" content="{{$innerNews->title}}">
 		<meta property="og:description" content="{{$truncatedText}}">
+		<meta property="aiturec:description" content="{{$truncatedText}}">
 		<meta property="og:image" content="{{showCover($innerNews->cover_initial)}}">
-
+		<meta property="aiturec:item_id" content="{{$innerNews->id}}">
+		<meta property="aiturec:image" content="{{showCover($innerNews->cover2)}}">
+		<meta property="aiturec:datetime" content="{{date_format(date_create($innerNews->date_st),'c')}}">
+		<meta property="aiturec:is_article" content="true">
 		@if($innerNews->id>190272)
 		<meta property="og:image:type" content="image/jpg" />
 		@else
@@ -262,10 +267,10 @@
 			</div>
 		</div>
 	</div>
-	<script defer src="{{asset('newSite/js/global.min.js?v=4')}}"></script>
+	<script defer src="{{asset('newSite/js/global.min.js?v=45')}}"></script>
 	<!-- <script defer src="{{asset('newSite/js/global.js')}}"></script> -->
     @if(isIndexPage())
-    <script defer src="{{asset('newSite/js/main.min.js?v=1')}}"></script>
+    <script defer src="{{asset('newSite/js/main.min.js?v=2')}}"></script>
 	<script type="application/ld+json">
 		{
 			 "@context":"http://schema.org",
@@ -335,6 +340,49 @@
 			}
 		}
 	</script>
+<div style='width: 100%; position: fixed; bottom: 0; left: 0; display: flex; justify-content: center; z-index: 98;padding-top:1px;box-shadow: var(--b-10) 0px 0px 16px 4px;background:var(--clr-05)' id='closing'>
+	<div style='position: relative;width:100%;text-align:center;'>
+		<div id="adfox_16626362903703536"></div>
+		<style>
+			#close {box-shadow: 0 8px 16px 0 var(--b-10);background: var(--clr-2); width: 40px; height: 24px; color: #fff; display: none; align-items: center; justify-content: center; position: absolute; top: -24px; right: 0px; z-index: 98;background: var(--clr-05); font-size: 25px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%234b75b8' d='M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z'%3E%3C/path%3E%3C/svg%3E");background-repeat: no-repeat;
+    background-position: center;
+    border-radius: 6px 6px 0 0;
+    background-size: 45%;}
+			@media (min-width: 480px) {
+			  #close {display:none!important;}
+			}
+		</style>
+		<span id='close'></span>
+	</div>
+</div>
+<script>
+if (window.innerWidth < 480) {
+	setTimeout(function () {
+		window.yaContextCb.push(()=>{
+			Ya.adfoxCode.createAdaptive({
+				ownerId: 392397,
+				containerId: 'adfox_16626362903703536',
+				params: {
+					pp: 'i',
+					ps: 'fftk',
+					p2: 'hvft'
+				}
+			}, ['phone'], {
+				tabletWidth: 830,
+				phoneWidth: 480,
+				isAutoReloads: false
+			})
+		})
 
+		const websitebody = document.querySelector('body');
+		websitebody.addEventListener('click', event => {
+			if (event.target.id === 'close') {
+				document.getElementById('closing').style.display = 'none';
+			}
+		})
+		setTimeout(() => document.querySelector('#close').style.display = "flex", 1000);
+	}, 4000);
+}
+</script>
 </body>
 </html>

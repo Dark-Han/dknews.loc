@@ -10,7 +10,7 @@ export default {
             toolbar_location : "auto",
             plugins: [
                 "advlist autolink lists link image charmap print preview anchor",
-                "searchreplace visualblocks code fullscreen",
+                "visualblocks code fullscreen",
                 "insertdatetime media table paste code help wordcount"
             ],
             formats: {

@@ -75,7 +75,7 @@
 										<img src="{{$innerNews->cover_initial}}" alt=''/>
 									</picture>
 									@if(!is_null($innerNews->cover_signature))
-									<span>Фото: {{$innerNews->cover_signature}}</span>
+									<span>@lang('list.Фото'): {{$innerNews->cover_signature}}</span>
 									@endif
 								</div>
 								<div class=text>

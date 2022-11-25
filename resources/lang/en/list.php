@@ -38,7 +38,7 @@ return [
     'Новости'=>'News',
     
     'Последние новости, авторские статьи и аналитические материалы от международного информационного агентства DKnews.kz'=>'Latest news, author’s articles and analytical materials from the international news agency DKnews.kz',
-    'Деловой Казахстан - новости РК и мира на сегодня'=>'Delovoy Kazakhstan - news of the Republic of Kazakhstan and the world for today',
+    'Деловой Казахстан - новости РК и мира на сегодня'=>'Delovoy Kazakhstan - news of the Republic of Kazakhstan and the World for today',
     'Последние новости, авторские статьи и аналитические материалы от международного информационного агентства DKnews.kz'=>'Latest news, author’s articles and analytical materials from the international news agency DKnews.kz',
     'Последние новости из категории'=>'Latest news from category',
     'Настройки'=>'Settings',

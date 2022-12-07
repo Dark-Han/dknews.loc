@@ -76,7 +76,9 @@ class IndexPageRepository
         $categoriesNameColumn = CategoryColumnGenerater::getNameColumn();
         $query = DB::table('news')
             ->join('categories', 'news.category_id', '=', 'categories.id')
-            ->select('news.cover2'
+            ->select(
+                'news.id'
+                ,'news.cover2'
                 , 'news.cover1'
                 , 'news.title'
                 , 'news.seen'

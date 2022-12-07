@@ -19,7 +19,8 @@ class MailRuJsonGenerator {
                                 . "/" . $item->slug;
             
             if($i<2){
-                $data['news'][$i]['img_retina']=$this->truncateImage($item->cover1,'image'.($i+1));
+                $truncatedImagePath=$this->truncateImage($item->cover1,'image'.($i+1));
+                $data['news'][$i]['img_retina']=$truncatedImagePath.'?id='.$item->id;
             }
 
             // $data['news'][$i]['title']=truncateTextByLength($item->title,75);

@@ -29,7 +29,7 @@ function formatDate($newsDate)
         AND $currentDate['year']===$formattedNewsDate['year']
         )
     {
-        return 'Сегодня, '.date('H:i',strtotime($newsDate)); 
+        return trans('list.Сегодня').', '.date('H:i',strtotime($newsDate)); 
     }
 
     if($currentDate['month']>$formattedNewsDate['month']

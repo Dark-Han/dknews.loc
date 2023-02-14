@@ -46,6 +46,32 @@ class IndexPageService{
         return $data;
     }
 
+    public function getAllViewDataInEnglishLanguage(){
+        $data['topNews'] = $this->indexPageRepository->getTopNews();
+        $data['newsFeedSectionNews'] = $this->indexPageRepository->getNewsFeedSectionNews();
+        $data['mostPopularNewsForLastThreeDays'] = $this->indexPageRepository->getMostPopularNewsForLastThreeDays();
+
+        $data['chinaDayliRss']=empty(cache('china_dayli_rss_parsed_news'))?['news'=>[]]:cache('china_dayli_rss_parsed_news');
+        $data['mediaPartnersForNewSite'] = $this->indexPageRepository->mediaPartners();
+
+        $data['pageTitle'] = trans('list.Новости Казахстана и мира, экономики и политики, бизнеса и финансов | DKNews');
+
+        return $data;
+    }
+
+    public function getAllViewDataInChineseLanguage(){
+        $data['topNews'] = $this->indexPageRepository->getTopNews();
+        $data['newsFeedSectionNews'] = $this->indexPageRepository->getNewsFeedSectionNews();
+        $data['mostPopularNewsForLastThreeDays'] = $this->indexPageRepository->getMostPopularNewsForLastThreeDays();
+        
+        $data['chinaDayliRss']=empty(cache('china_dayli_rss_parsed_news'))?['news'=>[]]:cache('china_dayli_rss_parsed_news');
+        $data['mediaPartnersForNewSite'] = $this->indexPageRepository->mediaPartners();
+
+        $data['pageTitle'] = trans('list.Новости Казахстана и мира, экономики и политики, бизнеса и финансов | DKNews');
+
+        return $data;
+    }
+
 }
 
 ?>

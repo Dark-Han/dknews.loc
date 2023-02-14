@@ -65,8 +65,10 @@ class IndexController extends Controller
             $viewData=$indexPageService->getAllViewData();
         }else if(App::getLocale()==='kz'){
             $viewData=$indexPageService->getAllViewDataInKazakhLanguage();
-        }else{
-            $viewData=$indexPageService->getAllViewData();
+        }else if(App::getLocale()=='en'){
+            $viewData=$indexPageService->getAllViewDataInEnglishLanguage();
+        }else if(App::getLocale()=='cn'){
+            $viewData=$indexPageService->getAllViewDataInChineseLanguage();
         }
         
         return view('newSite.dknews',$viewData);

@@ -260,6 +260,17 @@ class IndexPageRepository
         return $journal;
     }
 
+    public function getOneBeltOneWayJournal(){
+        $journal = cache()->remember("oneBeltOneWay-" . App::getLocale(), now()->addMinutes(60), function () {
+            $journal = Journal::where('journal_type_id', 3)
+                ->orderBy('id', 'DESC')
+                ->first();
+            return $journal;
+        });
+
+        return $journal;
+    }
+
     public function getWindowToChinaCategory(){
         // return $this->categoriesWithNews
         //     ->where('id', 19)->first();

@@ -22,6 +22,8 @@ class IndexPageService{
         $data['silkAndRoadNews'] = $this->indexPageRepository->getSilkRoadNews();
         $data['silkAndRoadJournal'] = $this->indexPageRepository->getSilkAndRoadJournal();
         $data['beltAndRoadJournal'] = $this->indexPageRepository->getBeltAndRoadJournal();
+        $data['oneBeltOneWay']=$this->indexPageRepository->getOneBeltOneWayJournal();
+
         $data['windowToChinaCategory'] = $this->indexPageRepository->getWindowToChinaCategory();
         $data['readInTheIssueCategory'] = $this->indexPageRepository->getReadInTheIssueCategory();
 

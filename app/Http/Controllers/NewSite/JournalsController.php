@@ -26,13 +26,19 @@ class JournalsController extends Controller
             ->orderBy('id', 'DESC')
             ->paginate(18);
         }
+        else if($request->type=='one-belt-one-way'){
+            $title='Архив журнала';
+            $journals=Journal::where('journal_type_id',3)
+            ->orderBy('id','DESC')
+            ->paginate(18);
+        }
         else{
             abort('Запрашиваемая страница не найдена!');
         }
 
         $type=$request->type;
         $topNews=$categoryRepository->getTopNewsBySlug('all');
-
+        
         return view('newSite.journals', compact(
                 'journals',
                 'title',
@@ -48,7 +54,11 @@ class JournalsController extends Controller
             $type = 2;
         } else if ($request->type === 'belt-and-road') {
             $type = 1;
-        } else {
+        } 
+        else if($request->type==='one-belt-one-way'){
+            $type=3;
+        }
+        else {
             abort(404);
         }
 

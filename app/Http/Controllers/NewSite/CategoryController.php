@@ -11,7 +11,6 @@ class CategoryController extends Controller
 {
     public function index(Request $request, CategoryService $categoryService){
         $viewData=$categoryService->getAllViewDataBySlug($request->categorySlug);
-
         $viewData['pageTitle']=$viewData['category']->name.' | DKNews';
 
         return view('newSite.category', $viewData);

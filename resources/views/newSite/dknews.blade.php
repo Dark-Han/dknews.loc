@@ -85,7 +85,7 @@
 									<time>{{formatDate($news->date_st)}}</time><i class="icon-eye">{{$news->seen}}</i>
 								</a>
 							</li>
-							@endforeach						
+							@endforeach
 						</ul>
 						<div class=more>
 							<span>@lang('list.Больше новостей')</span>
@@ -123,7 +123,7 @@
 									<time>{{formatDate($news->date_st)}}</time><i class="icon-eye">{{$news->seen}}</i>
 								</a>
 							</li>
-							@endforeach						
+							@endforeach
 						</ul>
 						<div class=btns>
 							<a class="icon-file" href='/{{$locale}}/{{$lastNewspaperLink}}'>@lang('list.Свежий выпуск')</a>
@@ -142,14 +142,30 @@
 									<span>{{$news->title}}</span>
 									<time>{{formatDate($news->date_st)}}</time><i class="icon-eye">{{$news->seen}}</i>
 								</a>
-							</li>	
-							@endforeach				
+							</li>
+							@endforeach
 						</ul>
 					</div>
-						<div class=jblock>
-							<h3>@lang('list.Ежемесячные журналы')</h3>
+						<div class=jblock style="display: flex;flex-direction: column;justify-content: center;">
+							<h3>@lang('list.Ежемесячный журнал')</h3>
+							@if(!is_null($oneBeltOneWay))
 							<div class=journals>
 								<div class=sr_journals>
+									<a class=poster href='/{{$locale}}/journals/one-belt-one-way/{{$oneBeltOneWay->for_all_time_serial_number}}/{{$oneBeltOneWay->for_year_serial_number}}'>
+										<img class='lazy' data-src='{{showCover($oneBeltOneWay->cover)}}' alt='@lang("list.Обложка журнала")'/>
+									</a>
+									<div class=info>
+										<img class='jlogo lazy' data-src="{{asset('newSite/images/obow.svg')}}" alt='@lang("list.Один пояс - Один путь")'/>
+										<div class=btns>
+											<a class="icon-file" href='/{{$locale}}/journals/one-belt-one-way/{{$oneBeltOneWay->for_all_time_serial_number}}/{{$oneBeltOneWay->for_year_serial_number}}'>
+												@lang('list.Свежий выпуск')
+											</a>
+											<a class="icon-archive" href='{{"/$locale/journals/one-belt-one-way"}}'>@lang('list.Архив')</a>
+										</div>
+									</div>
+								</div>
+								<a target="_blank" href="https://rus.yidaiyilu.gov.cn/gjdw.htm" style="display: block;width: 100%;padding: 16px;"><img class="lazy" data-src="https://dknews.kz/newSite/images/k2.jpg" style="width: 100%;"></a>
+								<!--<div class=sr_journals>
 									<a class=poster href='/{{$locale}}/journals/silk-and-road/{{$silkAndRoadJournal->for_all_time_serial_number}}/{{$silkAndRoadJournal->for_year_serial_number}}'>
 										<img class='lazy' data-src='{{showCover($silkAndRoadJournal->cover)}}' alt='@lang("list.Обложка журнала")'/>
 									</a>
@@ -176,8 +192,9 @@
 											<a class=icon-archive href='{{"/$locale/journals/belt-and-road"}}'>@lang('list.Архив')</a>
 										</div>
 									</div>
-								</div>
+								</div>-->
 							</div>
+							@endif
 						</div>
 				</div><!--Шелковый путь-->
 				<div class=cont5>
@@ -197,7 +214,7 @@
 					</div>
 				</div><!--Окно в Китай-->
 				@endif
-				
+
 				@if($locale==='kz')
 				<div class=cont3>
 					<div class=dkpaper>
@@ -211,7 +228,7 @@
 									<time>{{formatDate($news->date_st)}}</time><i class="icon-eye">{{$news->seen}}</i>
 								</a>
 							</li>
-							@endforeach						
+							@endforeach
 						</ul>
 					</div>
 				</div><!--Деловой Казахстан-->
@@ -232,7 +249,7 @@
 					</div>
 				</div>
 				@endif
-				
+
 				<div class=r3>
 					<div id="adfox_163584003853345921"></div>
 					<script>
@@ -278,8 +295,31 @@
 					})
 					</script>
 				</div>
-
+				<style>
+				.bricks_logo .logo_w {display:none;}
+				.bricks_logo .logo_b {display:block;}
+				.dark .bricks_logo .logo_b {display:none!important;}
+				.dark .bricks_logo .logo_w {display:block!important;}
+				</style>
 				<div class=cont6>
+					<div class=cont6>
+						<div class=hline>
+							<a class='hlogo bricks_logo' href='https://tvbrics.com/'>
+								<img class='logo_b lazy' data-src='https://dknews.kz/newSite/images/brics_b.svg' alt='China Daily'/>
+								<img class='logo_w lazy' style="display:none;" data-src='https://dknews.kz/newSite/images/brics_w.svg' alt='China Daily'/>
+							</a>
+							<ul class=chinadaily>
+                                @foreach($tvbricksNews as $tvNews)
+								<li>
+									<a target="_blank" href="{{$tvNews['link']}}">
+										<div><img class='lazy' data-src="{{$tvNews['image']}}"/></div>
+										<span>{{$tvNews['title']}}</span>
+									</a>
+								</li>
+                                @endforeach
+							</ul>
+						</div>
+					</div>
 					<div class=hline>
 						<a class=hlogo href='https://www.chinadaily.com.cn/'><img class='lazy' data-src='{{asset("newSite/images/china_daily_logo.svg")}}' alt='China Daily'/></a>
 						<ul class=chinadaily>
@@ -308,5 +348,5 @@
 				<div class=cont9></div><!--Видео-->
 				<div class=cont10></div><!--Фондовый рынок-->
 			</div>
-		</div>	
-		@endsection	
+		</div>
+		@endsection

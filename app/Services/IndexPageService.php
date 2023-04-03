@@ -3,14 +3,17 @@
 namespace App\Services;
 
 use App\Repositories\IndexPageRepository;
+use App\Services\tvbricks\TvbricksService;
 
 class IndexPageService{
 
     private $indexPageRepository;
+    private $tvbricksService;
 
-    public function __construct()
+    public function __construct(IndexPageRepository $indexPageRepository,TvbricksService $tvbricksService)
     {
-        $this->indexPageRepository=new IndexPageRepository();
+        $this->indexPageRepository=$indexPageRepository;
+        $this->tvbricksService=$tvbricksService;
     }
 
     public function getAllViewData():array {
@@ -28,9 +31,10 @@ class IndexPageService{
         $data['readInTheIssueCategory'] = $this->indexPageRepository->getReadInTheIssueCategory();
 
         $data['chinaDayliRss']=empty(cache('china_dayli_rss_parsed_news'))?['news'=>[]]:cache('china_dayli_rss_parsed_news');
-        
+        $data['tvbricksNews']=$this->tvbricksService->parse();
+
         $data['pageTitle'] = trans('list.Новости Казахстана и мира, экономики и политики, бизнеса и финансов | DKNews');
-     
+
         return $data;
     }
 
@@ -41,6 +45,7 @@ class IndexPageService{
         $data['xinhuaInKazakh']=$this->indexPageRepository->getXinhuaInKazakh();
         $data['worldsNews']=$this->indexPageRepository->worldsNews();
         $data['chinaDayliRss']=empty(cache('china_dayli_rss_parsed_news'))?['news'=>[]]:cache('china_dayli_rss_parsed_news');
+        $data['tvbricksNews']=$this->tvbricksService->parse();
         $data['mediaPartnersForNewSite'] = $this->indexPageRepository->mediaPartners();
 
         $data['pageTitle'] = trans('list.Новости Казахстана и мира, экономики и политики, бизнеса и финансов | DKNews');
@@ -54,6 +59,7 @@ class IndexPageService{
         $data['mostPopularNewsForLastThreeDays'] = $this->indexPageRepository->getMostPopularNewsForLastThreeDays();
 
         $data['chinaDayliRss']=empty(cache('china_dayli_rss_parsed_news'))?['news'=>[]]:cache('china_dayli_rss_parsed_news');
+        $data['tvbricksNews']=$this->tvbricksService->parse();
         $data['mediaPartnersForNewSite'] = $this->indexPageRepository->mediaPartners();
 
         $data['pageTitle'] = trans('list.Новости Казахстана и мира, экономики и политики, бизнеса и финансов | DKNews');
@@ -65,8 +71,9 @@ class IndexPageService{
         $data['topNews'] = $this->indexPageRepository->getTopNews();
         $data['newsFeedSectionNews'] = $this->indexPageRepository->getNewsFeedSectionNews();
         $data['mostPopularNewsForLastThreeDays'] = $this->indexPageRepository->getMostPopularNewsForLastThreeDays();
-        
+
         $data['chinaDayliRss']=empty(cache('china_dayli_rss_parsed_news'))?['news'=>[]]:cache('china_dayli_rss_parsed_news');
+        $data['tvbricksNews']=$this->tvbricksService->parse();
         $data['mediaPartnersForNewSite'] = $this->indexPageRepository->mediaPartners();
 
         $data['pageTitle'] = trans('list.Новости Казахстана и мира, экономики и политики, бизнеса и финансов | DKNews');

@@ -48,8 +48,8 @@ class IndexController extends Controller
 
         // проверка локализации
         if(
-            $request->localization==='ru' 
-                OR 
+            $request->localization==='ru'
+                OR
                     (
                     !is_null($request->localization)
                     AND
@@ -70,7 +70,7 @@ class IndexController extends Controller
         }else if(App::getLocale()=='cn'){
             $viewData=$indexPageService->getAllViewDataInChineseLanguage();
         }
-        
+
         return view('newSite.dknews',$viewData);
     }
 }

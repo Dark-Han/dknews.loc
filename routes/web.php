@@ -20,7 +20,6 @@ Route::get('/china-daily/rss-news','ChinaDayliController@getRss');
 
 Route::get('/amplifer','AmpliferController@index');
 
-Route::get('/rss/mail-ru','NewSite\MailRuController@generateRss');
 Route::get('/json/mail-ru','NewSite\MailRuController@generateJson');
 
 //предпросмотр
@@ -28,8 +27,9 @@ Route::post('/preview/store','NewSite\PreviewController@store');
 Route::get('/preview/{id}','NewSite\PreviewController@index');
 
 //
-Route::get('/write-last-most-popular-news-to-json-file','newSite\NewsController@writeMostPopularNewsToJsonFile');
+Route::get('/write-last-most-popular-news-to-json-file','NewSite\NewsController@writeMostPopularNewsToJsonFile');
 
+Route::get('/tvbricks/parse-xml','NewSite\TvbricksController@parse');
 
 Route::middleware([Localization::class])->group(function () {
     //получение новостей по странично
@@ -47,7 +47,7 @@ Route::middleware([Localization::class])->group(function () {
 
     Route::get('/{localization}/journals/{type}','NewSite\JournalsController@index')->name('journalsPage');
     Route::get('/{localization}/journals/{type}/{forAllTimeSerialNumber}/{forYearSerialNumber}','NewSite\JournalsController@showSelectedJournal');
-    
+
     Route::get('/{localization}/{categorySlug}','NewSite\CategoryController@index')->name('categoryPage');
 
 

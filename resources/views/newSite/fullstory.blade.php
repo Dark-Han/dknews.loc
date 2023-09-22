@@ -22,6 +22,10 @@
 						})
 					</script>
 				</div>-->
+				<style>
+.rm1 a {border:none;}
+.rm1 a img {margin:auto;}
+				</style>
 		<div class="newsline">
 			<script>
 				let rectheme = localStorage.getItem("theme");
@@ -51,6 +55,21 @@
 							</span>
 						</div>
 					</div>
+					@if($innerNews->category->id===85)
+<style>
+.ffpl {width:200px;margin-top:12px;display:block;}
+.ffpl img {}
+@media (min-width: 1023px) {
+	.ffpl {width:300px;float:right;margin-top:16px;}
+	.ffpl img {}
+}
+</style>
+					<a target=_blank class="ffpl"
+					   href="https://ffin.kz/?utm_source=delovoi_kazakhstan&utm_medium=widget&utm_campaign=Global_mkting_2022_widget_delovoi_kazakhstan">
+						<img class='lazy' data-src="https://dknews.kz/newSite/images/fflogo_new.svg"
+							 src='data:image/gif;base64,R0lGODlhEAAJAIAAAP///wAAACH5BAEAAAEALAAAAAAQAAkAAAIKjI+py+0Po5yUFQA7'>
+					</a>
+					@endif
 					<h1>{{$innerNews->title}}</h1>
 				</div>
 				<div class="divider">
@@ -121,7 +140,7 @@ function loadComm(){
 		ainewsVoice.src = "https://voice.b2b.ainews.kz/widget/build/bundle.js";
 		ainewsVoice.async = true;
 		ainewsVoice.id = "ainewsVoice";
-		document.body.appendChild(ainewsVoice);		
+		document.body.appendChild(ainewsVoice);
 	}
 
 	if (currentTheme === null) {
@@ -147,7 +166,7 @@ function loadComm(){
 			widget_id: '87acc4d8-31eb-41d8-b9f3-e81ee8b2dd5b',
 			targetElement: '#voice_div_{{$innerNews->id}}',
 		});
-	@endif		
+	@endif
 	@if($locale==='ru')
 		window.ainews_voice_settings.push({
 			page_id: '{{$innerNews->id}}',
@@ -328,7 +347,7 @@ function loadComm(){
 											screen.colorDepth : screen.pixelDepth)) + ";u" + escape(document.URL) +
 									";h" + escape(document.title.substring(0, 150)) +
 									";" + Math.random();
-								//LiveInternet			 
+								//LiveInternet
 							});
 						});
 					}

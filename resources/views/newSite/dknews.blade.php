@@ -3,7 +3,8 @@
 <div class=bd>
 			<div class='wrapper maingrid'>
 				<div class=r1>
-					<div id="adfox_163583973105498134"></div>
+					<div id="adfox_163583973105498134" >
+					</div>
 					<script>
 						window.yaContextCb.push(()=>{
 							Ya.adfoxCode.createAdaptive({
@@ -164,8 +165,29 @@
 										</div>
 									</div>
 								</div>
-								<a target="_blank" href="https://rus.yidaiyilu.gov.cn/gjdw.htm" style="display: block;width: 100%;padding: 16px;"><img class="lazy" data-src="https://dknews.kz/newSite/images/k2.jpg" style="width: 100%;"></a>
-								<!--<div class=sr_journals>
+<style>
+@media (min-width: 1023px) {
+	.afr {display: flex;}
+}
+</style>
+<div class=afr >
+	<a href="https://rus.yidaiyilu.gov.cn/sinosure.htm" style="display: block;margin: auto;width: fit-content;"><img class="lazy" data-src="https://dknews.kz/images/banner4.jpg" src="" style="width: 300px;"></a>
+	<a target="_blank" class="xian" href="https://dknews.kz/special/0922.pdf" style="margin: 0 16px;display:block;">
+		<img class="lazy" data-src="https://dknews.kz/special/logo.jpeg" style="width: 100%;" src="">
+		<span style="color: var(--clr-01);font-weight: bold;text-align: center;display: block;">Спецвыпуск газеты «Деловой Казахстан» Медиакорпорации Китая</span>
+	</a>
+</div>
+                                <!--<div>
+                                    <a target="_blank" href="{{asset('special/xian2023.pdf')}}" style="display: block;width: 100%;padding: 16px;"><img class="lazy" data-src="{{asset('special/logo.jpeg')}}" style="width: 100%;"></a>
+                                    <a target="_blank" class="xian" href="{{asset('special/xian2023.pdf')}}"><h3>Спецвыпуск</h3></a>
+                                    <h3 style="font-size: 16px;margin-bottom: 0px">газеты «Деловой Казахстан»</h3>
+                                    <h3 style="font-size: 16px;margin-bottom: 0px">и</h3>
+                                    <h3 style="font-size: 16px">Медиакорпорации Китая</h3>
+									<style>.xian:hover h3{text-decoration: underline;}</style>
+                                </div>-->
+
+
+                                <!--<div class=sr_journals>
 									<a class=poster href='/{{$locale}}/journals/silk-and-road/{{$silkAndRoadJournal->for_all_time_serial_number}}/{{$silkAndRoadJournal->for_year_serial_number}}'>
 										<img class='lazy' data-src='{{showCover($silkAndRoadJournal->cover)}}' alt='@lang("list.Обложка журнала")'/>
 									</a>
@@ -295,13 +317,15 @@
 					})
 					</script>
 				</div>
+				<div class=cont6>
+					<!--
+					
 				<style>
 				.bricks_logo .logo_w {display:none;}
 				.bricks_logo .logo_b {display:block;}
 				.dark .bricks_logo .logo_b {display:none!important;}
 				.dark .bricks_logo .logo_w {display:block!important;}
 				</style>
-				<div class=cont6>
 					<div class=cont6>
 						<div class=hline>
 							<a class='hlogo bricks_logo' href='https://tvbrics.com/'>
@@ -319,7 +343,7 @@
                                 @endforeach
 							</ul>
 						</div>
-					</div>
+					</div>-->
 					<div class=hline>
 						<a class=hlogo href='https://www.chinadaily.com.cn/'><img class='lazy' data-src='{{asset("newSite/images/china_daily_logo.svg")}}' alt='China Daily'/></a>
 						<ul class=chinadaily>

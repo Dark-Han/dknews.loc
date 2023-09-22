@@ -37,31 +37,38 @@
 											@endif
 												<span itemprop="name">@lang('list.Новости')</span>
 											</a>
-										</span> » 
+										</span> »
 										<span itemprop="itemListElement" itemscope itemtype="https://schema.org/ListItem">
 											<meta itemprop="position" content="2">
 												<span itemprop="name">{{$category->name}}</span>
 										</span>
 									</span>
-								</div>	
+								</div>
 							</div>
 							<h1>{{$category->name}}</h1>
 							<div class="items">
 								@foreach($categoryNews as $news)
-								
+
 								@php
 									if(in_array($news->id,[235223,235224])){
 										continue;
 									}
 								@endphp
-								
-								<a href='{{"/$locale/".$news->categorySlug."/".$news->slug}}' class=item>
+
+                        
+
+                                    <a href='{{"/$locale/".$news->categorySlug."/".$news->slug}}' class=item>
 									<div><img class="" data-src="{{showCover($news->cover1)}}" src="{{showCover($news->cover1)}}"></div>
 									<span>{{$news->title}}</span>
 									<time>{{formatDate($news->date_st)}}</time><i class="icon-eye">{{$news->seen}}</i>
 								</a>
 								@endforeach
 							</div>
+							@if($category->name==='Фондовый рынок')
+								<style>
+							.more {display:none!important;}
+							</style>
+							@endif
 							<div class=more>
 								<span data-page="0" data-category-slug='{{$category->slug}}' onclick='showMoreNews()'>
 									@lang('list.Показать ещё')
@@ -157,7 +164,7 @@
 				let page=Number(event.target.getAttribute('data-page'))
 
 				let categorySlug=event.target.getAttribute('data-category-slug')
-				
+
 				let locale="{{$locale}}";
 				let params=new URLSearchParams({
 												page: page,
@@ -165,17 +172,17 @@
 												categorySlug: categorySlug,
 												localization:locale
 												})
-				
+
 				let response = await fetch('/category/getNewsByPage?'+params)
-												
-				if (response.ok) { 
+
+				if (response.ok) {
 					let json = await response.json()
 					showMoreButton.setAttribute('data-page',page+1)
 					document.getElementsByClassName('items')[0].innerHTML+=json.view
 				} else {
 					alert("Ошибка HTTP: " + response.status);
 				}
-				
+
 			}
 		</script>
 		@endsection

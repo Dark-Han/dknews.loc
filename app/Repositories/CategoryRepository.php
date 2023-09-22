@@ -320,6 +320,7 @@ class CategoryRepository
     private function getGeneratedMainQuery()
     {
         $categorySlugColumn = CategoryColumnGenerater::getSlugColumn();
+        $categoryNameColumn = CategoryColumnGenerater::getNameColumn();
         $mainQuery = DB::table('news')
             ->join('categories', 'news.category_id', '=', 'categories.id')
             ->select(
@@ -331,6 +332,7 @@ class CategoryRepository
                 , 'news.slug'
                 , 'news.date_st'
                 , "categories.$categorySlugColumn as categorySlug"
+                , "categories.$categoryNameColumn as categoryName"
             )
             ->where('news.language_id', App::getLocale());
         return $mainQuery;

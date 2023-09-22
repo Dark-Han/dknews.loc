@@ -38,7 +38,7 @@
 		@php
 			$truncatedText=getTruncatedTextForMetaTags($innerNews->text);
 		@endphp
-		<meta name="description" content="{{$truncatedText}}">		
+		<meta name="description" content="{{$truncatedText}}">
 		<meta property="og:type" content="article">
 		<meta property="og:url" content='{{asset("/$locale/".$innerNews->category->slug."/".$innerNews->slug)}}'>
 		<meta property="og:locale" content="{{getOgLocaleForMetaTagsFor($locale)}}">
@@ -64,7 +64,7 @@
 		<meta name="twitter:card" content="summary_large_image">
 		<meta name="twitter:url" content='{{asset("/$locale/".$innerNews->category->slug."/".$innerNews->slug)}}'>
 		<meta name="twitter:image" content="{{showCover($innerNews->cover2)}}">
-		<meta name="twitter:title" content="{{$innerNews->title}}">	
+		<meta name="twitter:title" content="{{$innerNews->title}}">
 		<meta name="twitter:description" content="{{$truncatedText}}">
 		<meta name="robots" content="max-image-preview:large">
 		<meta property="yandex_recommendations_tag" content='{{$locale."_news"}}'/>
@@ -80,9 +80,9 @@
 	<link rel="preconnect dns-prefetch" href="https://www.googletagmanager.com" />
 
 	<link rel="stylesheet" href="{{asset('newSite/css/style.min.css?v=1')}}">
-	
+
 	@if(!isIndexPage())
-	<link rel="stylesheet" href="{{asset('newSite/css/notmain.min.css?v=6')}}">
+	<link rel="stylesheet" href="{{asset('newSite/css/notmain.min.css?v=8')}}">
 	@endif
 
 	<script>window.yaContextCb = window.yaContextCb || []</script>
@@ -112,38 +112,23 @@
 							</g>
 						</svg>
 					</a>
-					<div class=set>
-						<span class='seticon'>
-							<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
-								<path fill="currentColor" d="m482.7 299.28-32.61-18.83a195.17 195.17 0 0 0 0-48.9l32.6-18.83a23.94 23.94 0 0 0 11.05-27.5 247.58 247.58 0 0 0-57.53-99.6 24 24 0 0 0-29.44-4.27l-32.56 18.8a194.13 194.13 0 0 0-42.34-24.49V38.05c0-11.13-7.65-20.8-18.49-23.37a249.75 249.75 0 0 0-114.77 0 24.02 24.02 0 0 0-18.48 23.37v37.61a194.1 194.1 0 0 0-42.34 24.48l-32.56-18.8a24 24 0 0 0-29.44 4.29 247.58 247.58 0 0 0-57.53 99.6 23.94 23.94 0 0 0 11.04 27.5l32.61 18.82a195.17 195.17 0 0 0 0 48.9l-32.6 18.83a23.94 23.94 0 0 0-11.05 27.5 247.58 247.58 0 0 0 57.53 99.6 24 24 0 0 0 29.44 4.27l32.56-18.8a194.08 194.08 0 0 0 42.34 24.49v37.61c0 11.13 7.65 20.8 18.49 23.37a249.75 249.75 0 0 0 114.77 0 24.02 24.02 0 0 0 18.48-23.37v-37.61a194.14 194.14 0 0 0 42.34-24.48l32.56 18.8a24 24 0 0 0 29.44-4.29 247.58 247.58 0 0 0 57.53-99.6 23.94 23.94 0 0 0-11.04-27.5zm-65.48 100.46L370.9 373c-26.99 23.07-36.56 28.87-71.04 41.06v53.48a217.15 217.15 0 0 1-87.74 0v-53.48c-33.62-11.88-43.35-17.4-71.04-41.06l-46.3 26.74a216 216 0 0 1-43.94-75.96l46.33-26.74c-6.53-35.42-6.53-46.64 0-82.08l-46.33-26.74a216.15 216.15 0 0 1 43.93-75.97l46.31 26.76c27.38-23.43 37.07-29.06 71.04-41.07V44.46a216.79 216.79 0 0 1 87.74 0v53.48c33.98 12 43.66 17.64 71.04 41.07l46.3-26.76c19.72 22.1 34.7 48 43.94 75.97l-46.33 26.74c6.53 35.43 6.53 46.65 0 82.08l46.33 26.74a216 216 0 0 1-43.93 75.96zM256 160c-52.94 0-96 43.06-96 96s43.06 96 96 96 96-43.06 96-96-43.06-96-96-96zm0 160c-35.29 0-64-28.71-64-64s28.71-64 64-64 64 28.71 64 64-28.71 64-64 64z"/>
-							</svg>
-						</span>
-						<div class=setcont>
-							<span class=settitle>@lang('list.Настройки')</span>
-							<div class=sitem>
-								<span class='ititle icon-lang'>@lang('list.Язык')</span>
-								<select id=lang onchange="changeLngTo(this.value)">
-									<option value='ru' @if($locale==='ru') selected @endif>Русский</option>
-									<option value='kz' @if($locale==='kz') selected @endif>Қазақша</option>
-									<option value='cn' @if($locale==='cn') selected @endif>中文</option>
-									<option value='en' @if($locale==='en') selected @endif>English</option>
-								</select>
-							</div>
-							<div class=sitem>
-								<span class='ititle icon-theme'>@lang('list.Тема')</span>
-								<select id=theme>
-									<option selected value="default">@lang('list.По умолчанию')</option>
-									<option value="dark" >@lang('list.Тёмная')</option>
-									<option value="light">@lang('list.Светлая')</option>
-								</select>
-							</div>
-							<div class=sitem>
-								<span class='ititle icon-autorenew'>@lang('list.Обновление')</span>
-								<select id=renew>
-									<option selected value='on'>@lang('list.Вкл')</option>
-									<option value='off'>@lang('list.Откл')</option>
-								</select>
-							</div>
+					<style>
+					.lngtop div {margin:16px;}
+					.lngtop select {display: block;background-color: var(--clr-05);height: 24px;margin-left:-25px;color: var(--clr-03);text-align:right}
+					@media (min-width: 1024px) and (max-width: 3280px){
+						.lngtop {margin-right: 32px;}
+						.lngtop div {margin: 16px 0;border-radius: 6px;overflow:hidden;border: 1px solid var(--clr-b05)}
+						.lngtop select {background: var(--clr-06);height:36px;font-size:14px;margin:0;padding-right:4px;}
+					}
+					</style>
+					<div class=lngtop>
+						<div>
+							<select id="lang" onchange="changeLngTo(this.value)">
+								<option value="ru" @if($locale==='ru') selected @endif>RU</option>
+								<option value="kz" @if($locale==='kz') selected @endif>KZ</option>
+								<option value="cn" @if($locale==='cn') selected @endif>中文</option>
+								<option value="en" @if($locale==='en') selected @endif>EN</option>
+							</select>
 						</div>
 					</div>
 				</div>
@@ -178,7 +163,7 @@
 									<svg viewBox="0 0 24 24">
 										<path fill="currentColor" d="M20.49,19l-5.73-5.73C15.53,12.2,16,10.91,16,9.5C16,5.91,13.09,3,9.5,3S3,5.91,3,9.5C3,13.09,5.91,16,9.5,16 c1.41,0,2.7-0.47,3.77-1.24L19,20.49L20.49,19z M5,9.5C5,7.01,7.01,5,9.5,5S14,7.01,14,9.5S11.99,14,9.5,14S5,11.99,5,9.5z"></path>
 										<path d="M0,0h24v24H0V0z" fill="none"></path>
-									</svg>					
+									</svg>
 								</button>
 							</div>
 						</div>
@@ -188,7 +173,11 @@
 						<span class='arrleft icon-angle-left'></span>
 						<div class=gl>
 							@foreach($headerCategories as $category)
-							<a class=icon-caret-right href="/{{"$locale/$category->slug"}}">{{$category->name}}</a>
+                                @if($category->id===85)
+                                    <a class=icon-caret-right href="/{{"$locale/$category->slug"}}">Freedom Broker</a>
+                                @else
+                                    <a class=icon-caret-right href="/{{"$locale/$category->slug"}}">{{$category->name}}</a>
+                                @endif
 							@endforeach
 						</div>
 						<span class='arrright icon-angle-right'></span>
@@ -217,9 +206,29 @@
 					<a style='background: rgb(29 161 242 / 50%);' href='https://twitter.com/dknewskz'><img class='lazy' data-src="{{asset('newSite/images/icons/tw_icon.svg')}}"/></a>
 					<a style='background: rgb(255 0 0 / 50%);' href='https://www.youtube.com/channel/UCBk7JM0aO1u_soOX0ASSAGQ?view_as=subscriber'><img class='lazy' data-src="{{asset('newSite/images/icons/yt_icon.svg')}}"/></a>
 				</div>
-				<div class=mobapp style="opacity:0;height:16px;position:relative;z-index:-1;">
-					<a href='https://play.google.com/store/apps/details?id=com.dknews'><img class='lazy' data-src="{{asset('newSite/images/google_play.svg')}}" alt='Приложение DKNews для Android'/></a>
-					<a href='https://apps.apple.com/us/app/dknews-kz/id1501129337?l=ru&ls=1'><img class='lazy' data-src="{{asset('newSite/images/app_store.svg')}}" alt='Приложение DKNews для iPhone'/></a>
+				<div class=mobapp>
+					<style>
+					@media (max-width: 1023px){.sitem {text-align:center;}.sitem select {margin-top:8px;}}
+					.ititle {color: var(--clr-05);text-transform: uppercase;font-size: 14px;font-weight: bold;margin-right: 8px;}
+					.dark .ititle {color: var(--clr-b);}
+					.ititle:before {margin-right:2px;}
+					.sitem select {font-size: 14px;border-radius: 6px;padding: 0 4px;}
+					</style>
+					<div class="sitem">
+						<span class="ititle icon-theme">@lang('list.Тема')</span>
+						<select id="theme">
+							<option selected value="default">@lang('list.По умолчанию')</option>
+							<option value="dark">@lang('list.Тёмная')</option>
+							<option value="light">@lang('list.Светлая')</option>
+						</select>
+					</div>
+					<div class="sitem">
+						<span class="ititle icon-autorenew">@lang('list.Обновление')</span>
+						<select id="renew">
+							<option selected value="on">@lang('list.Вкл')</option>
+							<option value="off">@lang('list.Откл')</option>
+						</select>
+					</div>
 				</div>
 				<div class='links'>
 					<a href='/about-us'>@lang('list.О проекте')</a>
@@ -269,7 +278,7 @@
 			</div>
 		</div>
 	</div>
-	<script defer src="{{asset('newSite/js/global.min.js?v=46')}}"></script>
+	<script defer src="{{asset('newSite/js/global.min.js?v=47')}}"></script>
 	<!-- <script defer src="{{asset('newSite/js/global.js')}}"></script> -->
     @if(isIndexPage())
     <script defer src="{{asset('newSite/js/main.min.js?v=2')}}"></script>
@@ -278,8 +287,8 @@
 			 "@context":"http://schema.org",
 			 "@type":"Organization",
 			 "name":"DKnews.kz",
-			 "url":"https://dknews.kz",	  
-			 "image":"https://dknews.kz/newSite/images/dknews_poster.jpg",	  
+			 "url":"https://dknews.kz",
+			 "image":"https://dknews.kz/newSite/images/dknews_poster.jpg",
 			 "telephone": "+77272507268",
 			 "email": "info@dknews.kz",
 			 "address": [{
@@ -299,7 +308,7 @@
     @endif
 
 	@if(isNewsPage())
-	<script defer src="{{asset('newSite/js/fullstory.js?v=1')}}"></script>	
+	<script defer src="{{asset('newSite/js/fullstory.js?v=1')}}"></script>
 	<script type="application/ld+json">
 		{
 			"@context": "http://schema.org",

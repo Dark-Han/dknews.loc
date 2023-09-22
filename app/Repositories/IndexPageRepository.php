@@ -42,7 +42,7 @@ class IndexPageRepository
             }else{
                 $topNewsCountMustBe = 5;
             }
-            
+
             $topNews = $this->getGeneratedQueryFromDispositionIdArr([2])
                 ->limit($topNewsCountMustBe)
                 ->get();
@@ -216,7 +216,7 @@ class IndexPageRepository
         return $this->selectCategoryWithNews(20);
     }
 
-    
+
     public function getXinhuaInKazakh(){
         // return $this->categoriesWithNews
         //     ->where('id', 72)->first();
@@ -316,7 +316,7 @@ class IndexPageRepository
                             ->limit(5);
                     }
                 ]);
-                
+
                 if($category->news->isEmpty()){
                     $categories->forget($i);
                 }
@@ -327,7 +327,7 @@ class IndexPageRepository
     }
 
     private function selectCategoryWithNews(int $categoryId){
-        $category = cache()->remember("categoryWithNews-$categoryId", now()->addMinutes(1), function () use ($categoryId){
+//        $category = cache()->remember("categoryWithNews-$categoryId", now()->addMinutes(1), function () use ($categoryId){
         $categoryName = CategoryColumnGenerater::getNameColumn();
         $categorySlug = CategoryColumnGenerater::getSlugColumn();
         $category = Category::
@@ -352,9 +352,9 @@ class IndexPageRepository
                         ])
                 ->where('id',$categoryId)
                 ->first();
-        
-                return $category;
-            });
+
+//                return $category;
+//            });
 
             return $category;
     }

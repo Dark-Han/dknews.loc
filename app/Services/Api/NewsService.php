@@ -144,15 +144,16 @@ class NewsService
                 'cover_signature' => $data['cover_signature'],
                 'date_st' => $data['timestampSt']['date'] . ' ' . $data['timestampSt']['time'],
                 'date_en' => $data['timestampEn']['date'] . ' ' . $data['timestampEn']['time'],
-                'author_id'=>Auth::user()->id
+                'author_id'=>Auth::user()->id,
+                'cover_signature_required'=>$data['cover_signature_required']
             ]);
-            
+
             $this->addToSlugIdColumnFor($news);
-            
+
         DB::commit();
 
             $news->images()->createMany($data['uploadedImages']);
-            
+
             if($data['language_id']==='ru'){
                 $this->rssGenerator->generate();
             }
@@ -206,6 +207,7 @@ class NewsService
         $news->date_st = $data['timestampSt']['date'] . ' ' . $data['timestampSt']['time'];
         $news->date_en = $data['timestampEn']['date'] . ' ' . $data['timestampEn']['time'];
         $news->images()->createMany($data['uploadedImages']);
+        $news->cover_signature_required=$data['cover_signature_required'];
         $news->save();
 
         if($data['language_id']==='ru'){

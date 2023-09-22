@@ -25,7 +25,7 @@ class LayoutService {
             return Link::with('linkTypes')->get();
         });
 
-        $data['categories'] = cache()->remember("layoutCategories2-".App::getLocale(), now()->addMinutes(90), function () {
+        $data['categories'] = cache()->remember("layoutCategories-".App::getLocale(), now()->addMinutes(90), function () {
             $categoryService=new CategoryService();
             return $categoryService->getHeaderCategories();
         });

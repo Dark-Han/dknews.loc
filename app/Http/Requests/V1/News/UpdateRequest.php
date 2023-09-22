@@ -28,7 +28,8 @@ class UpdateRequest extends FormRequest
             'uploadedImages'=>'present|array',
             'uploadedImages.*.path'=>'sometimes|required|string',
             'seen'=>'required|integer',
-            'must_seen'=>'required|integer'
+            'must_seen'=>'required|integer',
+            'cover_signature_required'=>'required|boolean'
         ];
     }
 

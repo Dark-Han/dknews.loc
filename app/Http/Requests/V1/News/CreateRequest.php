@@ -26,7 +26,8 @@ class CreateRequest extends FormRequest
             'uploadedImages'=>'required|array',
             'uploadedImages.*.path'=>'required|string',
             'seen'=>'required|integer',
-            'must_seen'=>'required|integer'
+            'must_seen'=>'required|integer',
+            'cover_signature_required'=>'required|boolean'
         ];
     }
 

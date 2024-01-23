@@ -4,8 +4,11 @@
 			<div class='wrapper maingrid'>
 				<div class=r1>
 					<div id="adfox_163583973105498134" >
+					<a target="_blank" href="https://tickets.kz/avia">
+						<img alt="Tickets.kz" class='lazy' data-src='https://dknews.kz/images/tickets-kz.jpg' title="Авиа билеты на Tickets.kz">
+					</a>
 					</div>
-					<script>
+					<!--<script>
 						window.yaContextCb.push(()=>{
 							Ya.adfoxCode.createAdaptive({
 								ownerId: 392397,
@@ -21,7 +24,7 @@
 								isAutoReloads: false
 							})
 						})
-					</script>
+					</script>-->
 				</div>
 				<div class=cont1>
 					<div class=mainnews>
@@ -165,7 +168,7 @@
 										</div>
 									</div>
 								</div>
-<style>
+<!--<style>
 @media (min-width: 1023px) {
 	.afr {display: flex;}
 }
@@ -176,45 +179,48 @@
 		<img class="lazy" data-src="https://dknews.kz/special/logo.jpeg" style="width: 100%;" src="">
 		<span style="color: var(--clr-01);font-weight: bold;text-align: center;display: block;">Спецвыпуск газеты «Деловой Казахстан» Медиакорпорации Китая</span>
 	</a>
-</div>
-                                <!--<div>
-                                    <a target="_blank" href="{{asset('special/xian2023.pdf')}}" style="display: block;width: 100%;padding: 16px;"><img class="lazy" data-src="{{asset('special/logo.jpeg')}}" style="width: 100%;"></a>
-                                    <a target="_blank" class="xian" href="{{asset('special/xian2023.pdf')}}"><h3>Спецвыпуск</h3></a>
-                                    <h3 style="font-size: 16px;margin-bottom: 0px">газеты «Деловой Казахстан»</h3>
-                                    <h3 style="font-size: 16px;margin-bottom: 0px">и</h3>
-                                    <h3 style="font-size: 16px">Медиакорпорации Китая</h3>
-									<style>.xian:hover h3{text-decoration: underline;}</style>
-                                </div>-->
+</div>-->
+
+{{--								<a href="https://rus.yidaiyilu.gov.cn/zgnj.htm" style="display: block;margin: auto;">--}}
+{{--									<img class="lazy" data-src="https://dknews.kz/images/banner6.jpg" src="" style="width: 100%;display:block;height:auto;">--}}
+{{--								</a>--}}
+{{--                                <div>--}}
+{{--                                    <a target="_blank" href="{{asset('special/xian2023.pdf')}}" style="display: block;width: 100%;padding: 16px;"><img class="lazy" data-src="{{asset('special/logo.jpeg')}}" style="width: 100%;"></a>--}}
+{{--                                    <a target="_blank" class="xian" href="{{asset('special/dyhanie-kitaya.pdf')}}"><h3>Спецвыпуск</h3></a>--}}
+{{--                                    <h3 style="font-size: 16px;margin-bottom: 0px">газеты «Деловой Казахстан»</h3>--}}
+{{--                                    <h3 style="font-size: 16px;margin-bottom: 0px">и</h3>--}}
+{{--                                    <h3 style="font-size: 16px">Медиакорпорации Китая</h3>--}}
+{{--									<style>.xian:hover h3{text-decoration: underline;}</style>--}}
+{{--                                </div>--}}
 
 
-                                <!--<div class=sr_journals>
-									<a class=poster href='/{{$locale}}/journals/silk-and-road/{{$silkAndRoadJournal->for_all_time_serial_number}}/{{$silkAndRoadJournal->for_year_serial_number}}'>
-										<img class='lazy' data-src='{{showCover($silkAndRoadJournal->cover)}}' alt='@lang("list.Обложка журнала")'/>
+                                <div class=sr_journals>
+									<a class=poster href='{{asset('special/dyhanie-kitaya.pdf')}}' target="_blank">
+										<img class='lazy' data-src='https://dknews.kz/special/dyhanie_kitaya_cover.jpg' alt='@lang("list.Обложка журнала")'/>
 									</a>
 									<div class=info>
-										<img class='jlogo lazy' data-src="{{asset('newSite/images/silk-and-road_logo.svg')}}" alt='@lang("list.Шелковый путь: здоровье")'/>
+										<img class='jlogo lazy' data-src="https://dknews.kz/special/logo.jpeg" alt='@lang("list.Шелковый путь: здоровье")'/>
 										<div class=btns>
-											<a class="icon-file" href='/{{$locale}}/journals/silk-and-road/{{$silkAndRoadJournal->for_all_time_serial_number}}/{{$silkAndRoadJournal->for_year_serial_number}}'>
-												@lang('list.Свежий выпуск')
+											<a class="icon-file" href='{{asset('special/dyhanie-kitaya.pdf')}}' target="_blank">
+												Спецвыпуск газеты «Деловой Казахстан» и Медиакорпорации Китая
 											</a>
-											<a class="icon-archive" href='{{"/$locale/journals/silk-and-road"}}'>@lang('list.Архив')</a>
 										</div>
 									</div>
 								</div>
-								<div class=sr_journals>
-									<a class=poster href='/{{$locale}}/journals/belt-and-road/{{$beltAndRoadJournal->for_all_time_serial_number}}/{{$beltAndRoadJournal->for_year_serial_number}}'>
-										<img class='lazy' data-src='{{showCover($beltAndRoadJournal->cover)}}' alt='@lang("list.Обложка журнала")'/>
-									</a>
-									<div class=info>
-										<img class='jlogo lazy' data-src="{{asset('newSite/images/belt-and-road_logo.svg')}}" alt='@lang("list.Belt & Road: на шелковом пути")'/>
-										<div class=btns>
-											<a class=icon-file href='/{{$locale}}/journals/belt-and-road/{{$beltAndRoadJournal->for_all_time_serial_number}}/{{$beltAndRoadJournal->for_year_serial_number}}'>
-												@lang('list.Свежий выпуск')
-											</a>
-											<a class=icon-archive href='{{"/$locale/journals/belt-and-road"}}'>@lang('list.Архив')</a>
-										</div>
-									</div>
-								</div>-->
+{{--								<div class=sr_journals>--}}
+{{--									<a class=poster href='/{{$locale}}/journals/belt-and-road/{{$beltAndRoadJournal->for_all_time_serial_number}}/{{$beltAndRoadJournal->for_year_serial_number}}'>--}}
+{{--										<img class='lazy' data-src='{{showCover($beltAndRoadJournal->cover)}}' alt='@lang("list.Обложка журнала")'/>--}}
+{{--									</a>--}}
+{{--									<div class=info>--}}
+{{--										<img class='jlogo lazy' data-src="{{asset('newSite/images/belt-and-road_logo.svg')}}" alt='@lang("list.Belt & Road: на шелковом пути")'/>--}}
+{{--										<div class=btns>--}}
+{{--											<a class=icon-file href='/{{$locale}}/journals/belt-and-road/{{$beltAndRoadJournal->for_all_time_serial_number}}/{{$beltAndRoadJournal->for_year_serial_number}}'>--}}
+{{--												@lang('list.Свежий выпуск')--}}
+{{--											</a>--}}
+{{--											<a class=icon-archive href='{{"/$locale/journals/belt-and-road"}}'>@lang('list.Архив')</a>--}}
+{{--										</div>--}}
+{{--									</div>--}}
+{{--								</div>--}}
 							</div>
 							@endif
 						</div>
@@ -319,7 +325,7 @@
 				</div>
 				<div class=cont6>
 					<!--
-					
+
 				<style>
 				.bricks_logo .logo_w {display:none;}
 				.bricks_logo .logo_b {display:block;}

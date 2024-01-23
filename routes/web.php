@@ -5,7 +5,7 @@ use Illuminate\Support\Facades\Route;
 
 //Админка
 Route::get('/login','AuthController@login')->name('login');
-Route::get('/register','AuthController@register');
+//Route::get('/register','AuthController@register');
 
 Route::get('/admin', 'Admin\MainController@index')->middleware('auth:api');
 Route::get('/admin/{any}', 'Admin\MainController@index')->where('any', '.*')->middleware('auth:api');

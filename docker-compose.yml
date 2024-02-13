@@ -38,3 +38,13 @@ services:
       MYSQL_DATABASE: dknews
     ports:
       - '3306:3306'
+
+  npm:
+    image: node:10.24.1-alpine3.10
+    working_dir: /app
+    volumes:
+      - .:/app
+    entrypoint: /bin/sh
+    ports:
+      - '8000:8000'
+    tty: true

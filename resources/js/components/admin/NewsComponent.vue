@@ -172,15 +172,6 @@
                                                     </v-row>
                                                 </v-radio-group>
 
-                                                <v-col cols="2 foreverSwitch">
-                                                    <v-switch
-                                                        v-model="editedItem.forever"
-                                                        inset
-                                                        label="На вечно"
-                                                    ></v-switch>
-                                                </v-col>
-
-                                                <div v-show="!editedItem.forever">
                                                     <div v-show="showLimitList">
                                                         <p class="radioBtnTitle primary--text">
                                                             Тип лимита
@@ -226,7 +217,6 @@
                             "
                                                         v-if="dialog"
                                                     ></timestamp-component>
-                                                </div>
                                             </v-col>
                                             <v-col cols="12" id="editor">
                                                 <editor-component
@@ -354,7 +344,6 @@ export default {
             must_seen: 0,
             limit_id: 1,
             limit: 0,
-            forever: true,
             cover: null,
             uploadedImages: [],
             cover_signature_required: true
@@ -372,7 +361,6 @@ export default {
             must_seen: 0,
             limit_id: 1,
             limit: 0,
-            forever: true,
             cover: null,
             uploadedImages: [],
             cover_signature_required: true
@@ -589,7 +577,6 @@ export default {
                 text: item.text,
                 seen: item.seen,
                 must_seen: item.must_seen,
-                forever: item.forever,
                 timestampSt: {
                     date: item.date_st,
                     time: item.date_st,
@@ -601,6 +588,7 @@ export default {
                 uploadedImages: [],
                 cover_signature_required: item.cover_signature_required
             };
+            console.log(this.editedItem)
             this.dialog = true;
         },
         setTimestamp(paramName, timestamp) {

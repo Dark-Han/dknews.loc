@@ -19,7 +19,6 @@ class UpdateRequest extends FormRequest
             'cover_signature'=>'nullable',
             'disposition_id'=>'required|integer',
             'language_id'=>'required|string',
-            'forever'=>'required|boolean',
             'limit_id'=>'required|integer',
             'timestampSt.date'=>'required|date_format:Y-m-d',
             'timestampSt.time'=>'required|date_format:H:i',

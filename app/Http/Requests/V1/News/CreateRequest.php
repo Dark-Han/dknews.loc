@@ -17,7 +17,6 @@ class CreateRequest extends FormRequest
             'cover_signature'=>'nullable',
             'language_id'=>'required|string',
             'disposition_id'=>'required|integer',
-            'forever'=>'required|boolean',
             'limit_id'=>'required|integer',
             'timestampSt.date'=>'required|date_format:Y-m-d',
             'timestampSt.time'=>'required|date_format:H:i',

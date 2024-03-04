@@ -136,7 +136,7 @@ class NewsService
                 'seen' => $data['seen'],
                 'must_seen' => $data['must_seen'],
                 'category_id' => $data['category_id'],
-                'forever' => $data['forever'],
+                'forever' => true,
                 'cover1' => $data['cover']['small'],
                 'cover2' => $data['cover']['large'],
                 'cover_initial' => $data['cover']['cover_initial'],
@@ -198,7 +198,7 @@ class NewsService
         $news->limit_id = $data['limit_id'];
         $news->must_seen = $data['must_seen'];
         $news->category_id = $data['category_id'];
-        $news->forever = $data['forever'];
+        $news->forever = true;
         $news->cover1 = $data['cover']['small'];
         $news->cover2 = $data['cover']['large'];
         $news->cover_initial = isset($data['cover']['cover_initial'])?$data['cover']['cover_initial']:null;

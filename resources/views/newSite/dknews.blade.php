@@ -159,7 +159,7 @@
 										<img class='lazy' data-src='{{showCover($oneBeltOneWay->cover)}}' alt='@lang("list.Обложка журнала")'/>
 									</a>
 									<div class=info>
-										<img class='jlogo lazy' data-src="{{asset('newSite/images/obow.svg')}}" alt='@lang("list.Один пояс - Один путь")'/>
+										<img class='jlogo lazy' data-src="{{asset('newSite/images/obow.png')}}" alt='@lang("list.Один пояс - Один путь")'/>
 										<div class=btns>
 											<a class="icon-file" href='/{{$locale}}/journals/one-belt-one-way/{{$oneBeltOneWay->for_all_time_serial_number}}/{{$oneBeltOneWay->for_year_serial_number}}'>
 												@lang('list.Свежий выпуск')

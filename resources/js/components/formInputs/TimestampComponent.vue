@@ -79,81 +79,82 @@
         watch:{
             'timestamp.date':function (val) {
                 this.formattedDate=this.getDateStrToCalendarViewFromStrDevidedByDash(val);
-                this.setTimestamp();
+                this.emitThatTimestampHasBeenSet();
             },
             'timestamp.time':function (val) {
-                this.setTimestamp();
+                this.emitThatTimestampHasBeenSet();
             }
         },
         methods:{
-            setTimestamp(){
+            emitThatTimestampHasBeenSet(){
                 this.$emit('onSetTimestamp',this.timestamp);
             },
             setTimestampWhenComponentCreatedByEditedIndexValue(){
                 if(this.editedIndex>-1){
-                    this.setCurrentDate();
-                    this.setCurrentTime();
-                    this.setTimestamp();
+                    this.setEditedItemDate();
+                    this.setEditedItemTime();
+                    this.emitThatTimestampHasBeenSet();
                 }else{
-                    this.setDefaultDate();
-                    this.setDefaultTime();
-                    this.setTimestamp();
+                    this.setTimestampToNow();
+                    this.emitThatTimestampHasBeenSet();
                 }
             },
             getDateStrToCalendarViewFromDateType(date){
                 if (!date) return null
                 let day = date.getDate()<10?'0'+date.getDate():date.getDate();
-                
+
                 let month=date.getMonth()+1;
                 month = month<10?'0'+month:month;
-                
+
                 let year = date.getFullYear();
-                
+
                 return `${day}.${month}.${year}`;
             },
             getDateStrToCalendarValueFromDateType(date){
                 if (!date) return null
                 let day = date.getDate()<10?'0'+date.getDate():date.getDate();
-    
+
                 let month=date.getMonth()+1;
                 month = month<10?'0'+month:month;
-    
+
                 let year = date.getFullYear();
-                
+
                 return `${year}-${month}-${day}`;
             },
             getDateStrToCalendarViewFromStrDevidedByDash(dateStr){
                 let date=dateStr.split('-');
                 return `${date[2]}.${date[1]}.${date[0]}`;
             },
-            setDefaultDate(){
+            setTimestampToNow(){
+                let aktobeDateTime=new Date().toLocaleString('en', {timeZone: 'Asia/Aqtobe'});
+                let date = new Date(aktobeDateTime)
+                this.setDate(date)
+                this.setTime(date)
+            },
+            setDate(date){
                 if(this.type==='date_en'){
-                    var date=new Date();
                     date.setMonth(date.getMonth() + 2);
                     this.formattedDate=this.getDateStrToCalendarViewFromDateType(date);
                 }else{
-                    var date=new Date();
                     this.formattedDate=this.getDateStrToCalendarViewFromDateType(date);
                 }
-                
+
                 this.timestamp.date=this.getDateStrToCalendarValueFromDateType(date);
             },
-            setDefaultTime(){
-                var date=new Date();
-                
+            setTime(date){
                 this.timestamp.time=(date.getHours()<10?'0'+date.getHours():date.getHours())
                         + ':'
                         + (date.getMinutes() < 10 ? '0' : '')
                         + date.getMinutes();
             },
-            setCurrentDate(){
+            setEditedItemDate(){
                 let date=new Date(this.currentDate.date);
                 this.formattedDate=this.getDateStrToCalendarViewFromDateType(date);
                 this.timestamp.date=this.getDateStrToCalendarValueFromDateType(date);
             },
-            setCurrentTime(){
+            setEditedItemTime(){
                 let date=new Date(this.currentDate.date);
-    
+
                 this.timestamp.time=(date.getHours()<10?'0'+date.getHours():date.getHours())
                         + ':'
                         + (date.getMinutes() < 10 ? '0' : '')

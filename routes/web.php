@@ -2,7 +2,7 @@
 
 use App\Http\Middleware\Localization;
 use Illuminate\Support\Facades\Route;
-
+// test comment from macbook
 //Админка
 Route::get('/login','AuthController@login')->name('login');
 Route::get('/register','AuthController@register');
@@ -47,7 +47,7 @@ Route::middleware([Localization::class])->group(function () {
 
     Route::get('/{localization}/journals/{type}','NewSite\JournalsController@index')->name('journalsPage');
     Route::get('/{localization}/journals/{type}/{forAllTimeSerialNumber}/{forYearSerialNumber}','NewSite\JournalsController@showSelectedJournal');
-    
+
     Route::get('/{localization}/{categorySlug}','NewSite\CategoryController@index')->name('categoryPage');
 
 

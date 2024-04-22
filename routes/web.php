@@ -37,6 +37,7 @@ Route::middleware([Localization::class])->group(function () {
 
     Route::get('/{localization}/search/getNewsByPage','NewSite\SearchController@getNewsByPage');
     Route::get('/{localization}/search','NewSite\SearchController@index')->name('searchPage');
+    Route::get('/{localization}/gsearch','NewSite\SearchController@gindex')->name('searchPage');
 
     Route::get('/{localization?}','NewSite\IndexController@index')->name('indexPage');
 

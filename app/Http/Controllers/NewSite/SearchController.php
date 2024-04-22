@@ -14,12 +14,26 @@ class SearchController extends Controller
         $searched = $request->param;
         $findedNews = $searchRepository->getNewsBy($searched);
         $topNews = $categoryService->getTopNewsBySlug('all');
-        
+
         $title=trans('list.Поиск');
 
         return view('newSite.search', compact(
             'findedNews'
             , 'searched'
+            , 'topNews'
+            , 'title'
+        ));
+    }
+
+    public function gindex(Request $request, CategoryService $categoryService)
+    {
+        $searched = $request->q;
+        $topNews = $categoryService->getTopNewsBySlug('all');
+
+        $title=trans('list.Поиск');
+
+        return view('newSite.gsearch', compact(
+             'searched'
             , 'topNews'
             , 'title'
         ));

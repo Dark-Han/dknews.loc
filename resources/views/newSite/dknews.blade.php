@@ -4,11 +4,8 @@
 			<div class='wrapper maingrid'>
 				<div class=r1>
 					<div id="adfox_163583973105498134" >
-					<a target="_blank" href="https://tickets.kz/avia">
-						<img alt="Tickets.kz" class='lazy' data-src='https://dknews.kz/images/tickets-kz.jpg' title="Авиа билеты на Tickets.kz">
-					</a>
 					</div>
-					<!--<script>
+					<script>
 						window.yaContextCb.push(()=>{
 							Ya.adfoxCode.createAdaptive({
 								ownerId: 392397,
@@ -24,7 +21,7 @@
 								isAutoReloads: false
 							})
 						})
-					</script>-->
+					</script>
 				</div>
 				<div class=cont1>
 					<div class=mainnews>
@@ -159,7 +156,7 @@
 										<img class='lazy' data-src='{{showCover($oneBeltOneWay->cover)}}' alt='@lang("list.Обложка журнала")'/>
 									</a>
 									<div class=info>
-										<img class='jlogo lazy' data-src="{{asset('newSite/images/obow.png')}}" alt='@lang("list.Один пояс - Один путь")'/>
+										<img class='jlogo lazy' data-src="{{asset('newSite/images/obow.png')}}?v=2" alt='@lang("list.Один пояс - Один путь")'/>
 										<div class=btns>
 											<a class="icon-file" href='/{{$locale}}/journals/one-belt-one-way/{{$oneBeltOneWay->for_all_time_serial_number}}/{{$oneBeltOneWay->for_year_serial_number}}'>
 												@lang('list.Свежий выпуск')

@@ -225,16 +225,6 @@ function loadComm(){
 										@endforeach
 									</ul>
 								</div>
-								<style>
-								.adtg {background: var(--clr-b05);padding: 16px;border-radius: 6px;margin:16px;}
-								.adtg span {color: var(--clr-03);font-size: 14px;}
-								.adtg a {color: #4687f4;display: block;margin-top: 8px;}
-								.adtg a:hover {text-decoration:underline;}
-								@media (min-width: 1023px) {
-								.adtg {margin:0px;}
-								}
-								</style>
-								<div class=adtg><span>Телеграм-канал «Нефть и Газ Казахстана. Факты и комментарии». Ежедневные новости с краткими комментариями.</span> <a target="_blank" href="https://t.me/oilgazKZ">Бесплатная подписка.</a></div>
 							</div>
 						</div>
 					</div>

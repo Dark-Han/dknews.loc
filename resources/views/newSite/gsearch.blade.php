@@ -1,5 +1,24 @@
 @extends('newSite.layout')
 @section('main')
+<style>
+.gsc-above-wrapper-area {border-bottom:none!important;}
+.gsc-webResult.gsc-result {border:none!important;}
+#___gcse_0 .gs-visibleUrl-breadcrumb {color:var(--clr-04)!important;margin:4px 0px;}
+#___gcse_0 .gs-visibleUrl-breadcrumb span {color:var(--clr-04)!important;}
+.gs-web-image-box, .gs-promotion-image-box {padding: 3px 0 0 0;margin-right: 16px;width: 90px !important;}
+img.gs-image {
+border: 1px solid var(--b-10) !important;max-width: 90px !important;}
+.gs-result .gs-image, .gs-result .gs-promotion-image {border:none!important;}
+.gsc-webResult.gsc-result {
+    border: none !important;
+    border-bottom: 2px dotted var(--clr-b1) !important;
+    padding: 8px 0 16px 0 !important;
+}
+.gs-webResult .gs-snippet, .gs-fileFormatType {opacity:0.75;font-size:14px;}
+.gs-title:hover {text-decoration:underline;}
+#___gcse_0 .gsc-control-cse .gsc-option-menu-container div{color:#000!important;}
+#___gcse_0 .gs-no-results-result .gs-snippet, .gs-error-result .gs-snippet {color:#000!important;}
+</style>
 		<div class=bd>
 			<div class='wrapper col2grid'>
 				<div class=r1>

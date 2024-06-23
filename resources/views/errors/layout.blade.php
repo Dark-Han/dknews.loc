@@ -31,7 +31,7 @@
 	<link rel="stylesheet" href="{{asset('newSite/css/style.min.css')}}">
 
 	<script>window.yaContextCb = window.yaContextCb || []</script>
-	
+
 </head>
 <body>
 	<script>const prefersDarkScheme=window.matchMedia("(prefers-color-scheme: dark)"),currentTheme=localStorage.getItem("theme"),metaThemeColor=document.querySelector("meta[name=theme-color]");null===currentTheme?prefersDarkScheme.matches&&(document.body.classList.toggle("dark"),metaThemeColor.setAttribute("content","#202124")):"dark"==currentTheme?(document.body.classList.toggle("dark"),metaThemeColor.setAttribute("content","#202124")):(document.body.classList.toggle("light"),metaThemeColor.setAttribute("content","#243754"));</script>
@@ -118,7 +118,7 @@
 									<svg viewBox="0 0 24 24">
 										<path fill="currentColor" d="M20.49,19l-5.73-5.73C15.53,12.2,16,10.91,16,9.5C16,5.91,13.09,3,9.5,3S3,5.91,3,9.5C3,13.09,5.91,16,9.5,16 c1.41,0,2.7-0.47,3.77-1.24L19,20.49L20.49,19z M5,9.5C5,7.01,7.01,5,9.5,5S14,7.01,14,9.5S11.99,14,9.5,14S5,11.99,5,9.5z"></path>
 										<path d="M0,0h24v24H0V0z" fill="none"></path>
-									</svg>					
+									</svg>
 								</button>
 							</div>
 						</div>
@@ -147,7 +147,7 @@
 					<a href="https://dknews.kz/{{$locale}}"><img class="flogo lazy" data-src="https://dknews.kz/newSite/images/dknews_logo_f.svg" src='data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAsAAAADCAQAAADv9j3AAAAAEUlEQVR42mNk4GLAAhhJEgYABfcAIs9+nW8AAAAASUVORK5CYII='></a>
 				@endif
 				<span class=about>
-					<p>@lang('list.Международное информационное агентство «DKNews» зарегистрировано в Министерстве культуры и информации Республики Казахстан. Свидетельство о постановке на учет № 10484-АА выдано 20 января 2010 года.')</p>
+					<p>@lang('list.Международное информационное агентство «DKnews.kz» зарегистрировано в Министерстве культуры и информации Республики Казахстан. Свидетельство о постановке на учет № 10484-АА выдано 20 января 2010 года.')</p>
 				</span>
 				<div class=social>
 					<a style='background: rgb(24 119 242 / 50%);' href='https://www.facebook.com/dknews.kz/'><img class='lazy' data-src="{{asset('newSite/images/icons/fb_icon.svg')}}"/></a>
@@ -172,7 +172,7 @@
 					<div class=bbox>
 					<div class=info>
 						<div>
-							<span>@lang('list.МИА «DKNews»')</span>
+							<span>@lang('list.МИА «DKnews.kz»')</span>
 							<span>© 2006 - <b></b></span>
 						</div>
 					</div>

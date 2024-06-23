@@ -36,7 +36,7 @@ return [
     'Результаты поиска по запросу'=>'Search results for the query',
     'Результаты поиска'=>'Searching results',
     'Новости'=>'News',
-    
+
     'Последние новости, авторские статьи и аналитические материалы от международного информационного агентства DKnews.kz'=>'Latest news, author’s articles and analytical materials from the international news agency DKnews.kz',
     'Деловой Казахстан - новости РК и мира на сегодня'=>'Delovoy Kazakhstan - news of the Republic of Kazakhstan and the World for today',
     'Последние новости, авторские статьи и аналитические материалы от международного информационного агентства DKnews.kz'=>'Latest news, author’s articles and analytical materials from the international news agency DKnews.kz',
@@ -51,7 +51,7 @@ return [
     'Вкл'=>'On',
     'Откл'=>'Off',
     'Новостные разделы'=>'News sections',
-    'Международное информационное агентство «DKNews» зарегистрировано в Министерстве культуры и информации Республики Казахстан. Свидетельство о постановке на учет № 10484-АА выдано 20 января 2010 года.'=>'DKNews International News Agency is registered with the Ministry of Culture and Information of the Republic of Kazakhstan. Registration certificate No. 10484-AA issued on January 20, 2010.',
+    'Международное информационное агентство «DKnews.kz» зарегистрировано в Министерстве культуры и информации Республики Казахстан. Свидетельство о постановке на учет № 10484-АА выдано 20 января 2010 года.'=>'DKNews International News Agency is registered with the Ministry of Culture and Information of the Republic of Kazakhstan. Registration certificate No. 10484-AA issued on January 20, 2010.',
     'О проекте'=>'About us',
     'Сейчас читают'=>'Reading now',
     'Поделиться новостью'=>'Share news',
@@ -72,7 +72,7 @@ return [
     'Сегодня'=>'Today',
     'МЕДИА'=>'МЕДИА',
     'ПАРТНЕРЫ'=>'ПАРТНЕРЫ',
-    'МИА «DKNews»'=>'МИА «DKNews»',
+    'МИА «DKnews.kz»'=>'МИА «DKnews.kz»',
     'Архив'=>'Архив',
 
     'Все новости'=>'All news',

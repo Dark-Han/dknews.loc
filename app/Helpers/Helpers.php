@@ -19,7 +19,7 @@ function formatDate($newsDate)
         'month'=>(int)date('m'),
         'year'=>(int)date('Y')
     ];
-    
+
     if($currentDate['year']>$formattedNewsDate['year']){
         return Date::parse($newsDate)->format('j F Y, H:i');
     }
@@ -29,15 +29,15 @@ function formatDate($newsDate)
         AND $currentDate['year']===$formattedNewsDate['year']
         )
     {
-        return trans('list.Сегодня').', '.date('H:i',strtotime($newsDate)); 
+        return trans('list.Сегодня').', '.date('H:i',strtotime($newsDate));
     }
 
     if($currentDate['month']>$formattedNewsDate['month']
         OR ($currentDate['day']>$formattedNewsDate['day']
-            AND 
+            AND
             $currentDate['month']===$formattedNewsDate['month'])
     ){
-        return Date::parse($newsDate)->format('j F, H:i');   
+        return Date::parse($newsDate)->format('j F, H:i');
     }
 }
 
@@ -189,4 +189,9 @@ function getAdditionalClassForWrapClassDependingOnLocalization(){
         return "cnsite";
     }
 }
+
+function increaseNewsSeenForNTimes($realSeen){
+    return $realSeen*11;
+}
+
 ?>

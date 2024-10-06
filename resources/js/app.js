@@ -59,6 +59,10 @@ const router = new VueRouter({
               {
                   path:"site-info",
                   component:require("./components/admin/SiteInfoComponent.vue").default,
+              },
+              {
+                  path:"authors",
+                  component:require("./components/admin/AuthorComponent.vue").default,
               }
           ]
       }

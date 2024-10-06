@@ -10,7 +10,7 @@
                 size="100"
         ></v-progress-circular>
       </v-overlay>
-      
+
       <v-navigation-drawer v-model="drawer" app clipped class>
         <v-list dense>
           <v-list-item to="/admin/categories">
@@ -37,6 +37,9 @@
           <v-list-item to="/admin/site-info">
             <v-list-item-content>О сайте</v-list-item-content>
           </v-list-item>
+            <v-list-item to="/admin/authors">
+                <v-list-item-content>Авторы</v-list-item-content>
+            </v-list-item>
         </v-list>
       </v-navigation-drawer>
 
@@ -68,13 +71,13 @@ export default {
   }),
 
   created() {},
-  
+
   methods:{
     logout(){
       this.overlay=true;
       axios.post('/api/v1/logout').then(res=>{
         localStorage.removeItem('authToken');
-        
+
         this.overlay=false;
         this.$router.push('/login');
       }).catch(err=>{

@@ -32,9 +32,10 @@ Route::middleware('auth:api')->group(function () {
     Route::delete('v1/news/image', 'Api\Admin\V1\NewsController@deleteImage');
     Route::get('v1/news/categories-list', 'Api\Admin\V1\NewsController@getCategoriesList');
     Route::apiResource('v1/news', 'Api\Admin\V1\NewsController');
-    
+
     Route::apiResource('v1/links', 'Api\Admin\V1\LinkController');
     Route::apiResource('v1/newspapers', 'Api\Admin\V1\NewspaperController');
+    Route::apiResource('v1/authors', 'Api\Admin\V1\AuthorController');
     Route::get('v1/dispositions', 'Api\Admin\V1\DispositionController@index');
     Route::get('v1/limits', 'Api\Admin\V1\LimitController@index');
     Route::get('v1/languages', 'Api\Admin\V1\LanguageController@index');
@@ -51,17 +52,16 @@ Route::middleware('auth:api')->group(function () {
 
     Route::get('v1/site-info/types', 'Api\Admin\V1\SiteInfoTypesController@index');
     Route::apiResource('v1/site-info', 'Api\Admin\V1\SiteInfoController');
-
 });
 
-Route::post('v1/favorites','Api\Mobile\V1\FavoritesController@addNewsToFavorites');
-Route::get('v1/favorites','Api\Mobile\V1\FavoritesController@getFavoriteNewsByDeviceToken');
+Route::post('v1/favorites', 'Api\Mobile\V1\FavoritesController@addNewsToFavorites');
+Route::get('v1/favorites', 'Api\Mobile\V1\FavoritesController@getFavoriteNewsByDeviceToken');
 
 Route::middleware([Localization::class])->group(function () {
-    Route::get('v1/{localization?}','Api\Mobile\V1\IndexPageController@getAllData');
-    Route::get('v1/{localization}/layout','Api\Mobile\V1\LayoutController@getAllData');
-    Route::get('v1/{localization}/{categorySlug}','Api\Mobile\V1\CategoryPageController@getAllData');
-    Route::get('v1/{localization}/{categorySlug}/{newsSlug}','Api\Mobile\V1\NewsPageController@getAllData');
+    Route::get('v1/{localization?}', 'Api\Mobile\V1\IndexPageController@getAllData');
+    Route::get('v1/{localization}/layout', 'Api\Mobile\V1\LayoutController@getAllData');
+    Route::get('v1/{localization}/{categorySlug}', 'Api\Mobile\V1\CategoryPageController@getAllData');
+    Route::get('v1/{localization}/{categorySlug}/{newsSlug}', 'Api\Mobile\V1\NewsPageController@getAllData');
 });
 
 

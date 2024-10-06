@@ -100,6 +100,13 @@
                                                     :rules="requiredList('Категория')"
                                                 ></v-autocomplete>
                                                 <v-autocomplete
+                                                    v-model="editedItem.author_id"
+                                                    item-value="id"
+                                                    item-text="full_name"
+                                                    :items="authors"
+                                                    label="Автор"
+                                                ></v-autocomplete>
+                                                <v-autocomplete
                                                     v-model="editedItem.language_id"
                                                     item-value="id"
                                                     item-text="name"
@@ -172,51 +179,51 @@
                                                     </v-row>
                                                 </v-radio-group>
 
-                                                    <div v-show="showLimitList">
-                                                        <p class="radioBtnTitle primary--text">
-                                                            Тип лимита
-                                                        </p>
-                                                        <v-radio-group v-model="editedItem.limit_id">
-                                                            <v-row>
-                                                                <v-col v-for="(limit, i) in limits" :key="i">
-                                                                    <v-radio
-                                                                        :label="limit.name"
-                                                                        color="success"
-                                                                        hide-details
-                                                                        class="checkboxBtn"
-                                                                        :value="limit.id"
-                                                                    ></v-radio>
-                                                                </v-col>
-                                                            </v-row>
-                                                        </v-radio-group>
-                                                    </div>
-                                                    <v-text-field
-                                                        v-show="showLimit"
-                                                        v-model="editedItem.must_seen"
-                                                        label="Лимит"
-                                                        type="number"
-                                                        min="0"
-                                                    ></v-text-field>
-                                                    <timestamp-component
-                                                        :currentDate="editedItem.timestampSt"
-                                                        :editedIndex="editedIndex"
-                                                        type="date_st"
-                                                        @onSetTimestamp="
+                                                <div v-show="showLimitList">
+                                                    <p class="radioBtnTitle primary--text">
+                                                        Тип лимита
+                                                    </p>
+                                                    <v-radio-group v-model="editedItem.limit_id">
+                                                        <v-row>
+                                                            <v-col v-for="(limit, i) in limits" :key="i">
+                                                                <v-radio
+                                                                    :label="limit.name"
+                                                                    color="success"
+                                                                    hide-details
+                                                                    class="checkboxBtn"
+                                                                    :value="limit.id"
+                                                                ></v-radio>
+                                                            </v-col>
+                                                        </v-row>
+                                                    </v-radio-group>
+                                                </div>
+                                                <v-text-field
+                                                    v-show="showLimit"
+                                                    v-model="editedItem.must_seen"
+                                                    label="Лимит"
+                                                    type="number"
+                                                    min="0"
+                                                ></v-text-field>
+                                                <timestamp-component
+                                                    :currentDate="editedItem.timestampSt"
+                                                    :editedIndex="editedIndex"
+                                                    type="date_st"
+                                                    @onSetTimestamp="
                               setTimestamp('timestampSt', $event)
                             "
-                                                        v-if="dialog"
-                                                    ></timestamp-component>
+                                                    v-if="dialog"
+                                                ></timestamp-component>
 
-                                                    <timestamp-component
-                                                        v-show="showDateEn"
-                                                        :currentDate="editedItem.timestampEn"
-                                                        :editedIndex="editedIndex"
-                                                        type="date_en"
-                                                        @onSetTimestamp="
+                                                <timestamp-component
+                                                    v-show="showDateEn"
+                                                    :currentDate="editedItem.timestampEn"
+                                                    :editedIndex="editedIndex"
+                                                    type="date_en"
+                                                    @onSetTimestamp="
                               setTimestamp('timestampEn', $event)
                             "
-                                                        v-if="dialog"
-                                                    ></timestamp-component>
+                                                    v-if="dialog"
+                                                ></timestamp-component>
                                             </v-col>
                                             <v-col cols="12" id="editor">
                                                 <editor-component
@@ -309,12 +316,14 @@ export default {
         showDateEn: true,
         categories: [],
         dispositions: [],
+        authors: [],
         limits: [],
         languages: [],
         previewId: 0,
         headers: [
             {text: "Действия", value: "actions", sortable: false, width: 20},
             {text: "Заголовок", value: "title", sortable: false},
+            {text: "Автор", value: "author.full_name", sortable: false},
             {text: "Категория", value: "category.name_ru", sortable: false},
             {text: "Расположение", value: "disposition.name", sortable: false},
             {text: "Тип лимита", value: "limit.name", sortable: false},
@@ -346,7 +355,8 @@ export default {
             limit: 0,
             cover: null,
             uploadedImages: [],
-            cover_signature_required: true
+            cover_signature_required: true,
+            author_id: null,
         },
         defaultItem: {
             title: "",
@@ -363,7 +373,8 @@ export default {
             limit: 0,
             cover: null,
             uploadedImages: [],
-            cover_signature_required: true
+            cover_signature_required: true,
+            author_id: null,
         },
     }),
     created() {
@@ -373,6 +384,7 @@ export default {
         this.getLimits();
         this.getLanguages();
         this.setTinymceCustomButtons();
+        this.getAuthors();
     },
     mounted() {
         this.activateEditor();
@@ -459,6 +471,18 @@ export default {
                 .get("/api/v1/news/categories-list")
                 .then((response) => {
                     this.categories = response.data.data;
+                })
+                .catch((error) => {
+                    console.log(error);
+                });
+        },
+        getAuthors() {
+            axios
+                .get("/api/v1/authors")
+                .then((response) => {
+                    let authors = response.data.authors
+                    authors.unshift({id: null, full_name: 'Не выбран'})
+                    this.authors = authors;
                 })
                 .catch((error) => {
                     console.log(error);
@@ -586,9 +610,9 @@ export default {
                     time: item.date_en,
                 },
                 uploadedImages: [],
-                cover_signature_required: item.cover_signature_required
+                cover_signature_required: item.cover_signature_required,
+                author_id: item.author === null ? null : item.author.id
             };
-            console.log(this.editedItem)
             this.dialog = true;
         },
         setTimestamp(paramName, timestamp) {
@@ -665,7 +689,7 @@ export default {
                     this.overlay = false;
                     document.getElementById("newsCover").value = null;
                 })
-                .catch((error)=>{
+                .catch((error) => {
                     console.log(error);
                     this.showSnack(
                         "error",

@@ -79,6 +79,6 @@ class News extends Model
     }
 
     public function author(){
-        return $this->belongsTo('App\User','author_id');
+        return $this->belongsTo('App\Models\Author','author_id');
     }
 }

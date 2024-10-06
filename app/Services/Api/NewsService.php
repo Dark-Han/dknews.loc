@@ -27,21 +27,25 @@ class NewsService
     private $newsTextHandler;
 
     private $rssGenerator;
+
     /**
      * NewsService constructor.
-     * @param iImageHandler $imageHandler
+     * @param  iImageHandler  $imageHandler
      */
-    public function __construct(iImageHandler $coverImageHandler
-                                ,iImageHandler $simpleImageHandler
-                                ,iImageHandler $jpgCoverHandler
-                                ,RssGenerator $rssGenerator
-                                )
-    {
+    public function __construct(
+        iImageHandler $coverImageHandler
+        ,
+        iImageHandler $simpleImageHandler
+        ,
+        iImageHandler $jpgCoverHandler
+        ,
+        RssGenerator $rssGenerator
+    ) {
         $this->coverImageHandler = $coverImageHandler;
-        $this->simpleImageHandler=$simpleImageHandler;
-        $this->jpgCoverHandler=$jpgCoverHandler;
-        $this->newsTextHandler=new NewsTextHandler();
-        $this->rssGenerator=$rssGenerator;
+        $this->simpleImageHandler = $simpleImageHandler;
+        $this->jpgCoverHandler = $jpgCoverHandler;
+        $this->newsTextHandler = new NewsTextHandler();
+        $this->rssGenerator = $rssGenerator;
     }
 
     /**
@@ -54,7 +58,8 @@ class NewsService
             'limit',
             'category' => function ($query) {
                 return $query->select('id', 'name_ru');
-            }
+            },
+            'author'
         ])
             ->orderBy('id', 'DESC');
         if (!empty($searched)) {
@@ -64,41 +69,51 @@ class NewsService
         return $news->paginate(15);
     }
 
-    public function getCategoriesList(){
-        $categories=Category::orderBy('serial_number_web', 'ASC')->get();
-        $categoriesList=[];
+    public function getCategoriesList()
+    {
+        $categories = Category::orderBy('serial_number_web', 'ASC')->get();
+        $categoriesList = [];
 
-        foreach($categories as $category){
-            if($this->isNotEmpty($category->name_ru)){
-                $categoriesList[]=['id'=>$category->id
-                                ,'name_ru'=>$category->name_ru
-                                ];
+        foreach ($categories as $category) {
+            if ($this->isNotEmpty($category->name_ru)) {
+                $categoriesList[] = [
+                    'id' => $category->id
+                    ,
+                    'name_ru' => $category->name_ru
+                ];
                 continue;
             }
-            if($this->isNotEmpty($category->name_kz)){
-                $categoriesList[]=['id'=>$category->id
-                                ,'name_ru'=>$category->name_kz
-                                ];
+            if ($this->isNotEmpty($category->name_kz)) {
+                $categoriesList[] = [
+                    'id' => $category->id
+                    ,
+                    'name_ru' => $category->name_kz
+                ];
                 continue;
             }
-            if($this->isNotEmpty($category->name_en)){
-                $categoriesList[]=['id'=>$category->id
-                                ,'name_ru'=>$category->name_en
-                                ];
+            if ($this->isNotEmpty($category->name_en)) {
+                $categoriesList[] = [
+                    'id' => $category->id
+                    ,
+                    'name_ru' => $category->name_en
+                ];
                 continue;
             }
-            if($this->isNotEmpty($category->name_cn)){
-                $categoriesList[]=['id'=>$category->id
-                                ,'name_ru'=>$category->name_cn
-                                ];
+            if ($this->isNotEmpty($category->name_cn)) {
+                $categoriesList[] = [
+                    'id' => $category->id
+                    ,
+                    'name_ru' => $category->name_cn
+                ];
                 continue;
             }
         }
         return $categoriesList;
     }
 
-    private function isNotEmpty($name){
-        return !empty($name) AND $name!=='null';
+    private function isNotEmpty($name)
+    {
+        return !empty($name) and $name !== 'null';
     }
 
     //подсветка искоемого текста в админке в разделе новостей
@@ -116,49 +131,51 @@ class NewsService
     }
 
     /**
-     * @param array $data
+     * @param  array  $data
      * @return News
      */
     public function create(array $data): News
     {
-        $textWithoutCover=$this->newsTextHandler->deleteCoverFromText($data['text']);
-        $textWithoutCover=$this->newsTextHandler->deleteEmptyHtmlTags($textWithoutCover);
-        $textWithoutCover=$this->newsTextHandler->addLazyLoadingTagForAllImages($textWithoutCover);
+        $textWithoutCover = $this->newsTextHandler->deleteCoverFromText($data['text']);
+        $textWithoutCover = $this->newsTextHandler->deleteEmptyHtmlTags($textWithoutCover);
+        $textWithoutCover = $this->newsTextHandler->addLazyLoadingTagForAllImages($textWithoutCover);
 
         DB::beginTransaction();
-            $news = News::create([
-                'title' => $data['title'],
-                'text' => $data['text'],
-                'text_without_cover' => $textWithoutCover,
-                'language_id' => $data['language_id'],
-                'disposition_id' => $data['disposition_id'],
-                'limit_id' => $data['limit_id'],
-                'seen' => $data['seen'],
-                'must_seen' => $data['must_seen'],
-                'category_id' => $data['category_id'],
-                'forever' => true,
-                'cover1' => $data['cover']['small'],
-                'cover2' => $data['cover']['large'],
-                'cover_initial' => $data['cover']['cover_initial'],
-                'cover_jpg'=>isset($data['cover']['cover_jpg'])?$data['cover']['cover_jpg']:null,
-                'cover_signature' => $data['cover_signature'],
-                'date_st' => $data['timestampSt']['date'] . ' ' . $data['timestampSt']['time'],
-                'date_en' => $data['timestampEn']['date'] . ' ' . $data['timestampEn']['time'],
-                'author_id'=>Auth::user()->id,
-                'cover_signature_required'=>$data['cover_signature_required']
-            ]);
 
-            $this->addToSlugIdColumnFor($news);
+        $news = News::create([
+            'title' => $data['title'],
+            'text' => $data['text'],
+            'text_without_cover' => $textWithoutCover,
+            'language_id' => $data['language_id'],
+            'disposition_id' => $data['disposition_id'],
+            'limit_id' => $data['limit_id'],
+            'seen' => $data['seen'],
+            'must_seen' => $data['must_seen'],
+            'category_id' => $data['category_id'],
+            'forever' => true,
+            'cover1' => $data['cover']['small'],
+            'cover2' => $data['cover']['large'],
+            'cover_initial' => $data['cover']['cover_initial'],
+            'cover_jpg' => isset($data['cover']['cover_jpg']) ? $data['cover']['cover_jpg'] : null,
+            'cover_signature' => $data['cover_signature'],
+            'date_st' => $data['timestampSt']['date'].' '.$data['timestampSt']['time'],
+            'date_en' => $data['timestampEn']['date'].' '.$data['timestampEn']['time'],
+            'creator_id' => Auth::user()->id,
+            'author_id' => $data['author_id'],
+            'cover_signature_required' => $data['cover_signature_required']
+        ]);
+
+        $this->addToSlugIdColumnFor($news);
 
         DB::commit();
 
-            $news->images()->createMany($data['uploadedImages']);
+        $news->images()->createMany($data['uploadedImages']);
 
-            if($data['language_id']==='ru'){
-                $this->rssGenerator->generate();
-            }
+        if ($data['language_id'] === 'ru') {
+            $this->rssGenerator->generate();
+        }
 
-            return $this->getWithRelations($news);
+        return $this->getWithRelations($news);
     }
 
     /**
@@ -179,45 +196,6 @@ class NewsService
     }
 
     /**
-     * @param array $data
-     * @param int $id
-     * @return News
-     */
-    public function update(array $data, int $id): News
-    {
-        $textWithoutCover=$this->newsTextHandler->deleteCoverFromText($data['text']);
-        $textWithoutCover=$this->newsTextHandler->deleteEmptyHtmlTags($textWithoutCover);
-        $textWithoutCover=$this->newsTextHandler->addLazyLoadingTagForAllImages($textWithoutCover);
-
-        $news = News::find($id);
-        $news->title = $data['title'];
-        $news->text = $data['text'];
-        $news->text_without_cover = $textWithoutCover;
-        $news->language_id = $data['language_id'];
-        $news->disposition_id = $data['disposition_id'];
-        $news->limit_id = $data['limit_id'];
-        $news->must_seen = $data['must_seen'];
-        $news->category_id = $data['category_id'];
-        $news->forever = true;
-        $news->cover1 = $data['cover']['small'];
-        $news->cover2 = $data['cover']['large'];
-        $news->cover_initial = isset($data['cover']['cover_initial'])?$data['cover']['cover_initial']:null;
-        $news->cover_jpg=isset($data['cover']['cover_jpg'])?$data['cover']['cover_jpg']:null;
-        $news->cover_signature = $data['cover_signature'];
-        $news->date_st = $data['timestampSt']['date'] . ' ' . $data['timestampSt']['time'];
-        $news->date_en = $data['timestampEn']['date'] . ' ' . $data['timestampEn']['time'];
-        $news->images()->createMany($data['uploadedImages']);
-        $news->cover_signature_required=$data['cover_signature_required'];
-        $news->save();
-
-        if($data['language_id']==='ru'){
-            $this->rssGenerator->generate();
-        }
-
-        return $this->getWithRelations($news);
-    }
-
-    /**
      * @param $news
      * @return News
      */
@@ -235,6 +213,46 @@ class NewsService
     }
 
     /**
+     * @param  array  $data
+     * @param  int  $id
+     * @return News
+     */
+    public function update(array $data, int $id): News
+    {
+        $textWithoutCover = $this->newsTextHandler->deleteCoverFromText($data['text']);
+        $textWithoutCover = $this->newsTextHandler->deleteEmptyHtmlTags($textWithoutCover);
+        $textWithoutCover = $this->newsTextHandler->addLazyLoadingTagForAllImages($textWithoutCover);
+
+        $news = News::find($id);
+        $news->title = $data['title'];
+        $news->text = $data['text'];
+        $news->text_without_cover = $textWithoutCover;
+        $news->language_id = $data['language_id'];
+        $news->disposition_id = $data['disposition_id'];
+        $news->limit_id = $data['limit_id'];
+        $news->must_seen = $data['must_seen'];
+        $news->category_id = $data['category_id'];
+        $news->forever = true;
+        $news->cover1 = $data['cover']['small'];
+        $news->cover2 = $data['cover']['large'];
+        $news->cover_initial = isset($data['cover']['cover_initial']) ? $data['cover']['cover_initial'] : null;
+        $news->cover_jpg = isset($data['cover']['cover_jpg']) ? $data['cover']['cover_jpg'] : null;
+        $news->cover_signature = $data['cover_signature'];
+        $news->date_st = $data['timestampSt']['date'].' '.$data['timestampSt']['time'];
+        $news->date_en = $data['timestampEn']['date'].' '.$data['timestampEn']['time'];
+        $news->images()->createMany($data['uploadedImages']);
+        $news->cover_signature_required = $data['cover_signature_required'];
+        $news->author_id = $data['author_id'];
+        $news->save();
+
+        if ($data['language_id'] === 'ru') {
+            $this->rssGenerator->generate();
+        }
+
+        return $this->getWithRelations($news);
+    }
+
+    /**
      * @param $image
      * @return string
      */
@@ -243,13 +261,16 @@ class NewsService
         return $this->coverImageHandler->put('news', $image);
     }
 
-    public function uploadJpgCover($image):string {
-        return $this->jpgCoverHandler->put('news',$image);
+    public function uploadJpgCover($image): string
+    {
+        return $this->jpgCoverHandler->put('news', $image);
     }
 
-    public function uploadSimpleImage($image):string {
-        return $this->simpleImageHandler->put('news',$image);
+    public function uploadSimpleImage($image): string
+    {
+        return $this->simpleImageHandler->put('news', $image);
     }
+
     /**
      * @param $images
      */

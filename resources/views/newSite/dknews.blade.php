@@ -99,20 +99,32 @@
                     </div>
                 </div>
                 <div class="r2">
-                    <div id="adfox_163583996710997574"></div>
-                    <script>
-                        window.yaContextCb.push(() => {
-                            Ya.adfoxCode.createScroll({
-                                ownerId: 392397,
-                                containerId: 'adfox_163583996710997574',
-                                params: {
-                                    pp: 'btuw',
-                                    ps: 'fftk',
-                                    p2: 'hkav'
-                                }
+                    @php
+                        use Carbon\Carbon;
+
+                        $currentDate = Carbon::now();
+
+                        $compareDate = Carbon::create(2024, 10, 25);
+                    @endphp
+                    @if ($currentDate->greaterThan($compareDate))
+                        <div id="adfox_163583996710997574"></div>
+                        <script>
+                            window.yaContextCb.push(() => {
+                                Ya.adfoxCode.createScroll({
+                                    ownerId: 392397,
+                                    containerId: 'adfox_163583996710997574',
+                                    params: {
+                                        pp: 'btuw',
+                                        ps: 'fftk',
+                                        p2: 'hkav'
+                                    }
+                                })
                             })
-                        })
-                    </script>
+                        </script>
+                    @else
+                        <img alt="" src="{{asset('newSite/images/republic-day.jpg')}}"
+                             style="width: 100%; height: 250px; border: 0px; vertical-align: middle; max-width: 300px;">
+                    @endif
                 </div>
             </div><!--Лента новостей-->
             @if($locale==='ru')
@@ -141,6 +153,128 @@
                         </div>
                     </div>
                 </div><!--Деловой Казахстан-->
+                <style>
+                    .silkway ul li a {
+                        display: block;
+                        position: relative;
+                        overflow: hidden;
+                        margin-bottom: 8px;
+                        border-bottom: 1px solid var(--clr-b05);
+                        padding-bottom: 25px;
+                    }
+
+                    .silkway ul li a div {
+                        padding-top: 56.25%;
+                        position: relative;
+                    }
+
+                    .silkway ul li a img {
+                        width: 100%;
+                        object-fit: cover;
+                        border-radius: 6px;
+                        background: var(--clr-b1);
+                        display: block;
+                        float: none;
+                        height: 100%;
+                        position: absolute;
+                        top: 0;
+                        left: 0;
+                        margin: 0;
+                    }
+
+                    .silkway ul li a span {
+                        font-size: 16px;
+                        color: var(--clr-b);
+                        opacity: 0.85;
+                        line-height: 19px;
+                        font-weight: 700;
+                        display: block;
+                        height: auto;
+                        overflow: hidden;
+                        margin: 8px 0;
+                        text-overflow: ellipsis;
+                        display: -webkit-box !important;
+                        -webkit-line-clamp: 3;
+                        -webkit-box-orient: vertical;
+                    }
+
+                    .silkway ul li a time {
+                        font-size: 12px;
+                        color: var(--clr-b);
+                        opacity: 0.5;
+                        border-right: 1px solid var(--clr-b1);
+                        display: inline-block;
+                        padding-right: 8px;
+                        margin-right: 8px;
+                        line-height: 12px;
+                        position: absolute;
+                        left: 0;
+                        bottom: 8px;
+                        border: 0;
+                    }
+
+                    .silkway ul li a i {
+                        font-size: 12px;
+                        color: var(--clr-b);
+                        font-style: normal;
+                        opacity: 0.5;
+                        position: absolute;
+                        right: 0;
+                        bottom: 8px;
+                    }
+
+                    .silkway ul li:last-child a {
+                        padding-bottom: 25px;
+                    }
+
+                    @media (min-width: 1024px) {
+                        .silkway ul {
+                            display: grid;
+                            grid-template-columns: repeat(6, 1fr);
+                            column-gap: 16px;
+                        }
+
+                        .silkway ul li {
+                            grid-column: 1 / 4;
+                        }
+
+                        .silkway ul li:first-child {
+                            grid-column: 1 / 4;
+                            margin-bottom: 32px;
+                            grid-row: auto;
+                        }
+
+                        .silkway ul li:nth-child(2) {
+                            grid-column: 4 / 7;
+                            margin-bottom: 32px;
+                        }
+
+                        .silkway ul li:nth-last-child(-n+3) {
+                            grid-column: span 2;
+                        }
+
+                        .silkway ul li a {
+                            border: none;
+                        }
+
+                        .silkway ul li a div {
+                            height: auto;
+                            float: none;
+                        }
+
+                        .silkway ul li {
+                            margin-bottom: 16px;
+                        }
+
+                        .silkway ul li {
+                            margin-bottom: 0px;
+                        }
+
+                        .silkway ul li a time, .silkway ul li a i {
+                            bottom: 0;
+                        }
+                    }
+                </style>
                 <div class=cont4>
                     <div class=silkway>
                         <h2>@lang('list.Шёлковый путь')</h2>
@@ -180,6 +314,25 @@
                                         </div>
                                     </div>
                                 </div>
+                                <div class="sr_journals">
+                                    <a class="poster" href="https://dknews.kz/special/mmbook.pdf" target="_blank">
+                                        <img alt="Обложка журнала" class='lazy'
+                                             data-src="https://dknews.kz/special/mmbook.png">
+                                    </a>
+                                    <div class="info">
+										<span
+                                            style="color: var(--clr-03);font-weight: bold;text-transform: uppercase;font-size: 24px;margin-bottom: 8px;display: block;text-align: center;">
+											<a style="color: var(--clr-03);"
+                                               href="https://dknews.kz/ru/chitayte-v-nomere/303096-nezabyvaemye-mgnoveniya-v-podnebesnoy">Мои мгновения<br> в Поднебесной</a>
+										</span>
+                                        <p style="color: var(--clr-b);margin-bottom: 12px;text-align: center;">
+                                            Увлекательное путешествие по культуре и традициям Китая.</p>
+                                        <div class="btns">
+                                            <a class="icon-file" href="https://dknews.kz/special/mmbook.pdf"
+                                               target="_blank">Скачать книгу</a>
+                                        </div>
+                                    </div>
+                                </div>
                                 <!--<style>
                                 @media (min-width: 1023px) {
                                     .afr {display: flex;}
@@ -207,17 +360,17 @@
 
 
                                 <div class=sr_journals>
-                                    <a class=poster href='{{asset('special/dyhanie-kitaya.pdf')}}' target="_blank">
-                                        <img class='lazy' data-src='https://dknews.kz/special/dyhanie_kitaya_cover.jpg'
+                                    <a class=poster href='{{asset('special/ss2709.pdf')}}' target="_blank">
+                                        <img class='lazy' data-src='https://dknews.kz/special/cover2709.png'
                                              alt='@lang("list.Обложка журнала")'/>
                                     </a>
                                     <div class=info>
-                                        <img class='jlogo lazy' data-src="https://dknews.kz/special/logo.jpeg"
-                                             alt='@lang("list.Шелковый путь: здоровье")'/>
+                                        <h3 style="background: #9a1113;margin: 0 16px 16px 16px;color: #fff;">Синьцзян
+                                            сегодня</h3>
                                         <div class=btns>
-                                            <a class="icon-file" href='{{asset('special/dyhanie-kitaya.pdf')}}'
+                                            <a class="icon-file" href='{{asset('special/ss2709.pdf')}}'
                                                target="_blank">
-                                                Спецвыпуск газеты «Деловой Казахстан» и Медиакорпорации Китая
+                                                Спецвыпуск газеты «Деловой Казахстан»
                                             </a>
                                         </div>
                                     </div>
@@ -364,6 +517,7 @@
 										<span>{{$tvNews['title']}}</span>
 									</a>
 								</li>
+
 
                 @endforeach
                 </ul>

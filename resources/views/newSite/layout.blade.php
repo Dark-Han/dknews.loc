@@ -239,7 +239,7 @@
 				<div class=social>
 					<a style='background: rgb(24 119 242 / 50%);' href='https://www.facebook.com/dknews.kz/'><img class='lazy' data-src="{{asset('newSite/images/icons/fb_icon.svg')}}"/></a>
 					<a style='background: rgb(193 53 132 / 50%);' href='https://www.instagram.com/dknews.kz/'><img class='lazy' data-src="{{asset('newSite/images/icons/ig_icon.svg')}}"/></a>
-					<a style='background: rgb(44 165 224 / 50%);' href='https://t.me/dknewskz'><img class='lazy' data-src="{{asset('newSite/images/icons/tg_icon.svg')}}"/></a>
+					<a style='background: rgb(44 165 224 / 50%);' href='https://t.me/dknews_kz'><img class='lazy' data-src="{{asset('newSite/images/icons/tg_icon.svg')}}"/></a>
 					<a style='background: rgb(74 118 168 / 50%);' href='https://vk.com/dknews_kz'><img class='lazy' data-src="{{asset('newSite/images/icons/vk_icon.svg')}}"/></a>
 					<a style='background: rgb(29 161 242 / 50%);' href='https://twitter.com/dknewskz'><img class='lazy' data-src="{{asset('newSite/images/icons/tw_icon.svg')}}"/></a>
 					<a style='background: rgb(255 0 0 / 50%);' href='https://www.youtube.com/channel/UCBk7JM0aO1u_soOX0ASSAGQ?view_as=subscriber'><img class='lazy' data-src="{{asset('newSite/images/icons/yt_icon.svg')}}"/></a>

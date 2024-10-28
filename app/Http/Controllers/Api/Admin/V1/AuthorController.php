@@ -6,6 +6,7 @@ use App\Http\Controllers\Controller;
 use App\Http\Requests\V1\Author\UpdateRequest;
 use App\Models\Author;
 use App\Http\Requests\V1\Author\StoreRequest;
+use Illuminate\Support\Facades\Storage;
 
 class AuthorController extends Controller
 {
@@ -17,7 +18,9 @@ class AuthorController extends Controller
 
     public function store(StoreRequest $request)
     {
-        $author = Author::create($request->validated());
+        $data = $request->validated();
+        $data['avatar'] = Storage::put('/authors/avatars', $request->avatar);
+        $author = Author::create($data);
         return response()->json(compact('author'));
     }
 
@@ -25,6 +28,14 @@ class AuthorController extends Controller
     {
         $author = Author::findOrFail($id);
         $author->full_name = $request->full_name;
+        $author->biography = $request->biography;
+        $author->education = $request->education;
+        $author->certificates_and_awards = $request->certificates_and_awards;
+
+        if ($request->has('avatar')){
+            $author->avatar = Storage::put('/authors/avatars', $request->avatar);
+        }
+
         $author->save();
 
         return response()->json(compact('author'));

@@ -161,6 +161,16 @@
                                                     </v-col>
                                                 </v-row>
 
+                                                <v-combobox
+                                                    v-model="editedItem.tags"
+                                                    label="Теги"
+                                                    multiple
+                                                    small-chips
+                                                    hide-selected
+                                                    clearable
+                                                    tags
+                                                ></v-combobox>
+
                                                 <p class="radioBtnTitle primary--text">Расположение</p>
                                                 <v-radio-group v-model="editedItem.disposition_id">
                                                     <v-row>
@@ -325,6 +335,7 @@ export default {
             {text: "Заголовок", value: "title", sortable: false},
             {text: "Автор", value: "author.full_name", sortable: false},
             {text: "Категория", value: "category.name_ru", sortable: false},
+            {text: "Теги", value: "tags", sortable: false},
             {text: "Расположение", value: "disposition.name", sortable: false},
             {text: "Тип лимита", value: "limit.name", sortable: false},
             {text: "На вечно", value: "foreverStr", sortable: false},
@@ -357,6 +368,7 @@ export default {
             uploadedImages: [],
             cover_signature_required: true,
             author_id: null,
+            tags: [],
         },
         defaultItem: {
             title: "",
@@ -375,6 +387,7 @@ export default {
             uploadedImages: [],
             cover_signature_required: true,
             author_id: null,
+            tags: [],
         },
     }),
     created() {
@@ -611,7 +624,8 @@ export default {
                 },
                 uploadedImages: [],
                 cover_signature_required: item.cover_signature_required,
-                author_id: item.author === null ? null : item.author.id
+                author_id: item.author === null ? null : item.author.id,
+                tags: item.tags.length>0?item.tags.split(","):[]
             };
             this.dialog = true;
         },

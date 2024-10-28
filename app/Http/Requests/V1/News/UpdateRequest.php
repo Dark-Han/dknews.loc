@@ -30,6 +30,7 @@ class UpdateRequest extends FormRequest
             'must_seen' => 'required|integer',
             'cover_signature_required' => 'required|boolean',
             'author_id' => 'nullable|integer',
+            'tags' => 'sometimes|array'
         ];
     }
 

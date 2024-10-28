@@ -59,7 +59,8 @@ class NewsService
             'category' => function ($query) {
                 return $query->select('id', 'name_ru');
             },
-            'author'
+            'author',
+            'tags'
         ])
             ->orderBy('id', 'DESC');
         if (!empty($searched)) {
@@ -167,6 +168,10 @@ class NewsService
 
         $this->addToSlugIdColumnFor($news);
 
+        if (!empty($data['tags'])){
+            $news->tags()->createMany($this->prepareTagsToSaving($data['tags']));
+        }
+
         DB::commit();
 
         $news->images()->createMany($data['uploadedImages']);
@@ -177,10 +182,6 @@ class NewsService
 
         return $this->getWithRelations($news);
     }
-
-    /**
-     * @param $news
-     */
 
     /**
      *Используемый пакет для генерации slug
@@ -197,6 +198,19 @@ class NewsService
 
     /**
      * @param $news
+     */
+
+    private function prepareTagsToSaving(array $tags)
+    {
+        $data = [];
+        foreach ($tags as $tag) {
+            $data[] = ['tag' => $tag];
+        }
+        return $data;
+    }
+
+    /**
+     * @param $news
      * @return News
      */
     private function getWithRelations($news): News
@@ -207,7 +221,8 @@ class NewsService
                 'limit',
                 'category' => function ($query) {
                     return $query->select('id', 'name_ru');
-                }
+                },
+                'tags'
             ]
         );
     }
@@ -244,6 +259,11 @@ class NewsService
         $news->cover_signature_required = $data['cover_signature_required'];
         $news->author_id = $data['author_id'];
         $news->save();
+
+        $news->tags()->delete();
+        if (!empty($data['tags'])){
+            $news->tags()->createMany($this->prepareTagsToSaving($data['tags']));
+        }
 
         if ($data['language_id'] === 'ru') {
             $this->rssGenerator->generate();

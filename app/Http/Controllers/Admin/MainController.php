@@ -8,7 +8,6 @@ class MainController extends Controller
 {
     public function index()
     {
-        dd(111);
         return view('admin.main');
     }
 }

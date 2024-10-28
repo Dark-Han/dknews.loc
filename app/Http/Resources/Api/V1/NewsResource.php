@@ -40,7 +40,10 @@ class NewsResource extends JsonResource
             'cover_initial' => $this->cover_initial,
             'cover_signature' => $this->cover_signature,
             'cover_signature_required' => $this->cover_signature_required,
-            'author' => $this->author
+            'author' => $this->author,
+            'tags' => $this->whenLoaded('tags', function () {
+                return $this->tags->pluck('tag')->implode(',');
+            }),
         ];
     }
 }

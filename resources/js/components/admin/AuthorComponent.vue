@@ -18,7 +18,7 @@
                 <v-toolbar flat color="white">
                     <v-toolbar-title>Авторы</v-toolbar-title>
                     <v-divider class="mx-4" inset vertical></v-divider>
-                    <v-dialog v-model="dialog" max-width="450px">
+                    <v-dialog v-model="dialog" max-width="650px">
                         <template v-slot:activator="{ on }">
                             <v-row>
                                 <v-col cols="8">
@@ -57,6 +57,41 @@
                                                     label="Ф.И.О"
                                                     :rules="requiredText('Ф.И.О')"
                                                 ></v-text-field>
+
+                                                <v-file-input
+                                                    accept="image/png, image/jpeg, image/bmp"
+                                                    prepend-icon="mdi-camera"
+                                                    label="Аватар"
+                                                    :placeholder="coverPlaceHolder"
+                                                    v-model="editedItem.avatar"
+                                                ></v-file-input>
+
+                                                <v-textarea
+                                                    name="input-7-1"
+                                                    label="Биография"
+                                                    v-model="editedItem.biography"
+                                                    rows="3"
+                                                    :counter="500"
+                                                    :rules="requiredText('Биография').concat(maxLength(500))"
+                                                ></v-textarea>
+
+                                                <v-textarea
+                                                    name="input-7-1"
+                                                    label="Образование"
+                                                    v-model="editedItem.education"
+                                                    rows="3"
+                                                    :counter="500"
+                                                    :rules="requiredText('Образование').concat(maxLength(500))"
+                                                ></v-textarea>
+
+                                                <v-textarea
+                                                    name="input-7-1"
+                                                    label="Сертификаты и награды"
+                                                    v-model="editedItem.certificates_and_awards"
+                                                    rows="3"
+                                                    :counter="500"
+                                                    :rules="requiredText('Сертификаты и награды').concat(maxLength(500))"
+                                                ></v-textarea>
                                             </v-col>
                                         </v-row>
                                     </v-form>
@@ -138,19 +173,40 @@ export default {
         headers: [
             {text: "Действия", value: "actions", sortable: false, width: 20},
             {text: "Ф.И.О", value: "full_name", sortable: false},
+            {text: "Биография", value: "biography", sortable: false},
+            {text: "Образование", value: "education", sortable: false},
+            {text: "Сертификаты и награды", value: "certificates_and_awards", sortable: false},
         ],
-        coverUrl: '',
+        avatarUrl: '',
+        coverPlaceHolder: '',
         editedItem: {
             full_name: "",
+            biography: "",
+            education: "",
+            certificates_and_awards: "",
+            avatar: null,
         },
         defaultItem: {
             full_name: "",
+            biography: "",
+            education: "",
+            certificates_and_awards: "",
+            avatar: null,
         },
     }),
     created() {
         this.index();
     },
-    watch: {},
+    watch: {
+        editedIndex(newValue) {
+            if (newValue > -1) {
+                this.editedItem.avatar = null
+                this.coverPlaceHolder = 'Заменить аватар'
+                return
+            }
+            this.coverPlaceHolder = ''
+        },
+    },
     methods: {
         index() {
             axios
@@ -165,8 +221,13 @@ export default {
         },
         store() {
             var validate = this.$refs.form.validate();
+            let formData = this.makeFormDataFrom(this.editedItem)
             if (validate) {
-                axios.post('/api/v1/authors', this.editedItem).then((res) => {
+                axios.post('/api/v1/authors', formData, {
+                    headers: {
+                        'Content-Type': 'multipart/form-data'
+                    }
+                }).then((res) => {
                     this.showSnack("success", "Данные успешно добавлены!");
                     this.data.unshift(res.data.author);
                     this.close();
@@ -179,7 +240,11 @@ export default {
         update() {
             var validate = this.$refs.form.validate();
             if (validate) {
-                axios.post("/api/v1/authors/" + this.editedItem.id + "?_method=PUT", this.editedItem)
+                axios.post("/api/v1/authors/" + this.editedItem.id + "?_method=PUT", this.makeFormDataFrom(this.editedItem), {
+                    headers: {
+                        'Content-Type': 'multipart/form-data'
+                    }
+                })
                     .then((res) => {
                         this.showSnack("success", "Данные успешно изменены!");
                         Object.assign(this.data[this.editedIndex], res.data.author);
@@ -192,7 +257,7 @@ export default {
         },
         deleteItem() {
             axios.post("/api/v1/authors/" + this.editedItem.id + "?_method=DELETE", {
-                cover: this.editedItem.cover
+                avatar: this.editedItem.avatar
             })
                 .then((res) => {
                     this.data.splice(this.editedIndex, 1);

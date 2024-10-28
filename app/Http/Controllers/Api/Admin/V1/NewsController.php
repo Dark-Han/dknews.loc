@@ -9,6 +9,7 @@ use App\Http\Requests\V1\News\ImageUploadRequest;
 use App\Http\Requests\V1\News\UpdateRequest;
 use App\Http\Resources\Api\V1\NewsResource;
 use App\Models\News;
+use App\Models\NewsTag;
 use App\Services\Api\NewspaperService;
 use App\Services\Api\NewsService;
 use App\Services\RssGenerator;
@@ -60,12 +61,14 @@ class NewsController extends Controller
      * @return \Illuminate\Http\JsonResponse
      */
     public function destroy($id,RssGenerator $rssGenerator)
-    {   
+    {
         $news=News::select('language_id')->where('id',$id)->first();
-        
+
         if($news->language_id==='ru'){
             $rssGenerator->generate();
         }
+
+        NewsTag::where('news_id',$id)->delete();
 
         News::destroy($id);
         return response()->json([]);

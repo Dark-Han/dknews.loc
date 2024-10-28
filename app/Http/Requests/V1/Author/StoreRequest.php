@@ -10,6 +10,10 @@ class StoreRequest extends FormRequest
     {
         return [
             'full_name' => 'required|string|max:255',
+            'avatar' => 'required|image',
+            'biography' => 'required|string|max:500',
+            'education' => 'required|string|max:500',
+            'certificates_and_awards' => 'required|string|max:500',
         ];
     }
 
@@ -18,7 +22,22 @@ class StoreRequest extends FormRequest
         return [
             'full_name.required' => 'Ф.И.О не заполнено!',
             'full_name.string' => 'Ф.И.О должен быть строкой!',
-            'full_name.max' => 'Максимальная длинна Ф.И.О 255 символов!'
+            'full_name.max' => 'Максимальная длинна Ф.И.О 255 символов!',
+
+            'biography.required' => 'Биография не заполнена!',
+            'biography.string' => 'Биография должна быть строкой!',
+            'biography.max' => 'Максимальная длинна 255 символов!',
+
+            'education.required' => 'Образование не заполнено!',
+            'education.string' => 'Образование должно быть строкой!',
+            'education.max' => 'Максимальная длинна 255 символов!',
+
+            'certificates_and_awards.required' => '"Сертификаты и награды" не заполнено!',
+            'certificates_and_awards.string' => '"Сертификаты и награды" должен быть строкой!',
+            'certificates_and_awards.max' => 'Максимальная длинна 255 символов!',
+
+            'avatar.required' => 'Загрузите аватар!',
+            'avatar.image' => 'Не верный формат аватар',
         ];
     }
 

@@ -314,7 +314,7 @@
                                         </div>
                                     </div>
                                 </div>
-                                <div class="sr_journals">
+                                <!--<div class="sr_journals">
                                     <a class="poster" href="https://dknews.kz/special/mmbook.pdf" target="_blank">
                                         <img alt="Обложка журнала" class='lazy'
                                              data-src="https://dknews.kz/special/mmbook.png">
@@ -330,6 +330,25 @@
                                         <div class="btns">
                                             <a class="icon-file" href="https://dknews.kz/special/mmbook.pdf"
                                                target="_blank">Скачать книгу</a>
+                                        </div>
+                                    </div>
+                                </div>-->
+                                <div class="sr_journals">
+                                    <a class="poster" href="https://dknews.kz/special/spec202410.pdf" target="_blank">
+                                        <img alt="Обложка журнала" class='lazy'
+                                             data-src="https://dknews.kz/special/spec202410.png">
+                                    </a>
+                                    <div class="info">
+										<span
+                                            style="color: var(--clr-03);font-weight: bold;text-transform: uppercase;font-size: 24px;margin-bottom: 8px;display: block;text-align: center;">
+											<a style="color: var(--clr-03);"
+                                               href="https://dknews.kz/special/spec202410.pdf">Дыхание Китая</a>
+										</span>
+                                        <p style="color: var(--clr-b);margin-bottom: 12px;text-align: center;">
+                                            Эффект большого «БРИКС»</p>
+                                        <div class="btns">
+                                            <a class="icon-file" href="https://dknews.kz/special/spec202410.pdf"
+                                               target="_blank">Скачать спецвыпуск</a>
                                         </div>
                                     </div>
                                 </div>

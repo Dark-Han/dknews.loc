@@ -40,7 +40,7 @@ class IndexPageRepository
             if(App::getLocale()==='en' OR App::getLocale()==='cn'){
                 $topNewsCountMustBe = 13;
             }else{
-                $topNewsCountMustBe = 5;
+                $topNewsCountMustBe = 10;
             }
 
             $topNews = $this->getGeneratedQueryFromDispositionIdArr([2])

@@ -2,6 +2,7 @@
 
 namespace App\Services;
 
+use App\Models\Newspaper;
 use App\Repositories\IndexPageRepository;
 use App\Services\tvbricks\TvbricksService;
 
@@ -32,6 +33,8 @@ class IndexPageService{
 
         $data['chinaDayliRss']=empty(cache('china_dayli_rss_parsed_news'))?['news'=>[]]:cache('china_dayli_rss_parsed_news');
         $data['tvbricksNews']=$this->tvbricksService->parse();
+
+        $data['lastNewsPaper'] = Newspaper::orderByDesc('id')->first();
 
         $data['pageTitle'] = trans('list.Новости Казахстана и мира, экономики и политики, бизнеса и финансов | DKNews');
 

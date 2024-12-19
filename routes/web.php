@@ -35,6 +35,8 @@ Route::get('/tvbricks/parse-xml', 'NewSite\TvbricksController@parse');
 Route::middleware([Localization::class])->group(function () {
     //получение новостей по странично
     Route::get('/category/getNewsByPage', 'NewSite\CategoryController@getNewsByPage');
+    Route::get('/tag/getNewsByPage', 'NewSite\TagController@getNewsByPage');
+    Route::get('/author/getNewsByPage', 'NewSite\AuthorController@getNewsByPage');
 
     Route::get('/{localization}/search/getNewsByPage', 'NewSite\SearchController@getNewsByPage');
     Route::get('/{localization}/search', 'NewSite\SearchController@index')->name('searchPage');
@@ -42,7 +44,8 @@ Route::middleware([Localization::class])->group(function () {
 
     Route::get('/{localization?}', 'NewSite\IndexController@index')->name('indexPage');
 
-    Route::get('/{localization}/authors/{author}', 'NewSite\AuthorController@index')->name('authorPage');
+    Route::get('/{localization}/authors/{authorName}', 'NewSite\AuthorController@index')->name('authorPage');
+    Route::get('/{localization}/tags/{tag}', 'NewSite\TagController@index')->name('tagsPage');
 
     Route::get('/{localization}/newspapers-archive', 'NewSite\NewspapersController@index')->name('newspapersPage');
     Route::get(

@@ -30,7 +30,9 @@ class NewsPageRepository
                     ->with([
                         'category' => function ($query) use ($categorySlug,$categoryName) {
                             return $query->select('id', "$categorySlug as slug","$categoryName as name");
-                        }
+                        },
+                        'author',
+                        'tags'
                     ])
                     ->firstOrFail();
 //                return $news;

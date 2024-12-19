@@ -1,5 +1,92 @@
 @extends('newSite.layout')
+
 @section('main')
+    <style>
+        .main_author {
+            -webkit-box-align: center;
+            -ms-flex-align: center;
+            align-items: center;
+        }
+
+        .main_author_item {
+            display: -webkit-box;
+            display: -ms-flexbox;
+            display: flex;
+            margin: 0 50px 0 0;
+        }
+
+        .main_author_item_photo {
+            width: 56px;
+            height: 56px;
+            margin: 0 16px 0 0;
+            border-radius: 50%;
+            overflow: hidden;
+        }
+
+        .main_author_item_photo img {
+            width: 100%;
+            -webkit-filter: grayscale(100%);
+            filter: grayscale(100%);
+        }
+
+        .main_author_item_name {
+            display: -webkit-box;
+            display: -ms-flexbox;
+            display: flex;
+            -webkit-box-orient: vertical;
+            -webkit-box-direction: normal;
+            -ms-flex-direction: column;
+            flex-direction: column;
+            -webkit-box-pack: center;
+            -ms-flex-pack: center;
+            /*justify-content: center;*/
+            line-height: 1.5;
+            color: #616161;
+        }
+
+        .main_author_item_name a {
+            color: #000 !important;
+            font-weight: 700;
+        }
+        .main_author_item_name a:hover {
+            text-decoration: underline;
+            border: none !important;
+            text-decoration: none;
+        }
+        .content_tags {
+            display: -webkit-box;
+            display: -ms-flexbox;
+            display: flex;
+            margin: 36px 0;
+            font-family: Inter Medium;
+            font-size: 14px;
+            -ms-flex-wrap: wrap;
+            flex-wrap: wrap;
+        }
+
+        .content_tags span {
+            margin: 0 12px 12px 0;
+            padding: 6px 14px;
+            border-radius: 5px;
+            background: #4c4c4c1a;
+        }
+        .content_tags span a{
+            border: none;
+        }
+        .content_tags span a:hover{
+            text-decoration: none;
+            border: none;
+        }
+
+        @media screen and (max-width: 640px) {
+            .main_author_item_photo {
+                min-width: 36px;
+                min-height: 36px;
+                max-width: 36px;
+                max-height: 36px;
+            } .main_author_item{margin:0}
+        }
+    </style>
     <div class=bd>
         <div class='wrapper col2grid'>
             <!--<div class=r1>
@@ -99,7 +186,17 @@
                                     <span class="icon-eye">{{increaseNewsSeenForNTimes($innerNews->seen)}}</span>
                                 </div>
                                 @if(!is_null($innerNews->author))
-                                    <div class='author icon-user'><a href=''>{{$innerNews->author->name}}</a></div>
+                                    <div class="main_author">
+                                        <div class="main_author_item">
+                                            <div class="main_author_item_photo">
+                                                <img src="{{asset('storage/'.$innerNews->author->avatar)}}">
+                                            </div>
+                                            <span class="main_author_item_name">
+                                            <a href="/{{$locale}}/authors/{{$innerNews->author->full_name}}">{{$innerNews->author->full_name}}</a>
+                                                Кореспондент
+                                        </span>
+                                        </div>
+                                    </div>
                                 @endif
                             </div>
                             @if($innerNews->category->id===69)
@@ -123,6 +220,13 @@
                                                 {!!$innerNews->text!!}
                                             @else
                                                 {!!$innerNews->text_without_cover!!}
+                                            @endif
+                                            @if($innerNews->tags->isNotEmpty())
+                                                    <div id="comm" class="content_tags">
+                                                        @foreach($innerNews->tags as $tag)
+                                                        <span><a href="/{{$locale}}/tags/{{$tag->tag}}">{{$tag->tag}}</a></span>
+                                                        @endforeach
+                                                    </div>
                                             @endif
                                         </div>
                                         @if($locale==='ru')

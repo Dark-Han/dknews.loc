@@ -68,10 +68,11 @@
             margin: 0 12px 12px 0;
             padding: 6px 14px;
             border-radius: 5px;
-            background: #4c4c4c1a;
+            background: #f2fbf2;
         }
         .content_tags span a{
             border: none;
+            color: #000 !important;
         }
         .content_tags span a:hover{
             text-decoration: none;

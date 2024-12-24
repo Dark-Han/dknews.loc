@@ -23,7 +23,7 @@ class NewsController extends Controller
         }
 
         $data['pageTitle']=$news->title.' | DKNews';
-        
+
         return view('newSite.fullstory', $data);
     }
 

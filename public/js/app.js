@@ -2423,6 +2423,330 @@ module.exports = {
 
 /***/ }),
 
+/***/ "./node_modules/babel-loader/lib/index.js?!./node_modules/vue-loader/lib/index.js?!./resources/js/components/admin/AuthorComponent.vue?vue&type=script&lang=js&":
+/*!********************************************************************************************************************************************************************************!*\
+  !*** ./node_modules/babel-loader/lib??ref--4-0!./node_modules/vue-loader/lib??vue-loader-options!./resources/js/components/admin/AuthorComponent.vue?vue&type=script&lang=js& ***!
+  \********************************************************************************************************************************************************************************/
+/*! exports provided: default */
+/***/ (function(module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony import */ var _mixins_main_js__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ../../mixins/main.js */ "./resources/js/mixins/main.js");
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+
+/* harmony default export */ __webpack_exports__["default"] = ({
+  mixins: [_mixins_main_js__WEBPACK_IMPORTED_MODULE_0__["default"]],
+  data: function data() {
+    return {
+      data: [],
+      positions: [],
+      headers: [{
+        text: "Действия",
+        value: "actions",
+        sortable: false,
+        width: 20
+      }, {
+        text: "Ф.И.О",
+        value: "full_name",
+        sortable: false
+      }, {
+        text: "Должность",
+        value: "position.name",
+        sortable: false
+      }, {
+        text: "Биография",
+        value: "biography",
+        sortable: false
+      }, {
+        text: "Образование",
+        value: "education",
+        sortable: false
+      }, {
+        text: "Сертификаты и награды",
+        value: "certificates_and_awards",
+        sortable: false
+      }],
+      avatarUrl: '',
+      coverPlaceHolder: '',
+      editedItem: {
+        full_name: "",
+        biography: "",
+        education: "",
+        certificates_and_awards: "",
+        avatar: null,
+        position_id: null
+      },
+      defaultItem: {
+        full_name: "",
+        biography: "",
+        education: "",
+        certificates_and_awards: "",
+        avatar: null,
+        position_id: null
+      }
+    };
+  },
+  created: function created() {
+    this.index();
+  },
+  watch: {
+    editedIndex: function editedIndex(newValue) {
+      if (newValue > -1) {
+        this.editedItem.avatar = null;
+        this.coverPlaceHolder = 'Заменить аватар';
+        return;
+      }
+
+      this.coverPlaceHolder = '';
+    }
+  },
+  methods: {
+    index: function index() {
+      var _this = this;
+
+      axios.get("/api/v1/authors").then(function (response) {
+        var res = response.data;
+        _this.data = res.authors;
+        _this.positions = res.positions;
+        _this.skeleton = false;
+      })["catch"](function (error) {});
+    },
+    store: function store() {
+      var _this2 = this;
+
+      var validate = this.$refs.form.validate();
+      var formData = this.makeFormDataFrom(this.editedItem);
+
+      if (validate) {
+        axios.post('/api/v1/authors', formData, {
+          headers: {
+            'Content-Type': 'multipart/form-data'
+          }
+        }).then(function (res) {
+          _this2.showSnack("success", "Данные успешно добавлены!");
+
+          _this2.data.unshift(res.data.author);
+
+          _this2.close();
+        })["catch"](function (error) {
+          console.log(error);
+        });
+      }
+    },
+    update: function update() {
+      var _this3 = this;
+
+      var validate = this.$refs.form.validate();
+
+      if (validate) {
+        axios.post("/api/v1/authors/" + this.editedItem.id + "?_method=PUT", this.makeFormDataFrom(this.editedItem), {
+          headers: {
+            'Content-Type': 'multipart/form-data'
+          }
+        }).then(function (res) {
+          _this3.showSnack("success", "Данные успешно изменены!");
+
+          Object.assign(_this3.data[_this3.editedIndex], res.data.author);
+
+          _this3.close();
+        })["catch"](function (error) {
+          console.log(error);
+        });
+      }
+    },
+    deleteItem: function deleteItem() {
+      var _this4 = this;
+
+      axios.post("/api/v1/authors/" + this.editedItem.id + "?_method=DELETE", {
+        avatar: this.editedItem.avatar
+      }).then(function (res) {
+        _this4.data.splice(_this4.editedIndex, 1);
+
+        _this4.showSnack("success", "Данные успешно удалены!");
+
+        _this4.close();
+      })["catch"](function (error) {
+        console.log(error);
+      });
+    }
+  }
+});
+
+/***/ }),
+
 /***/ "./node_modules/babel-loader/lib/index.js?!./node_modules/vue-loader/lib/index.js?!./resources/js/components/admin/BannerWebComponent.vue?vue&type=script&lang=js&":
 /*!***********************************************************************************************************************************************************************************!*\
   !*** ./node_modules/babel-loader/lib??ref--4-0!./node_modules/vue-loader/lib??vue-loader-options!./resources/js/components/admin/BannerWebComponent.vue?vue&type=script&lang=js& ***!
@@ -3662,6 +3986,9 @@ __webpack_require__.r(__webpack_exports__);
 //
 //
 //
+//
+//
+//
 /* harmony default export */ __webpack_exports__["default"] = ({
   mounted: function mounted() {},
   data: function data() {
@@ -4733,6 +5060,27 @@ __webpack_require__.r(__webpack_exports__);
 //
 //
 //
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
 
 
 
@@ -4755,6 +5103,7 @@ __webpack_require__.r(__webpack_exports__);
       showDateEn: true,
       categories: [],
       dispositions: [],
+      authors: [],
       limits: [],
       languages: [],
       previewId: 0,
@@ -4768,8 +5117,16 @@ __webpack_require__.r(__webpack_exports__);
         value: "title",
         sortable: false
       }, {
+        text: "Автор",
+        value: "author.full_name",
+        sortable: false
+      }, {
         text: "Категория",
         value: "category.name_ru",
+        sortable: false
+      }, {
+        text: "Теги",
+        value: "tags",
         sortable: false
       }, {
         text: "Расположение",
@@ -4805,6 +5162,7 @@ __webpack_require__.r(__webpack_exports__);
         current: 1,
         total: 0
       },
+      newsCoverLabel: "",
       searched: "",
       editedItem: {
         title: "",
@@ -4819,9 +5177,11 @@ __webpack_require__.r(__webpack_exports__);
         must_seen: 0,
         limit_id: 1,
         limit: 0,
-        forever: true,
         cover: null,
-        uploadedImages: []
+        uploadedImages: [],
+        cover_signature_required: true,
+        author_id: null,
+        tags: []
       },
       defaultItem: {
         title: "",
@@ -4836,9 +5196,11 @@ __webpack_require__.r(__webpack_exports__);
         must_seen: 0,
         limit_id: 1,
         limit: 0,
-        forever: true,
         cover: null,
-        uploadedImages: []
+        uploadedImages: [],
+        cover_signature_required: true,
+        author_id: null,
+        tags: []
       }
     };
   },
@@ -4849,6 +5211,7 @@ __webpack_require__.r(__webpack_exports__);
     this.getLimits();
     this.getLanguages();
     this.setTinymceCustomButtons();
+    this.getAuthors();
   },
   mounted: function mounted() {
     this.activateEditor();
@@ -4892,6 +5255,7 @@ __webpack_require__.r(__webpack_exports__);
         this.$refs.newsCover.reset();
         this.overlay = false;
         this.previewId = 0;
+        this.newsCoverLabel = '';
       }
     }
   },
@@ -4938,29 +5302,43 @@ __webpack_require__.r(__webpack_exports__);
         console.log(error);
       });
     },
-    getDispositions: function getDispositions() {
+    getAuthors: function getAuthors() {
       var _this3 = this;
 
+      axios.get("/api/v1/authors").then(function (response) {
+        var authors = response.data.authors;
+        authors.unshift({
+          id: null,
+          full_name: 'Не выбран'
+        });
+        _this3.authors = authors;
+      })["catch"](function (error) {
+        console.log(error);
+      });
+    },
+    getDispositions: function getDispositions() {
+      var _this4 = this;
+
       axios.get("/api/v1/dispositions").then(function (response) {
-        _this3.dispositions = response.data.dispositions;
+        _this4.dispositions = response.data.dispositions;
       })["catch"](function (error) {
         console.log(error);
       });
     },
     getLimits: function getLimits() {
-      var _this4 = this;
+      var _this5 = this;
 
       axios.get("/api/v1/limits").then(function (response) {
-        _this4.limits = response.data.limits;
+        _this5.limits = response.data.limits;
       })["catch"](function (error) {
         console.log(error);
       });
     },
     getLanguages: function getLanguages() {
-      var _this5 = this;
+      var _this6 = this;
 
       axios.get("/api/v1/languages").then(function (response) {
-        _this5.languages = response.data;
+        _this6.languages = response.data;
       })["catch"](function (error) {
         console.log(error);
       });
@@ -4969,22 +5347,22 @@ __webpack_require__.r(__webpack_exports__);
       this.editor = editor;
     },
     store: function store() {
-      var _this6 = this;
+      var _this7 = this;
 
       var validate = this.$refs.form.validate();
 
       if (validate) {
         this.overlay = true;
         axios.post("/api/v1/news", this.editedItem).then(function (response) {
-          _this6.showSnack("success", "Данные успешно добавлены!");
+          _this7.showSnack("success", "Данные успешно добавлены!");
 
-          _this6.data.unshift(response.data.data);
+          _this7.data.unshift(response.data.data);
 
-          _this6.close();
+          _this7.close();
         })["catch"](function (error) {
-          _this6.showSnack("error", "Ошибка сервера,обратитесь администратору!");
+          _this7.showSnack("error", "Ошибка сервера,обратитесь администратору!");
 
-          _this6.overlay = false;
+          _this7.overlay = false;
           console.log(error);
         });
       }
@@ -4999,40 +5377,40 @@ __webpack_require__.r(__webpack_exports__);
       return formData;
     },
     update: function update() {
-      var _this7 = this;
+      var _this8 = this;
 
       var validate = this.$refs.form.validate();
 
       if (validate) {
         this.overlay = true;
         axios.put("/api/v1/news/" + this.editedItem.id, this.editedItem).then(function (response) {
-          _this7.showSnack("success", "Данные успешно изменены!");
+          _this8.showSnack("success", "Данные успешно изменены!");
 
-          Object.assign(_this7.data[_this7.editedIndex], response.data.data);
+          Object.assign(_this8.data[_this8.editedIndex], response.data.data);
 
-          _this7.close();
+          _this8.close();
         })["catch"](function (error) {
-          _this7.showSnack("error", "Ошибка сервера,обратитесь администратору!");
+          _this8.showSnack("error", "Ошибка сервера,обратитесь администратору!");
 
-          _this7.overlay = false;
+          _this8.overlay = false;
         });
       }
     },
     deleteItem: function deleteItem() {
-      var _this8 = this;
+      var _this9 = this;
 
       axios["delete"]("/api/v1/news/" + this.editedItem.id).then(function (response) {
-        _this8.data.splice(_this8.editedIndex, 1);
+        _this9.data.splice(_this9.editedIndex, 1);
 
-        _this8.showSnack("success", "Данные успешно удалены !");
+        _this9.showSnack("success", "Данные успешно удалены !");
 
-        _this8.close();
+        _this9.close();
       })["catch"](function (error) {
         console.log(error);
       });
     },
     editItem: function editItem(item) {
-      console.log(item);
+      this.newsCoverLabel = 'Заменить обложку';
       this.editedIndex = this.data.indexOf(item);
       this.editedItem = {
         id: item.id,
@@ -5051,7 +5429,6 @@ __webpack_require__.r(__webpack_exports__);
         text: item.text,
         seen: item.seen,
         must_seen: item.must_seen,
-        forever: item.forever,
         timestampSt: {
           date: item.date_st,
           time: item.date_st
@@ -5060,7 +5437,10 @@ __webpack_require__.r(__webpack_exports__);
           date: item.date_en,
           time: item.date_en
         },
-        uploadedImages: []
+        uploadedImages: [],
+        cover_signature_required: item.cover_signature_required,
+        author_id: item.author === null ? null : item.author.id,
+        tags: item.tags.length > 0 ? item.tags.split(",") : []
       };
       this.dialog = true;
     },
@@ -5071,7 +5451,7 @@ __webpack_require__.r(__webpack_exports__);
       };
     },
     coverUploadhandler: function coverUploadhandler(image) {
-      var _this9 = this;
+      var _this10 = this;
 
       //Если был нажат крестик в форме загрузки картинки
       if (image === undefined) {
@@ -5087,9 +5467,17 @@ __webpack_require__.r(__webpack_exports__);
 
       if (Object(_services_fileService__WEBPACK_IMPORTED_MODULE_4__["isFileSizeMoreThanLimit"])(image)) {
         var fileSize = Object(_services_fileService__WEBPACK_IMPORTED_MODULE_4__["getFileSizeInKilobyte"])(image);
-        this.showSnack("error", "Превышен лимит размера загружаемого файла, размер файла: " + fileSize + " КБ", 4000);
+        this.showSnack("error", "Превышен лимит размера загружаемого файла, размер файла: " + fileSize + " КБ", 4000); //если ранее обложка была загружена
+        //то оставляем её название в поле ввода
+        //если ранее обложка не была загружена то очищаем поле ввода
 
         if (this.editedItem.cover === null) {
+          document.getElementById("newsCover").value = null;
+          this.$refs.newsCover.reset();
+        } else {
+          var newsCoverFileInput = document.getElementById("newsCover");
+          newsCoverFileInput.value = null;
+          this.newsCoverLabel = 'Заменить обложку';
           this.$refs.newsCover.reset();
         }
 
@@ -5108,29 +5496,33 @@ __webpack_require__.r(__webpack_exports__);
       }).then(function (response) {
         var allSizePath = response.data.allSizePath;
 
-        _this9.addToUploadedImages(allSizePath);
+        _this10.addToUploadedImages(allSizePath);
 
-        _this9.editedItem.cover = allSizePath; //Ищем обложку в теле новости
+        _this10.editedItem.cover = allSizePath; //Ищем обложку в теле новости
 
         var editor = document.querySelector("iframe").contentDocument.body;
         var cover = editor.querySelector("#cover"); //Если обложка существует то заменяем её
 
         if (cover !== null) {
-          _this9.updateCoverForEditor();
+          _this10.updateCoverForEditor();
         } //Если не существует создаём новую
         else {
-            _this9.setCoverForEditor();
+            _this10.setCoverForEditor();
           }
 
-        _this9.overlay = false;
+        _this10.overlay = false;
         document.getElementById("newsCover").value = null;
       })["catch"](function (error) {
         console.log(error);
+
+        _this10.showSnack("error", 'Ошибка при загружке картинки', 1500);
+
+        _this10.overlay = false;
         document.getElementById("newsCover").value = null;
       });
     },
     uploadSimpleImage: function uploadSimpleImage(image) {
-      var _this10 = this;
+      var _this11 = this;
 
       //Если был нажат крестик в форме загрузки картинки
       if (image === undefined) {
@@ -5140,6 +5532,8 @@ __webpack_require__.r(__webpack_exports__);
       if (Object(_services_fileService__WEBPACK_IMPORTED_MODULE_4__["isFileSizeMoreThanLimit"])(image)) {
         var fileSize = Object(_services_fileService__WEBPACK_IMPORTED_MODULE_4__["getFileSizeInKilobyte"])(image);
         this.showSnack("error", "Превышен лимит размера загружаемого файла, размер файла: " + fileSize + " КБ", 4000);
+        document.getElementById("simpleImage").value = null;
+        this.$refs.simpleImage.reset();
         return;
       }
 
@@ -5153,15 +5547,15 @@ __webpack_require__.r(__webpack_exports__);
       }).then(function (response) {
         var path = response.data.path;
 
-        _this10.addToUploadedImages(path);
+        _this11.addToUploadedImages(path);
 
-        _this10.editor.execCommand("mceInsertContent", false, "<img\n                                src=\"" + path + "\"\n                                data-mce-src=\"" + path + "\"\n                        </img>");
+        _this11.editor.execCommand("mceInsertContent", false, "<img\n                                src=\"" + path + "\"\n                                data-mce-src=\"" + path + "\"\n                        </img>");
 
-        _this10.editedItem.text = _this10.editor.getContent();
-        _this10.overlay = false;
+        _this11.editedItem.text = _this11.editor.getContent();
+        _this11.overlay = false;
         document.getElementById("simpleImage").value = null;
 
-        _this10.$refs.simpleImage.reset();
+        _this11.$refs.simpleImage.reset();
       })["catch"](function (error) {
         document.getElementById("simpleImage").value = null;
         this.$refs.simpleImage.reset();
@@ -5182,27 +5576,27 @@ __webpack_require__.r(__webpack_exports__);
       }
     },
     setTinymceCustomButtons: function setTinymceCustomButtons() {
-      var _this11 = this;
+      var _this12 = this;
 
       this.tinymceInit.setup = function (editor) {
         editor.ui.registry.addButton("simpleImageButton", {
           text: "Загрузить картинку",
           onAction: function onAction() {
-            _this11.$refs.simpleImage.$refs.input.click();
+            _this12.$refs.simpleImage.$refs.input.click();
           }
         });
         editor.ui.registry.addButton("previewButton", {
           text: "Предпросмотр",
           onAction: function onAction() {
             axios.post("/preview/store", {
-              id: _this11.previewId,
-              text: _this11.editedItem.text,
-              title: _this11.editedItem.title,
-              cover: _this11.editedItem.cover.cover_initial,
-              timestampSt: _this11.editedItem.timestampSt
+              id: _this12.previewId,
+              text: _this12.editedItem.text,
+              title: _this12.editedItem.title,
+              cover: _this12.editedItem.cover.cover_initial,
+              timestampSt: _this12.editedItem.timestampSt
             }).then(function (response) {
-              _this11.previewId = response.data.id;
-              window.open("/preview/" + _this11.previewId);
+              _this12.previewId = response.data.id;
+              window.open("/preview/" + _this12.previewId);
             })["catch"](function (error) {});
           }
         });
@@ -6225,25 +6619,24 @@ __webpack_require__.r(__webpack_exports__);
   watch: {
     'timestamp.date': function timestampDate(val) {
       this.formattedDate = this.getDateStrToCalendarViewFromStrDevidedByDash(val);
-      this.setTimestamp();
+      this.emitThatTimestampHasBeenSet();
     },
     'timestamp.time': function timestampTime(val) {
-      this.setTimestamp();
+      this.emitThatTimestampHasBeenSet();
     }
   },
   methods: {
-    setTimestamp: function setTimestamp() {
+    emitThatTimestampHasBeenSet: function emitThatTimestampHasBeenSet() {
       this.$emit('onSetTimestamp', this.timestamp);
     },
     setTimestampWhenComponentCreatedByEditedIndexValue: function setTimestampWhenComponentCreatedByEditedIndexValue() {
       if (this.editedIndex > -1) {
-        this.setCurrentDate();
-        this.setCurrentTime();
-        this.setTimestamp();
+        this.setEditedItemDate();
+        this.setEditedItemTime();
+        this.emitThatTimestampHasBeenSet();
       } else {
-        this.setDefaultDate();
-        this.setDefaultTime();
-        this.setTimestamp();
+        this.setTimestampToNow();
+        this.emitThatTimestampHasBeenSet();
       }
     },
     getDateStrToCalendarViewFromDateType: function getDateStrToCalendarViewFromDateType(date) {
@@ -6266,28 +6659,33 @@ __webpack_require__.r(__webpack_exports__);
       var date = dateStr.split('-');
       return "".concat(date[2], ".").concat(date[1], ".").concat(date[0]);
     },
-    setDefaultDate: function setDefaultDate() {
+    setTimestampToNow: function setTimestampToNow() {
+      var aktobeDateTime = new Date().toLocaleString('en', {
+        timeZone: 'Asia/Aqtobe'
+      });
+      var date = new Date(aktobeDateTime);
+      this.setDate(date);
+      this.setTime(date);
+    },
+    setDate: function setDate(date) {
       if (this.type === 'date_en') {
-        var date = new Date();
         date.setMonth(date.getMonth() + 2);
         this.formattedDate = this.getDateStrToCalendarViewFromDateType(date);
       } else {
-        var date = new Date();
         this.formattedDate = this.getDateStrToCalendarViewFromDateType(date);
       }
 
       this.timestamp.date = this.getDateStrToCalendarValueFromDateType(date);
     },
-    setDefaultTime: function setDefaultTime() {
-      var date = new Date();
+    setTime: function setTime(date) {
       this.timestamp.time = (date.getHours() < 10 ? '0' + date.getHours() : date.getHours()) + ':' + (date.getMinutes() < 10 ? '0' : '') + date.getMinutes();
     },
-    setCurrentDate: function setCurrentDate() {
+    setEditedItemDate: function setEditedItemDate() {
       var date = new Date(this.currentDate.date);
       this.formattedDate = this.getDateStrToCalendarViewFromDateType(date);
       this.timestamp.date = this.getDateStrToCalendarValueFromDateType(date);
     },
-    setCurrentTime: function setCurrentTime() {
+    setEditedItemTime: function setEditedItemTime() {
       var date = new Date(this.currentDate.date);
       this.timestamp.time = (date.getHours() < 10 ? '0' + date.getHours() : date.getHours()) + ':' + (date.getMinutes() < 10 ? '0' : '') + date.getMinutes();
     }
@@ -10794,7 +11192,7 @@ exports = module.exports = __webpack_require__(/*! ../../../../node_modules/css-
 
 
 // module
-exports.push([module.i, "\n[data-alloy-vertical-dir=\"toptobottom\"] {\r\n  position: relative !important;\r\n  left: 0px !important;\r\n  top: 0px !important;\r\n  width: 100% !important;\n}\n.tox-editor-container {\r\n  padding-top: 0px !important;\n}\n.tox .tox-dialog--width-lg {\r\n  height: 100% !important;\r\n  max-width: 100% !important;\n}\r\n", ""]);
+exports.push([module.i, "\n[data-alloy-vertical-dir=\"toptobottom\"] {\n    position: relative !important;\n    left: 0px !important;\n    top: 0px !important;\n    width: 100% !important;\n}\n.tox-editor-container {\n    padding-top: 0px !important;\n}\n.tox .tox-dialog--width-lg {\n    height: 100% !important;\n    max-width: 100% !important;\n}\n", ""]);
 
 // exports
 
@@ -43639,6 +44037,565 @@ exports.clearImmediate = (typeof self !== "undefined" && self.clearImmediate) ||
 
 /***/ }),
 
+/***/ "./node_modules/vue-loader/lib/loaders/templateLoader.js?!./node_modules/vue-loader/lib/index.js?!./resources/js/components/admin/AuthorComponent.vue?vue&type=template&id=812972d2&":
+/*!************************************************************************************************************************************************************************************************************************!*\
+  !*** ./node_modules/vue-loader/lib/loaders/templateLoader.js??vue-loader-options!./node_modules/vue-loader/lib??vue-loader-options!./resources/js/components/admin/AuthorComponent.vue?vue&type=template&id=812972d2& ***!
+  \************************************************************************************************************************************************************************************************************************/
+/*! exports provided: render, staticRenderFns */
+/***/ (function(module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export (binding) */ __webpack_require__.d(__webpack_exports__, "render", function() { return render; });
+/* harmony export (binding) */ __webpack_require__.d(__webpack_exports__, "staticRenderFns", function() { return staticRenderFns; });
+var render = function() {
+  var _vm = this
+  var _h = _vm.$createElement
+  var _c = _vm._self._c || _h
+  return _c(
+    "div",
+    [
+      _c("v-skeleton-loader", {
+        directives: [
+          {
+            name: "show",
+            rawName: "v-show",
+            value: _vm.skeleton,
+            expression: "skeleton"
+          }
+        ],
+        staticClass: "mx-auto",
+        attrs: { type: "table-heading,table-thead,table-tbody" }
+      }),
+      _vm._v(" "),
+      _c("v-data-table", {
+        directives: [
+          {
+            name: "show",
+            rawName: "v-show",
+            value: !_vm.skeleton,
+            expression: "!skeleton"
+          }
+        ],
+        staticClass: "elevation-1",
+        attrs: {
+          headers: _vm.headers,
+          items: _vm.data,
+          "items-per-page": _vm.data.length,
+          search: _vm.search,
+          "hide-default-footer": ""
+        },
+        scopedSlots: _vm._u([
+          {
+            key: "top",
+            fn: function() {
+              return [
+                _c(
+                  "v-toolbar",
+                  { attrs: { flat: "", color: "white" } },
+                  [
+                    _c("v-toolbar-title", [_vm._v("Авторы")]),
+                    _vm._v(" "),
+                    _c("v-divider", {
+                      staticClass: "mx-4",
+                      attrs: { inset: "", vertical: "" }
+                    }),
+                    _vm._v(" "),
+                    _c(
+                      "v-dialog",
+                      {
+                        attrs: { "max-width": "650px" },
+                        scopedSlots: _vm._u([
+                          {
+                            key: "activator",
+                            fn: function(ref) {
+                              var on = ref.on
+                              return [
+                                _c(
+                                  "v-row",
+                                  [
+                                    _c(
+                                      "v-col",
+                                      { attrs: { cols: "8" } },
+                                      [
+                                        _c(
+                                          "v-btn",
+                                          _vm._g(
+                                            {
+                                              staticClass: "mb-2",
+                                              attrs: {
+                                                color: "success",
+                                                dark: ""
+                                              }
+                                            },
+                                            on
+                                          ),
+                                          [
+                                            _vm._v(
+                                              "Добавить\n                                "
+                                            )
+                                          ]
+                                        )
+                                      ],
+                                      1
+                                    ),
+                                    _vm._v(" "),
+                                    _c(
+                                      "v-col",
+                                      { attrs: { cols: "4" } },
+                                      [
+                                        _c("v-text-field", {
+                                          staticClass: "searchInput",
+                                          attrs: {
+                                            "append-icon": "mdi-magnify",
+                                            label: "Поиск",
+                                            "single-line": "",
+                                            "hide-details": ""
+                                          },
+                                          model: {
+                                            value: _vm.search,
+                                            callback: function($$v) {
+                                              _vm.search = $$v
+                                            },
+                                            expression: "search"
+                                          }
+                                        })
+                                      ],
+                                      1
+                                    )
+                                  ],
+                                  1
+                                )
+                              ]
+                            }
+                          }
+                        ]),
+                        model: {
+                          value: _vm.dialog,
+                          callback: function($$v) {
+                            _vm.dialog = $$v
+                          },
+                          expression: "dialog"
+                        }
+                      },
+                      [
+                        _vm._v(" "),
+                        _c(
+                          "v-card",
+                          [
+                            _c(
+                              "v-card-title",
+                              {
+                                staticClass: "headline",
+                                class: [_vm.isSuccess ? "success" : "warning"]
+                              },
+                              [
+                                _c(
+                                  "span",
+                                  { staticStyle: { color: "white" } },
+                                  [_vm._v(_vm._s(_vm.formTitle))]
+                                )
+                              ]
+                            ),
+                            _vm._v(" "),
+                            _c(
+                              "v-card-text",
+                              [
+                                _c(
+                                  "v-container",
+                                  [
+                                    _c(
+                                      "v-form",
+                                      {
+                                        ref: "form",
+                                        class: [
+                                          _vm.isSuccess ? "addForm" : "editForm"
+                                        ],
+                                        attrs: { "lazy-validation": "" },
+                                        model: {
+                                          value: _vm.valid,
+                                          callback: function($$v) {
+                                            _vm.valid = $$v
+                                          },
+                                          expression: "valid"
+                                        }
+                                      },
+                                      [
+                                        _c(
+                                          "v-row",
+                                          [
+                                            _c(
+                                              "v-col",
+                                              { attrs: { cols: "12" } },
+                                              [
+                                                _c("v-text-field", {
+                                                  attrs: {
+                                                    label: "Ф.И.О",
+                                                    rules: _vm.requiredText(
+                                                      "Ф.И.О"
+                                                    )
+                                                  },
+                                                  model: {
+                                                    value:
+                                                      _vm.editedItem.full_name,
+                                                    callback: function($$v) {
+                                                      _vm.$set(
+                                                        _vm.editedItem,
+                                                        "full_name",
+                                                        $$v
+                                                      )
+                                                    },
+                                                    expression:
+                                                      "editedItem.full_name"
+                                                  }
+                                                }),
+                                                _vm._v(" "),
+                                                _c("v-file-input", {
+                                                  attrs: {
+                                                    accept:
+                                                      "image/png, image/jpeg, image/bmp",
+                                                    "prepend-icon":
+                                                      "mdi-camera",
+                                                    label: "Аватар",
+                                                    placeholder:
+                                                      _vm.coverPlaceHolder
+                                                  },
+                                                  model: {
+                                                    value:
+                                                      _vm.editedItem.avatar,
+                                                    callback: function($$v) {
+                                                      _vm.$set(
+                                                        _vm.editedItem,
+                                                        "avatar",
+                                                        $$v
+                                                      )
+                                                    },
+                                                    expression:
+                                                      "editedItem.avatar"
+                                                  }
+                                                }),
+                                                _vm._v(" "),
+                                                _c("v-autocomplete", {
+                                                  attrs: {
+                                                    "item-value": "id",
+                                                    "item-text": "name",
+                                                    items: _vm.positions,
+                                                    label: "Должность"
+                                                  },
+                                                  model: {
+                                                    value:
+                                                      _vm.editedItem
+                                                        .position_id,
+                                                    callback: function($$v) {
+                                                      _vm.$set(
+                                                        _vm.editedItem,
+                                                        "position_id",
+                                                        $$v
+                                                      )
+                                                    },
+                                                    expression:
+                                                      "editedItem.position_id"
+                                                  }
+                                                }),
+                                                _vm._v(" "),
+                                                _c("v-textarea", {
+                                                  attrs: {
+                                                    name: "input-7-1",
+                                                    label: "Биография",
+                                                    rows: "3",
+                                                    counter: "500",
+                                                    rules: _vm.maxLength(500)
+                                                  },
+                                                  model: {
+                                                    value:
+                                                      _vm.editedItem.biography,
+                                                    callback: function($$v) {
+                                                      _vm.$set(
+                                                        _vm.editedItem,
+                                                        "biography",
+                                                        $$v
+                                                      )
+                                                    },
+                                                    expression:
+                                                      "editedItem.biography"
+                                                  }
+                                                }),
+                                                _vm._v(" "),
+                                                _c("v-textarea", {
+                                                  attrs: {
+                                                    name: "input-7-1",
+                                                    label: "Образование",
+                                                    rows: "3",
+                                                    counter: "500",
+                                                    rules: _vm.maxLength(500)
+                                                  },
+                                                  model: {
+                                                    value:
+                                                      _vm.editedItem.education,
+                                                    callback: function($$v) {
+                                                      _vm.$set(
+                                                        _vm.editedItem,
+                                                        "education",
+                                                        $$v
+                                                      )
+                                                    },
+                                                    expression:
+                                                      "editedItem.education"
+                                                  }
+                                                }),
+                                                _vm._v(" "),
+                                                _c("v-textarea", {
+                                                  attrs: {
+                                                    name: "input-7-1",
+                                                    label:
+                                                      "Сертификаты и награды",
+                                                    rows: "3",
+                                                    counter: "500",
+                                                    rules: _vm.maxLength(500)
+                                                  },
+                                                  model: {
+                                                    value:
+                                                      _vm.editedItem
+                                                        .certificates_and_awards,
+                                                    callback: function($$v) {
+                                                      _vm.$set(
+                                                        _vm.editedItem,
+                                                        "certificates_and_awards",
+                                                        $$v
+                                                      )
+                                                    },
+                                                    expression:
+                                                      "editedItem.certificates_and_awards"
+                                                  }
+                                                })
+                                              ],
+                                              1
+                                            )
+                                          ],
+                                          1
+                                        )
+                                      ],
+                                      1
+                                    )
+                                  ],
+                                  1
+                                )
+                              ],
+                              1
+                            ),
+                            _vm._v(" "),
+                            _c(
+                              "v-card-actions",
+                              [
+                                _c("v-spacer"),
+                                _vm._v(" "),
+                                _c(
+                                  "v-btn",
+                                  {
+                                    attrs: {
+                                      color: "error darken-1",
+                                      text: ""
+                                    },
+                                    on: { click: _vm.close }
+                                  },
+                                  [_vm._v("Отмена")]
+                                ),
+                                _vm._v(" "),
+                                _c(
+                                  "v-btn",
+                                  {
+                                    attrs: {
+                                      color: "success darken-1",
+                                      text: ""
+                                    },
+                                    on: { click: _vm.save }
+                                  },
+                                  [
+                                    _vm._v(
+                                      "Сохранить\n                            "
+                                    )
+                                  ]
+                                )
+                              ],
+                              1
+                            )
+                          ],
+                          1
+                        )
+                      ],
+                      1
+                    )
+                  ],
+                  1
+                )
+              ]
+            },
+            proxy: true
+          },
+          {
+            key: "item.actions",
+            fn: function(ref) {
+              var item = ref.item
+              return [
+                _c(
+                  "v-icon",
+                  {
+                    staticClass: "mr-2",
+                    attrs: { color: "warning", small: "" },
+                    on: {
+                      click: function($event) {
+                        return _vm.editItem(item)
+                      }
+                    }
+                  },
+                  [_vm._v("mdi-pencil\n            ")]
+                ),
+                _vm._v(" "),
+                _c(
+                  "v-icon",
+                  {
+                    attrs: { color: "error", small: "" },
+                    on: {
+                      click: function($event) {
+                        return _vm.showDeleteDialog(item)
+                      }
+                    }
+                  },
+                  [_vm._v("mdi-delete\n            ")]
+                )
+              ]
+            }
+          },
+          {
+            key: "no-data",
+            fn: function() {
+              return [_vm._v("Нет данных !")]
+            },
+            proxy: true
+          }
+        ])
+      }),
+      _vm._v(" "),
+      _c(
+        "v-row",
+        [
+          _c(
+            "v-dialog",
+            {
+              attrs: { justify: "center", persistent: "", "max-width": "350" },
+              model: {
+                value: _vm.deleteDialog,
+                callback: function($$v) {
+                  _vm.deleteDialog = $$v
+                },
+                expression: "deleteDialog"
+              }
+            },
+            [
+              _c(
+                "v-card",
+                [
+                  _c(
+                    "v-card-title",
+                    { staticClass: "headline deleteDialogHead" },
+                    [
+                      _vm._v(
+                        "Вы действительно хотите удалить выбранную строку ?\n                "
+                      )
+                    ]
+                  ),
+                  _vm._v(" "),
+                  _c(
+                    "v-card-actions",
+                    [
+                      _c("v-spacer"),
+                      _vm._v(" "),
+                      _c(
+                        "v-btn",
+                        {
+                          attrs: { color: "error darken-1", text: "" },
+                          on: {
+                            click: function($event) {
+                              _vm.deleteDialog = false
+                            }
+                          }
+                        },
+                        [_vm._v("Нет\n                    ")]
+                      ),
+                      _vm._v(" "),
+                      _c(
+                        "v-btn",
+                        {
+                          attrs: { color: "success darken-1", text: "" },
+                          on: { click: _vm.deleteItem }
+                        },
+                        [_vm._v("Да")]
+                      )
+                    ],
+                    1
+                  )
+                ],
+                1
+              )
+            ],
+            1
+          )
+        ],
+        1
+      ),
+      _vm._v(" "),
+      _c(
+        "v-snackbar",
+        {
+          attrs: {
+            right: "",
+            top: "",
+            color: _vm.snackbar.color,
+            timeout: _vm.snackbar.time
+          },
+          scopedSlots: _vm._u([
+            {
+              key: "action",
+              fn: function(ref) {
+                var attrs = ref.attrs
+                return [
+                  _c(
+                    "v-icon",
+                    {
+                      attrs: { color: "white" },
+                      on: {
+                        click: function($event) {
+                          _vm.snackbar.show = false
+                        }
+                      }
+                    },
+                    [_vm._v("mdi-close-circle-outline\n            ")]
+                  )
+                ]
+              }
+            }
+          ]),
+          model: {
+            value: _vm.snackbar.show,
+            callback: function($$v) {
+              _vm.$set(_vm.snackbar, "show", $$v)
+            },
+            expression: "snackbar.show"
+          }
+        },
+        [_vm._v("\n        " + _vm._s(_vm.snackbar.text) + "\n        ")]
+      )
+    ],
+    1
+  )
+}
+var staticRenderFns = []
+render._withStripped = true
+
+
+
+/***/ }),
+
 /***/ "./node_modules/vue-loader/lib/loaders/templateLoader.js?!./node_modules/vue-loader/lib/index.js?!./resources/js/components/admin/BannerWebComponent.vue?vue&type=template&id=7fe5a600&":
 /*!***************************************************************************************************************************************************************************************************************************!*\
   !*** ./node_modules/vue-loader/lib/loaders/templateLoader.js??vue-loader-options!./node_modules/vue-loader/lib??vue-loader-options!./resources/js/components/admin/BannerWebComponent.vue?vue&type=template&id=7fe5a600& ***!
@@ -45930,6 +46887,13 @@ var render = function() {
                 { attrs: { to: "/admin/site-info" } },
                 [_c("v-list-item-content", [_vm._v("О сайте")])],
                 1
+              ),
+              _vm._v(" "),
+              _c(
+                "v-list-item",
+                { attrs: { to: "/admin/authors" } },
+                [_c("v-list-item-content", [_vm._v("Авторы")])],
+                1
               )
             ],
             1
@@ -47532,7 +48496,11 @@ var render = function() {
                                             },
                                             on
                                           ),
-                                          [_vm._v("Добавить\n                ")]
+                                          [
+                                            _vm._v(
+                                              "Добавить\n                                "
+                                            )
+                                          ]
                                         )
                                       ],
                                       1
@@ -47644,7 +48612,12 @@ var render = function() {
                                 _c(
                                   "v-toolbar-title",
                                   { staticStyle: { color: "white" } },
-                                  [_vm._v(_vm._s(_vm.formTitle))]
+                                  [
+                                    _vm._v(
+                                      _vm._s(_vm.formTitle) +
+                                        "\n                            "
+                                    )
+                                  ]
                                 ),
                                 _vm._v(" "),
                                 _c("v-spacer"),
@@ -47660,7 +48633,7 @@ var render = function() {
                                       },
                                       [
                                         _vm._v(
-                                          "\n                  Сохранить\n                "
+                                          "\n                                    Сохранить\n                                "
                                         )
                                       ]
                                     )
@@ -47752,6 +48725,28 @@ var render = function() {
                                                 _c("v-autocomplete", {
                                                   attrs: {
                                                     "item-value": "id",
+                                                    "item-text": "full_name",
+                                                    items: _vm.authors,
+                                                    label: "Автор"
+                                                  },
+                                                  model: {
+                                                    value:
+                                                      _vm.editedItem.author_id,
+                                                    callback: function($$v) {
+                                                      _vm.$set(
+                                                        _vm.editedItem,
+                                                        "author_id",
+                                                        $$v
+                                                      )
+                                                    },
+                                                    expression:
+                                                      "editedItem.author_id"
+                                                  }
+                                                }),
+                                                _vm._v(" "),
+                                                _c("v-autocomplete", {
+                                                  attrs: {
+                                                    "item-value": "id",
                                                     "item-text": "name",
                                                     items: _vm.languages,
                                                     label: "Тип языка",
@@ -47803,9 +48798,15 @@ var render = function() {
                                                         id: "newsCover",
                                                         accept: "image/*",
                                                         label: "Обложка",
-                                                        rules: _vm.requiredImage(
-                                                          "Обложка"
-                                                        )
+                                                        rules:
+                                                          _vm.editedItem
+                                                            .cover === null
+                                                            ? _vm.requiredImage(
+                                                                "Обложка"
+                                                              )
+                                                            : [],
+                                                        placeholder:
+                                                          _vm.newsCoverLabel
                                                       },
                                                       on: {
                                                         change:
@@ -47819,7 +48820,7 @@ var render = function() {
                                                         accept: "image/*",
                                                         label: "Обложка",
                                                         placeholder:
-                                                          "Заменить обложку"
+                                                          _vm.newsCoverLabel
                                                       },
                                                       on: {
                                                         change:
@@ -47827,23 +48828,100 @@ var render = function() {
                                                       }
                                                     }),
                                                 _vm._v(" "),
-                                                _c("v-text-field", {
+                                                _c(
+                                                  "v-row",
+                                                  [
+                                                    _c(
+                                                      "v-col",
+                                                      { attrs: { cols: "6" } },
+                                                      [
+                                                        _c("v-text-field", {
+                                                          attrs: {
+                                                            label:
+                                                              "Подпись к обложке",
+                                                            rules: _vm
+                                                              .editedItem
+                                                              .cover_signature_required
+                                                              ? _vm.requiredText(
+                                                                  "Подпись к фото"
+                                                                )
+                                                              : []
+                                                          },
+                                                          model: {
+                                                            value:
+                                                              _vm.editedItem
+                                                                .cover_signature,
+                                                            callback: function(
+                                                              $$v
+                                                            ) {
+                                                              _vm.$set(
+                                                                _vm.editedItem,
+                                                                "cover_signature",
+                                                                $$v
+                                                              )
+                                                            },
+                                                            expression:
+                                                              "editedItem.cover_signature"
+                                                          }
+                                                        })
+                                                      ],
+                                                      1
+                                                    ),
+                                                    _vm._v(" "),
+                                                    _c(
+                                                      "v-col",
+                                                      { attrs: { cols: "2" } },
+                                                      [
+                                                        _c("v-switch", {
+                                                          attrs: {
+                                                            inset: "",
+                                                            label:
+                                                              "С подписью к обложке"
+                                                          },
+                                                          model: {
+                                                            value:
+                                                              _vm.editedItem
+                                                                .cover_signature_required,
+                                                            callback: function(
+                                                              $$v
+                                                            ) {
+                                                              _vm.$set(
+                                                                _vm.editedItem,
+                                                                "cover_signature_required",
+                                                                $$v
+                                                              )
+                                                            },
+                                                            expression:
+                                                              "editedItem.cover_signature_required"
+                                                          }
+                                                        })
+                                                      ],
+                                                      1
+                                                    )
+                                                  ],
+                                                  1
+                                                ),
+                                                _vm._v(" "),
+                                                _c("v-combobox", {
                                                   attrs: {
-                                                    label: "Подпись к обложке"
+                                                    label: "Теги",
+                                                    multiple: "",
+                                                    "small-chips": "",
+                                                    "hide-selected": "",
+                                                    clearable: "",
+                                                    tags: ""
                                                   },
                                                   model: {
-                                                    value:
-                                                      _vm.editedItem
-                                                        .cover_signature,
+                                                    value: _vm.editedItem.tags,
                                                     callback: function($$v) {
                                                       _vm.$set(
                                                         _vm.editedItem,
-                                                        "cover_signature",
+                                                        "tags",
                                                         $$v
                                                       )
                                                     },
                                                     expression:
-                                                      "editedItem.cover_signature"
+                                                      "editedItem.tags"
                                                   }
                                                 }),
                                                 _vm._v(" "),
@@ -47913,244 +48991,177 @@ var render = function() {
                                                 ),
                                                 _vm._v(" "),
                                                 _c(
-                                                  "v-col",
-                                                  {
-                                                    attrs: {
-                                                      cols: "4 foreverSwitch"
-                                                    }
-                                                  },
-                                                  [
-                                                    _c("v-switch", {
-                                                      attrs: {
-                                                        inset: "",
-                                                        label: "На вечно"
-                                                      },
-                                                      model: {
-                                                        value:
-                                                          _vm.editedItem
-                                                            .forever,
-                                                        callback: function(
-                                                          $$v
-                                                        ) {
-                                                          _vm.$set(
-                                                            _vm.editedItem,
-                                                            "forever",
-                                                            $$v
-                                                          )
-                                                        },
-                                                        expression:
-                                                          "editedItem.forever"
-                                                      }
-                                                    })
-                                                  ],
-                                                  1
-                                                ),
-                                                _vm._v(" "),
-                                                _c(
                                                   "div",
                                                   {
                                                     directives: [
                                                       {
                                                         name: "show",
                                                         rawName: "v-show",
-                                                        value: !_vm.editedItem
-                                                          .forever,
+                                                        value:
+                                                          _vm.showLimitList,
                                                         expression:
-                                                          "!editedItem.forever"
+                                                          "showLimitList"
                                                       }
                                                     ]
                                                   },
                                                   [
                                                     _c(
-                                                      "div",
+                                                      "p",
                                                       {
-                                                        directives: [
-                                                          {
-                                                            name: "show",
-                                                            rawName: "v-show",
-                                                            value:
-                                                              _vm.showLimitList,
-                                                            expression:
-                                                              "showLimitList"
-                                                          }
-                                                        ]
+                                                        staticClass:
+                                                          "radioBtnTitle primary--text"
+                                                      },
+                                                      [
+                                                        _vm._v(
+                                                          "\n                                                    Тип лимита\n                                                "
+                                                        )
+                                                      ]
+                                                    ),
+                                                    _vm._v(" "),
+                                                    _c(
+                                                      "v-radio-group",
+                                                      {
+                                                        model: {
+                                                          value:
+                                                            _vm.editedItem
+                                                              .limit_id,
+                                                          callback: function(
+                                                            $$v
+                                                          ) {
+                                                            _vm.$set(
+                                                              _vm.editedItem,
+                                                              "limit_id",
+                                                              $$v
+                                                            )
+                                                          },
+                                                          expression:
+                                                            "editedItem.limit_id"
+                                                        }
                                                       },
                                                       [
                                                         _c(
-                                                          "p",
-                                                          {
-                                                            staticClass:
-                                                              "radioBtnTitle primary--text"
-                                                          },
-                                                          [
-                                                            _vm._v(
-                                                              "\n                            Тип лимита\n                          "
-                                                            )
-                                                          ]
-                                                        ),
-                                                        _vm._v(" "),
-                                                        _c(
-                                                          "v-radio-group",
-                                                          {
-                                                            model: {
-                                                              value:
-                                                                _vm.editedItem
-                                                                  .limit_id,
-                                                              callback: function(
-                                                                $$v
-                                                              ) {
-                                                                _vm.$set(
-                                                                  _vm.editedItem,
-                                                                  "limit_id",
-                                                                  $$v
-                                                                )
-                                                              },
-                                                              expression:
-                                                                "editedItem.limit_id"
-                                                            }
-                                                          },
-                                                          [
-                                                            _c(
-                                                              "v-row",
-                                                              _vm._l(
-                                                                _vm.limits,
-                                                                function(
-                                                                  limit,
-                                                                  i
-                                                                ) {
-                                                                  return _c(
-                                                                    "v-col",
-                                                                    { key: i },
-                                                                    [
-                                                                      _c(
-                                                                        "v-radio",
-                                                                        {
-                                                                          staticClass:
-                                                                            "checkboxBtn",
-                                                                          attrs: {
-                                                                            label:
-                                                                              limit.name,
-                                                                            color:
-                                                                              "success",
-                                                                            "hide-details":
-                                                                              "",
-                                                                            value:
-                                                                              limit.id
-                                                                          }
-                                                                        }
-                                                                      )
-                                                                    ],
-                                                                    1
+                                                          "v-row",
+                                                          _vm._l(
+                                                            _vm.limits,
+                                                            function(limit, i) {
+                                                              return _c(
+                                                                "v-col",
+                                                                { key: i },
+                                                                [
+                                                                  _c(
+                                                                    "v-radio",
+                                                                    {
+                                                                      staticClass:
+                                                                        "checkboxBtn",
+                                                                      attrs: {
+                                                                        label:
+                                                                          limit.name,
+                                                                        color:
+                                                                          "success",
+                                                                        "hide-details":
+                                                                          "",
+                                                                        value:
+                                                                          limit.id
+                                                                      }
+                                                                    }
                                                                   )
-                                                                }
-                                                              ),
-                                                              1
-                                                            )
-                                                          ],
+                                                                ],
+                                                                1
+                                                              )
+                                                            }
+                                                          ),
                                                           1
                                                         )
                                                       ],
                                                       1
-                                                    ),
-                                                    _vm._v(" "),
-                                                    _c("v-text-field", {
+                                                    )
+                                                  ],
+                                                  1
+                                                ),
+                                                _vm._v(" "),
+                                                _c("v-text-field", {
+                                                  directives: [
+                                                    {
+                                                      name: "show",
+                                                      rawName: "v-show",
+                                                      value: _vm.showLimit,
+                                                      expression: "showLimit"
+                                                    }
+                                                  ],
+                                                  attrs: {
+                                                    label: "Лимит",
+                                                    type: "number",
+                                                    min: "0"
+                                                  },
+                                                  model: {
+                                                    value:
+                                                      _vm.editedItem.must_seen,
+                                                    callback: function($$v) {
+                                                      _vm.$set(
+                                                        _vm.editedItem,
+                                                        "must_seen",
+                                                        $$v
+                                                      )
+                                                    },
+                                                    expression:
+                                                      "editedItem.must_seen"
+                                                  }
+                                                }),
+                                                _vm._v(" "),
+                                                _vm.dialog
+                                                  ? _c("timestamp-component", {
+                                                      attrs: {
+                                                        currentDate:
+                                                          _vm.editedItem
+                                                            .timestampSt,
+                                                        editedIndex:
+                                                          _vm.editedIndex,
+                                                        type: "date_st"
+                                                      },
+                                                      on: {
+                                                        onSetTimestamp: function(
+                                                          $event
+                                                        ) {
+                                                          return _vm.setTimestamp(
+                                                            "timestampSt",
+                                                            $event
+                                                          )
+                                                        }
+                                                      }
+                                                    })
+                                                  : _vm._e(),
+                                                _vm._v(" "),
+                                                _vm.dialog
+                                                  ? _c("timestamp-component", {
                                                       directives: [
                                                         {
                                                           name: "show",
                                                           rawName: "v-show",
-                                                          value: _vm.showLimit,
+                                                          value: _vm.showDateEn,
                                                           expression:
-                                                            "showLimit"
+                                                            "showDateEn"
                                                         }
                                                       ],
                                                       attrs: {
-                                                        label: "Лимит",
-                                                        type: "number",
-                                                        min: "0"
-                                                      },
-                                                      model: {
-                                                        value:
+                                                        currentDate:
                                                           _vm.editedItem
-                                                            .must_seen,
-                                                        callback: function(
-                                                          $$v
+                                                            .timestampEn,
+                                                        editedIndex:
+                                                          _vm.editedIndex,
+                                                        type: "date_en"
+                                                      },
+                                                      on: {
+                                                        onSetTimestamp: function(
+                                                          $event
                                                         ) {
-                                                          _vm.$set(
-                                                            _vm.editedItem,
-                                                            "must_seen",
-                                                            $$v
+                                                          return _vm.setTimestamp(
+                                                            "timestampEn",
+                                                            $event
                                                           )
-                                                        },
-                                                        expression:
-                                                          "editedItem.must_seen"
+                                                        }
                                                       }
-                                                    }),
-                                                    _vm._v(" "),
-                                                    _vm.dialog
-                                                      ? _c(
-                                                          "timestamp-component",
-                                                          {
-                                                            attrs: {
-                                                              currentDate:
-                                                                _vm.editedItem
-                                                                  .timestampSt,
-                                                              editedIndex:
-                                                                _vm.editedIndex,
-                                                              type: "date_st"
-                                                            },
-                                                            on: {
-                                                              onSetTimestamp: function(
-                                                                $event
-                                                              ) {
-                                                                return _vm.setTimestamp(
-                                                                  "timestampSt",
-                                                                  $event
-                                                                )
-                                                              }
-                                                            }
-                                                          }
-                                                        )
-                                                      : _vm._e(),
-                                                    _vm._v(" "),
-                                                    _vm.dialog
-                                                      ? _c(
-                                                          "timestamp-component",
-                                                          {
-                                                            directives: [
-                                                              {
-                                                                name: "show",
-                                                                rawName:
-                                                                  "v-show",
-                                                                value:
-                                                                  _vm.showDateEn,
-                                                                expression:
-                                                                  "showDateEn"
-                                                              }
-                                                            ],
-                                                            attrs: {
-                                                              currentDate:
-                                                                _vm.editedItem
-                                                                  .timestampEn,
-                                                              editedIndex:
-                                                                _vm.editedIndex,
-                                                              type: "date_en"
-                                                            },
-                                                            on: {
-                                                              onSetTimestamp: function(
-                                                                $event
-                                                              ) {
-                                                                return _vm.setTimestamp(
-                                                                  "timestampEn",
-                                                                  $event
-                                                                )
-                                                              }
-                                                            }
-                                                          }
-                                                        )
-                                                      : _vm._e()
-                                                  ],
-                                                  1
-                                                )
+                                                    })
+                                                  : _vm._e()
                                               ],
                                               1
                                             ),
@@ -48235,7 +49246,7 @@ var render = function() {
                       }
                     }
                   },
-                  [_vm._v("mdi-pencil\n      ")]
+                  [_vm._v("mdi-pencil\n            ")]
                 ),
                 _vm._v(" "),
                 _c(
@@ -48248,7 +49259,7 @@ var render = function() {
                       }
                     }
                   },
-                  [_vm._v("mdi-delete\n      ")]
+                  [_vm._v("mdi-delete\n            ")]
                 )
               ]
             }
@@ -48287,7 +49298,7 @@ var render = function() {
                     { staticClass: "headline deleteDialogHead" },
                     [
                       _vm._v(
-                        "Вы действительно хотите удалить выбранную строку ?\n        "
+                        "Вы действительно хотите удалить выбранную строку ?\n                "
                       )
                     ]
                   ),
@@ -48307,7 +49318,7 @@ var render = function() {
                             }
                           }
                         },
-                        [_vm._v("Нет\n          ")]
+                        [_vm._v("Нет\n                    ")]
                       ),
                       _vm._v(" "),
                       _c(
@@ -48356,7 +49367,7 @@ var render = function() {
                         }
                       }
                     },
-                    [_vm._v("mdi-close-cir-outline\n      ")]
+                    [_vm._v("mdi-close-cir-outline\n            ")]
                   )
                 ]
               }
@@ -48370,7 +49381,7 @@ var render = function() {
             expression: "snackbar.show"
           }
         },
-        [_vm._v("\n    " + _vm._s(_vm.snackbar.text) + "\n    ")]
+        [_vm._v("\n        " + _vm._s(_vm.snackbar.text) + "\n        ")]
       )
     ],
     1
@@ -109417,6 +110428,9 @@ var router = new vue_router__WEBPACK_IMPORTED_MODULE_3__["default"]({
     }, {
       path: "site-info",
       component: __webpack_require__(/*! ./components/admin/SiteInfoComponent.vue */ "./resources/js/components/admin/SiteInfoComponent.vue")["default"]
+    }, {
+      path: "authors",
+      component: __webpack_require__(/*! ./components/admin/AuthorComponent.vue */ "./resources/js/components/admin/AuthorComponent.vue")["default"]
     }]
   }]
 });
@@ -109475,6 +110489,75 @@ window.axios.defaults.headers.common['X-Requested-With'] = 'XMLHttpRequest';
 //     cluster: process.env.MIX_PUSHER_APP_CLUSTER,
 //     forceTLS: true
 // });
+
+/***/ }),
+
+/***/ "./resources/js/components/admin/AuthorComponent.vue":
+/*!***********************************************************!*\
+  !*** ./resources/js/components/admin/AuthorComponent.vue ***!
+  \***********************************************************/
+/*! exports provided: default */
+/***/ (function(module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony import */ var _AuthorComponent_vue_vue_type_template_id_812972d2___WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./AuthorComponent.vue?vue&type=template&id=812972d2& */ "./resources/js/components/admin/AuthorComponent.vue?vue&type=template&id=812972d2&");
+/* harmony import */ var _AuthorComponent_vue_vue_type_script_lang_js___WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ./AuthorComponent.vue?vue&type=script&lang=js& */ "./resources/js/components/admin/AuthorComponent.vue?vue&type=script&lang=js&");
+/* empty/unused harmony star reexport *//* harmony import */ var _node_modules_vue_loader_lib_runtime_componentNormalizer_js__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ../../../../node_modules/vue-loader/lib/runtime/componentNormalizer.js */ "./node_modules/vue-loader/lib/runtime/componentNormalizer.js");
+
+
+
+
+
+/* normalize component */
+
+var component = Object(_node_modules_vue_loader_lib_runtime_componentNormalizer_js__WEBPACK_IMPORTED_MODULE_2__["default"])(
+  _AuthorComponent_vue_vue_type_script_lang_js___WEBPACK_IMPORTED_MODULE_1__["default"],
+  _AuthorComponent_vue_vue_type_template_id_812972d2___WEBPACK_IMPORTED_MODULE_0__["render"],
+  _AuthorComponent_vue_vue_type_template_id_812972d2___WEBPACK_IMPORTED_MODULE_0__["staticRenderFns"],
+  false,
+  null,
+  null,
+  null
+  
+)
+
+/* hot reload */
+if (false) { var api; }
+component.options.__file = "resources/js/components/admin/AuthorComponent.vue"
+/* harmony default export */ __webpack_exports__["default"] = (component.exports);
+
+/***/ }),
+
+/***/ "./resources/js/components/admin/AuthorComponent.vue?vue&type=script&lang=js&":
+/*!************************************************************************************!*\
+  !*** ./resources/js/components/admin/AuthorComponent.vue?vue&type=script&lang=js& ***!
+  \************************************************************************************/
+/*! exports provided: default */
+/***/ (function(module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony import */ var _node_modules_babel_loader_lib_index_js_ref_4_0_node_modules_vue_loader_lib_index_js_vue_loader_options_AuthorComponent_vue_vue_type_script_lang_js___WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! -!../../../../node_modules/babel-loader/lib??ref--4-0!../../../../node_modules/vue-loader/lib??vue-loader-options!./AuthorComponent.vue?vue&type=script&lang=js& */ "./node_modules/babel-loader/lib/index.js?!./node_modules/vue-loader/lib/index.js?!./resources/js/components/admin/AuthorComponent.vue?vue&type=script&lang=js&");
+/* empty/unused harmony star reexport */ /* harmony default export */ __webpack_exports__["default"] = (_node_modules_babel_loader_lib_index_js_ref_4_0_node_modules_vue_loader_lib_index_js_vue_loader_options_AuthorComponent_vue_vue_type_script_lang_js___WEBPACK_IMPORTED_MODULE_0__["default"]); 
+
+/***/ }),
+
+/***/ "./resources/js/components/admin/AuthorComponent.vue?vue&type=template&id=812972d2&":
+/*!******************************************************************************************!*\
+  !*** ./resources/js/components/admin/AuthorComponent.vue?vue&type=template&id=812972d2& ***!
+  \******************************************************************************************/
+/*! exports provided: render, staticRenderFns */
+/***/ (function(module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony import */ var _node_modules_vue_loader_lib_loaders_templateLoader_js_vue_loader_options_node_modules_vue_loader_lib_index_js_vue_loader_options_AuthorComponent_vue_vue_type_template_id_812972d2___WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! -!../../../../node_modules/vue-loader/lib/loaders/templateLoader.js??vue-loader-options!../../../../node_modules/vue-loader/lib??vue-loader-options!./AuthorComponent.vue?vue&type=template&id=812972d2& */ "./node_modules/vue-loader/lib/loaders/templateLoader.js?!./node_modules/vue-loader/lib/index.js?!./resources/js/components/admin/AuthorComponent.vue?vue&type=template&id=812972d2&");
+/* harmony reexport (safe) */ __webpack_require__.d(__webpack_exports__, "render", function() { return _node_modules_vue_loader_lib_loaders_templateLoader_js_vue_loader_options_node_modules_vue_loader_lib_index_js_vue_loader_options_AuthorComponent_vue_vue_type_template_id_812972d2___WEBPACK_IMPORTED_MODULE_0__["render"]; });
+
+/* harmony reexport (safe) */ __webpack_require__.d(__webpack_exports__, "staticRenderFns", function() { return _node_modules_vue_loader_lib_loaders_templateLoader_js_vue_loader_options_node_modules_vue_loader_lib_index_js_vue_loader_options_AuthorComponent_vue_vue_type_template_id_812972d2___WEBPACK_IMPORTED_MODULE_0__["staticRenderFns"]; });
+
+
 
 /***/ }),
 
@@ -110474,6 +111557,11 @@ function _arrayWithHoles(arr) { if (Array.isArray(arr)) return arr; }
         return !!v || name + " не заполнено!";
       }];
     },
+    maxLength: function maxLength(length) {
+      return [function (v) {
+        return v === null || v.length <= length || 'Максимальная длинна ' + length + ' символов';
+      }];
+    },
     requiredNumber: function requiredNumber(name) {
       return [function (v) {
         return !!v || name + " не заполнено!";
@@ -110550,6 +111638,19 @@ function _arrayWithHoles(arr) { if (Array.isArray(arr)) return arr; }
           day = _date$split2[2];
 
       return "".concat(day, ".").concat(month, ".").concat(year);
+    },
+    makeFormDataFrom: function makeFormDataFrom(data) {
+      var formData = new FormData();
+
+      for (var i in data) {
+        if (data[i] !== null) {
+          formData.append(i, data[i]);
+        } else {
+          formData.append(i, "");
+        }
+      }
+
+      return formData;
     }
   }
 });

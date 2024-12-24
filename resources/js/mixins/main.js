@@ -67,7 +67,7 @@ export default {
             return [(v) => !!v || name + " не заполнено!"];
         },
         maxLength(length) {
-            return [v => v.length <= length || 'Максимальная длинна ' + length + ' символов']
+            return [v => v === null || v.length <= length || 'Максимальная длинна ' + length + ' символов']
         },
         requiredNumber(name) {
             return [
@@ -135,7 +135,11 @@ export default {
         makeFormDataFrom(data) {
             var formData = new FormData();
             for (var i in data) {
-                formData.append(i, data[i]);
+                if (data[i] !== null) {
+                    formData.append(i, data[i]);
+                } else {
+                    formData.append(i, "");
+                }
             }
             return formData;
         },

@@ -31,7 +31,9 @@ class AuthorController extends Controller
 
         $showMoreNewsButton = count($authorNews->items()) > 102;
 
-        $author = Author::where('full_name',$request->authorName)->firstOrFail();
+        $author = Author::where('full_name',$request->authorName)
+            ->with(['position'])
+            ->firstOrFail();
         $topNews = $this->indexPageRepository->getTopNews();
 
         return view('newSite.author', compact('author', 'authorNews', 'topNews', 'showMoreNewsButton'));

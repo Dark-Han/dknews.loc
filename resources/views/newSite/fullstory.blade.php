@@ -25,8 +25,8 @@
 
         .main_author_item_photo img {
             width: 100%;
-            -webkit-filter: grayscale(100%);
-            filter: grayscale(100%);
+            height: 100%;
+            object-fit: cover;
         }
 
         .main_author_item_name {
@@ -41,18 +41,20 @@
             -ms-flex-pack: center;
             /*justify-content: center;*/
             line-height: 1.5;
-            color: #616161;
+            color: #000000;
         }
 
         .main_author_item_name a {
             color: #000 !important;
             font-weight: 700;
         }
+
         .main_author_item_name a:hover {
             text-decoration: underline;
             border: none !important;
             text-decoration: none;
         }
+
         .content_tags {
             display: -webkit-box;
             display: -ms-flexbox;
@@ -70,13 +72,27 @@
             border-radius: 5px;
             background: #f2fbf2;
         }
-        .content_tags span a{
+
+        .content_tags span a {
             border: none;
             color: #000 !important;
         }
-        .content_tags span a:hover{
+
+        .content_tags span a:hover {
             text-decoration: none;
             border: none;
+        }
+
+        .dark .newsInfo .icon-eye {
+            color: #fff;
+        }
+
+        .dark .main_author_item_name a {
+            color: #fff !important;
+        }
+
+        .dark .main_author_item_name {
+            color: #fff !important;
         }
 
         @media screen and (max-width: 640px) {
@@ -85,7 +101,11 @@
                 min-height: 36px;
                 max-width: 36px;
                 max-height: 36px;
-            } .main_author_item{margin:0}
+            }
+
+            .main_author_item {
+                margin: 0
+            }
         }
     </style>
     <div class=bd>
@@ -194,7 +214,9 @@
                                             </div>
                                             <span class="main_author_item_name">
                                             <a href="/{{$locale}}/authors/{{$innerNews->author->full_name}}">{{$innerNews->author->full_name}}</a>
-                                                Кореспондент
+                                                @if(!is_null($innerNews->author->position))
+                                                    {{$innerNews->author->position->name}}
+                                                @endif
                                         </span>
                                         </div>
                                     </div>
@@ -223,11 +245,12 @@
                                                 {!!$innerNews->text_without_cover!!}
                                             @endif
                                             @if($innerNews->tags->isNotEmpty())
-                                                    <div id="comm" class="content_tags">
-                                                        @foreach($innerNews->tags as $tag)
-                                                        <span><a href="/{{$locale}}/tags/{{$tag->tag}}">{{$tag->tag}}</a></span>
-                                                        @endforeach
-                                                    </div>
+                                                <div id="comm" class="content_tags">
+                                                    @foreach($innerNews->tags as $tag)
+                                                        <span><a
+                                                                href="/{{$locale}}/tags/{{$tag->tag}}">{{$tag->tag}}</a></span>
+                                                    @endforeach
+                                                </div>
                                             @endif
                                         </div>
                                         @if($locale==='ru')

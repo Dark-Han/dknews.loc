@@ -66,13 +66,21 @@
                                                     v-model="editedItem.avatar"
                                                 ></v-file-input>
 
+                                                <v-autocomplete
+                                                    v-model="editedItem.position_id"
+                                                    item-value="id"
+                                                    item-text="name"
+                                                    :items="positions"
+                                                    label="Должность"
+                                                ></v-autocomplete>
+
                                                 <v-textarea
                                                     name="input-7-1"
                                                     label="Биография"
                                                     v-model="editedItem.biography"
                                                     rows="3"
-                                                    :counter="500"
-                                                    :rules="requiredText('Биография').concat(maxLength(500))"
+                                                    counter="500"
+                                                    :rules="maxLength(500)"
                                                 ></v-textarea>
 
                                                 <v-textarea
@@ -80,8 +88,8 @@
                                                     label="Образование"
                                                     v-model="editedItem.education"
                                                     rows="3"
-                                                    :counter="500"
-                                                    :rules="requiredText('Образование').concat(maxLength(500))"
+                                                    counter="500"
+                                                    :rules="maxLength(500)"
                                                 ></v-textarea>
 
                                                 <v-textarea
@@ -89,8 +97,8 @@
                                                     label="Сертификаты и награды"
                                                     v-model="editedItem.certificates_and_awards"
                                                     rows="3"
-                                                    :counter="500"
-                                                    :rules="requiredText('Сертификаты и награды').concat(maxLength(500))"
+                                                    counter="500"
+                                                    :rules="maxLength(500)"
                                                 ></v-textarea>
                                             </v-col>
                                         </v-row>
@@ -170,9 +178,11 @@ export default {
     mixins: [main],
     data: () => ({
         data: [],
+        positions: [],
         headers: [
             {text: "Действия", value: "actions", sortable: false, width: 20},
             {text: "Ф.И.О", value: "full_name", sortable: false},
+            {text: "Должность", value: "position.name", sortable: false},
             {text: "Биография", value: "biography", sortable: false},
             {text: "Образование", value: "education", sortable: false},
             {text: "Сертификаты и награды", value: "certificates_and_awards", sortable: false},
@@ -185,6 +195,7 @@ export default {
             education: "",
             certificates_and_awards: "",
             avatar: null,
+            position_id: null,
         },
         defaultItem: {
             full_name: "",
@@ -192,6 +203,7 @@ export default {
             education: "",
             certificates_and_awards: "",
             avatar: null,
+            position_id: null,
         },
     }),
     created() {
@@ -214,6 +226,7 @@ export default {
                 .then((response) => {
                     var res = response.data;
                     this.data = res.authors;
+                    this.positions = res.positions;
                     this.skeleton = false;
                 })
                 .catch(function (error) {
